@@ -1,32 +1,30 @@
 <div align="center">
 
-# <img src="image/Logo.png" width="50" height="50" alt="VRCM logo"/> VRCM
+# <img src="image/Logo.png" width="50" height="50" alt="VRCN logo"/> VRCN
 
 **Languages / 语言 / 言語:**<br>
 [English](README.md) · [中文](README_ZH.md) · [日本語](README_JP.md)
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat&labelColor=6e6e73)](https://opensource.org/licenses/MIT)
-[![GitHub release](https://img.shields.io/github/release/vrcm-team/VRCM.svg?style=flat&labelColor=6e6e73)](https://github.com/vrcm-team/VRCM/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/vrcm-team/VRCM/total?style=flat&labelColor=6e6e73&color=6451f1)](https://github.com/vrcm-team/VRCM/releases/latest)
-[![Android](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/vrcm-team/VRCM/main/badge-data/android-installer-size.json&style=flat)](https://github.com/vrcm-team/VRCM/releases/latest)
-[![iOS](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/vrcm-team/VRCM/main/badge-data/ios-installer-size.json&style=flat)](https://github.com/vrcm-team/VRCM/releases/latest)
-[![MacOS](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/vrcm-team/VRCM/main/badge-data/desktop-installer-size.json&style=flat)](https://github.com/vrcm-team/VRCM/releases/latest)
-[![Windows](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/vrcm-team/VRCM/main/badge-data/windows-installer-size.json&style=flat)](https://github.com/vrcm-team/VRCM/releases/latest)
+[![GitHub release](https://img.shields.io/github/release/Allusiro/VRCN.svg?style=flat&labelColor=6e6e73)](https://github.com/Allusiro/VRCN/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Allusiro/VRCN/total?style=flat&labelColor=6e6e73&color=6451f1)](https://github.com/Allusiro/VRCN/releases/latest)
+[![Android](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Allusiro/VRCN/main/badge-data/android-installer-size.json&style=flat)](https://github.com/Allusiro/VRCN/releases/latest)
+[![Windows](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Allusiro/VRCN/main/badge-data/windows-installer-size.json&style=flat)](https://github.com/Allusiro/VRCN/releases/latest)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.20-blue.svg?style=flat&labelColor=6e6e73&logo=kotlin)](https://kotlinlang.org)
 [![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.10.3-blue?style=flat&labelColor=6e6e73)](https://www.jetbrains.com/lp/compose-multiplatform/)
 
 ## 把 VRChat 社交带到手机上
 
 <div align="center">
-  <img src="image/MultiPlatformPreview.png" width="720" alt="桌面端、Android 和 iPhone 上的 VRCM 首页；桌面窗口是宽屏布局：左侧竖排标签栏，列表和详情左右分栏"/>
+  <img src="image/MultiPlatformPreview.png" width="720" alt="桌面端、Android 和 iPhone 上的 VRCN 首页；桌面窗口是宽屏布局：左侧竖排标签栏，列表和详情左右分栏"/>
 </div>
 
-VRCM 是以社交性和便捷性为核心的跨平台 VRChat 伴侣应用。它不只展示谁在线，还帮助你理解社交圈、回顾和好友一起玩过的经历，并把分享链接、加入房间、戳一戳和线下聚会等操作接到手机上的真实使用场景里。
+VRCN 是以社交性和便捷性为核心的跨平台 VRChat 伴侣应用。它不只展示谁在线，还帮助你理解社交圈、回顾和好友一起玩过的经历，并把分享链接、加入房间、戳一戳和线下聚会等操作接到手机上的真实使用场景里。
 
-> VRCM 与 VRCX 的产品方向不同：VRCX 更重视桌面端的日志与信息管理，VRCM 则把移动社交、便捷互动和随时可用放在首位。
+> VRCN 与 VRCX 的产品方向不同：VRCX 更重视桌面端的日志与信息管理，VRCN 则把移动社交、便捷互动和随时可用放在首位。
 > Desktop 版本仍会保持基础支持和必要维护，但近期不会作为重点深入开发，也不会追求与 VRCX 相同的桌面功能深度。
 
-[下载最新版本](https://github.com/vrcm-team/VRCM/releases/latest) · [产品主页](https://vrcm-team.github.io/VRCM/?lang=zh) · [查看 1.1.6 新功能详解](docs/releases/1.1.6_ZH.md)
+[下载最新版本](https://github.com/Allusiro/VRCN/releases/latest) · [产品主页](https://github.com/Allusiro/VRCN/?lang=zh) · [查看 1.0.1 release notes
 
 </div>
 
@@ -43,12 +41,12 @@ VRCM 是以社交性和便捷性为核心的跨平台 VRChat 伴侣应用。它�
   <img src="image/Feature-Friend-Network.png" width="300" alt="Android 实机的好友关系网“以我为中心”视图，好友均已打码"/>
 </div>
 
-> 活动与共同游玩数据来自 VRCM 在运行期间观察到的状态；Android 开启后台监测后可在应用退到后台时继续记录。它不是 VRChat 账户的完整历史。
+> 活动与共同游玩数据来自 VRCN 在运行期间观察到的状态；Android 开启后台监测后可在应用退到后台时继续记录。它不是 VRChat 账户的完整历史。
 
 ### 移动端便捷跳转与游戏互动
 
-- **剪贴板识别**：复制 VRChat 用户、世界、群组或模型的官网链接/ID，回到 VRCM 确认后即可直达对应页面。
-- **系统链接打开**：Android 可用 VRCM 打开受支持的 `vrchat.com` 链接。Android 12 及以上需先在 VRCM 的应用信息 →“默认打开”→“添加链接”中勾选 `vrchat.com` 和 `www.vrchat.com`，否则这些链接仍会在浏览器中打开。
+- **剪贴板识别**：复制 VRChat 用户、世界、群组或模型的官网链接/ID，回到 VRCN 确认后即可直达对应页面。
+- **系统链接打开**：Android 可用 VRCN 打开受支持的 `vrchat.com` 链接。Android 12 及以上需先在 VRCN 的应用信息 →“默认打开”→“添加链接”中勾选 `vrchat.com` 和 `www.vrchat.com`，否则这些链接仍会在浏览器中打开。
 - **一键分享**：在 Android/iOS 使用系统分享资料链接，桌面端可复制官网链接。
 - **快速加入与互动**：查看好友房间、邀请自己加入、向好友发送多种 Boop，并处理好友请求与邀请。
 
@@ -96,7 +94,7 @@ VRCM 是以社交性和便捷性为核心的跨平台 VRChat 伴侣应用。它�
 
 | 平台 | 支持情况 | 说明 |
 | --- | --- | --- |
-| Android | 完整支持 | 包含原生系统提醒、后台好友监测，并可用 VRCM 打开 VRChat 官网链接 |
+| Android | 完整支持 | 包含原生系统提醒、后台好友监测，并可用 VRCN 打开 VRChat 官网链接 |
 | iOS | 支持 | 需要[自签](self-signing.md)；不包含 Android 后台系统提醒 |
 | Desktop | 支持 | Windows、macOS、Linux 原生发行包；系统分享回退为复制链接 |
 
@@ -110,8 +108,8 @@ VRCM 是以社交性和便捷性为核心的跨平台 VRChat 伴侣应用。它�
 ## 隐私与免责声明
 
 - 好友活动、缓存和身份铭牌配置保存在本地设备；详见[隐私政策](privacy-policy.md)。
-- VRCM 与 VRChat Inc. 无关联，也不代表 VRChat Inc. 的观点或意见。
-- VRCM 不修改游戏客户端。请合理使用本应用，并遵守 [VRChat 服务条款](https://hello.vrchat.com/legal)及当地法律法规。
+- VRCN 与 VRChat Inc. 无关联，也不代表 VRChat Inc. 的观点或意见。
+- VRCN 不修改游戏客户端。请合理使用本应用，并遵守 [VRChat 服务条款](https://hello.vrchat.com/legal)及当地法律法规。
 - 应用作者不对使用本应用造成的损害负责。
 
 ## 许可证与贡献
@@ -120,6 +118,6 @@ VRCM 是以社交性和便捷性为核心的跨平台 VRChat 伴侣应用。它�
 
 <div align="center">
 
-[反馈问题](https://github.com/vrcm-team/VRCM/issues) · [功能建议](https://github.com/vrcm-team/VRCM/discussions)
+[反馈问题](https://github.com/Allusiro/VRCN/issues) · [功能建议](https://github.com/Allusiro/VRCN/discussions)
 
 </div>
