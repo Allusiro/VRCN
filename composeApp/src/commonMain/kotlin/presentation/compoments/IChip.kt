@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
@@ -8,7 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
+import com.vrcn.app.presentation.designsystem.*
 
 @Composable
 fun IChip(

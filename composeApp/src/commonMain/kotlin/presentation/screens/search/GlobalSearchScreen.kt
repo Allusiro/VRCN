@@ -1,21 +1,21 @@
-package io.github.vrcmteam.vrcm.presentation.screens.search
+package com.vrcn.app.presentation.screens.search
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIconButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppNavBar
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppScaffold
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.extensions.currentNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.AppRoute
-import io.github.vrcmteam.vrcm.presentation.screens.home.pager.PublicSearchContent
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppIconButton
+import com.vrcn.app.presentation.designsystem.AppNavBar
+import com.vrcn.app.presentation.designsystem.AppScaffold
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.extensions.currentNavigator
+import com.vrcn.app.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.screens.home.pager.PublicSearchContent
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
 import kotlinx.serialization.Serializable
 
 @Serializable

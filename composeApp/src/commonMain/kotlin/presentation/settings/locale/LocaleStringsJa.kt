@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.settings.locale
+package com.vrcn.app.presentation.settings.locale
 
 internal object LocaleStringsJa : LocaleStrings() {
     override val scanQrCode = "QR コードをスキャン"
@@ -40,7 +40,7 @@ internal object LocaleStringsJa : LocaleStrings() {
     override val statisticsImportSuccess = "統計データをインポートしました"
     override val statisticsInvalidFile = "有効な統計データベースではありません。"
     override val statisticsWrongAccount = "現在のアカウントの統計がありません。対応する VRChat アカウントでログインしてください。"
-    override val statisticsUnsupportedVersion = "新しいバージョンで作成されたバックアップです。VRCM を更新してから取り込んでください。"
+    override val statisticsUnsupportedVersion = "新しいバージョンで作成されたバックアップです。VRCN を更新してから取り込んでください。"
     override val statisticsEmpty = "移行する統計データがありません。"
     override val statisticsSessionChanged = "アカウントが変わりました。もう一度お試しください。"
     override val statisticsIoFailed = "統計ファイルの読み書きに失敗しました。ファイルとストレージへのアクセスを確認してください。"
@@ -799,7 +799,7 @@ internal object LocaleStringsJa : LocaleStrings() {
     override val friendActivityLastActivity = "最近のアクティビティ"
     override val friendActivityMeetingCount = "会った回数"
     override val friendActivityTogetherTime = "一緒にいた時間"
-    override val friendActivityObservedHint = "VRCM の起動中に観測したデータです"
+    override val friendActivityObservedHint = "VRCN の起動中に観測したデータです"
     override val friendActivityTimelineTitle = "フレンドの動向"
     override val friendActivityTimelineEmpty = "観測されたアクティビティはまだありません"
     override val friendActivityTimelineError = "フレンドの動向を読み込めませんでした"
@@ -920,7 +920,7 @@ internal object LocaleStringsJa : LocaleStrings() {
     override val drawerMyProfile = "マイプロフィール"
     override val drawerSettings = "設定"
     override val logoutConfirmTitle = "ログアウトしますか？"
-    override val logoutConfirmMessage = "VRCMを利用するには、再度ログインする必要があります。"
+    override val logoutConfirmMessage = "VRCNを利用するには、再度ログインする必要があります。"
     override val back = "戻る"
     override val refresh = "更新"
     override val close = "閉じる"
@@ -1153,7 +1153,7 @@ internal object LocaleStringsJa : LocaleStrings() {
     override val officialUrlShareFailed = "共有シートを開けませんでした"
     override val officialLinkPromptTitle = "VRChatコンテンツを開く"
     override val officialLinkPromptMessage =
-        "クリップボードにVRChatの%sリンクまたはIDがあります。VRCMで開きますか？"
+        "クリップボードにVRChatの%sリンクまたはIDがあります。VRCNで開きますか？"
     override val officialLinkOpen = "開く"
     override val officialLinkOpenFailed =
         "このコンテンツを開けませんでした。期限切れ、削除済み、またはこのアカウントでは閲覧できない可能性があります。"

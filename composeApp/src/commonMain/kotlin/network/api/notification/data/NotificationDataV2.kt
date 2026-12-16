@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.network.api.notification.data
+package com.vrcn.app.network.api.notification.data
 
-import io.github.vrcmteam.vrcm.network.api.attributes.NotificationType
+import com.vrcn.app.network.api.attributes.NotificationType
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

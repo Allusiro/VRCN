@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.presentation.screens.world
+package com.vrcn.app.presentation.screens.world
 
-import io.github.vrcmteam.vrcm.presentation.compoments.shouldLoadNextPage
+import com.vrcn.app.presentation.compoments.shouldLoadNextPage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

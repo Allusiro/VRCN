@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.avatars.data
+package com.vrcn.app.network.api.avatars.data
 
 import androidx.savedstate.serialization.decodeFromSavedState
 import androidx.savedstate.serialization.encodeToSavedState

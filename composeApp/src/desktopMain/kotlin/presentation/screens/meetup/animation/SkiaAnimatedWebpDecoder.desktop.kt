@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup.animation
+package com.vrcn.app.presentation.screens.meetup.animation
 
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asComposeImageBitmap

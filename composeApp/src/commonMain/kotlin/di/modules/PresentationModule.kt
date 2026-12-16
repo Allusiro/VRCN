@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.di.modules
+package com.vrcn.app.di.modules
 
 import coil3.ImageLoader
 import coil3.PlatformContext
@@ -6,84 +6,84 @@ import coil3.disk.DiskCache
 import coil3.network.ktor3.KtorNetworkFetcherFactory
 import coil3.request.crossfade
 import coil3.util.DebugLogger
-import io.github.vrcmteam.vrcm.presentation.screens.auth.AuthScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.activity.FriendActivityTimelineModel
-import io.github.vrcmteam.vrcm.presentation.favorites.AuthenticatedFavoriteEntrySource
-import io.github.vrcmteam.vrcm.presentation.favorites.FavoriteEntrySource
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryLoader
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.NetworkAvatarGalleryLoader
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarCoverLimits
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarDeleter
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarDeletionResultStore
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarEditor
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarModerationSource
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarFallbackSetter
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarSelector
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarImpostorDeletionSource
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarImpostorBuilder
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarProfileLoader
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarProfileScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.NetworkAvatarDeleter
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.NetworkAvatarEditor
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.NetworkAvatarModerationSource
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.NetworkAvatarFallbackSetter
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.NetworkAvatarProfileLoader
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.NetworkAvatarSelector
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryUploader
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.NetworkAvatarGalleryUploader
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.NetworkAvatarImpostorDeletionSource
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.NetworkAvatarImpostorBuilder
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GalleryScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.favorites.FavoritesGroupsModel
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GalleryDataSource
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GallerySelectionSessionStore
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.NetworkGalleryDataSource
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.CropTransformCalculator
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.AvatarCoverCanvasSpec
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.DefaultPrintImageProcessor
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.ImageEditorSubmitter
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.ImageEditorTarget
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.NetworkImageEditorSubmitter
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageEditorScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageEditorSessionStore
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageLimits
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageProcessor
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.canvasSpec
-import io.github.vrcmteam.vrcm.presentation.screens.group.GroupProfileScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.home.HomeScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.inventory.InventoryScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.MeetupCardScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.notification.NotificationCenterModel
-import io.github.vrcmteam.vrcm.presentation.screens.settings.RewardCodeScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.settings.AuthenticatedInviteMessageSlotsSource
-import io.github.vrcmteam.vrcm.presentation.screens.settings.InviteMessageSlotsModel
-import io.github.vrcmteam.vrcm.presentation.screens.settings.InviteMessageSlotsSource
-import io.github.vrcmteam.vrcm.presentation.screens.settings.PlayerModerationListScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.editor.MeetupPhotoPreparer
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.editor.MeetupPhotoSelectionCoordinator
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.editor.MeetupPhotoSessionStore
-import io.github.vrcmteam.vrcm.presentation.screens.home.pager.FriendListPagerModel
-import io.github.vrcmteam.vrcm.presentation.screens.home.pager.FriendLocationPagerModel
-import io.github.vrcmteam.vrcm.presentation.screens.home.pager.GroupInstancePagerModel
-import io.github.vrcmteam.vrcm.presentation.screens.home.pager.SearchListPagerModel
-import io.github.vrcmteam.vrcm.presentation.screens.user.FriendNetworkScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.user.MutualFriendsScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.user.UserProfileScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.world.RecentWorldsScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldProfileScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.world.NetworkWorldEditor
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldEditor
-import io.github.vrcmteam.vrcm.presentation.screens.world.NetworkWorldImageEditor
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldImageEditor
-import io.github.vrcmteam.vrcm.presentation.settings.SettingsModel
-import io.github.vrcmteam.vrcm.presentation.settings.theme.ThemeColor
-import io.github.vrcmteam.vrcm.network.api.inventory.InventoryApi
-import io.github.vrcmteam.vrcm.service.AuthService
-import io.github.vrcmteam.vrcm.service.PrintUploadService
-import io.github.vrcmteam.vrcm.service.PrintUploader
-import io.github.vrcmteam.vrcm.service.FriendActivityService
-import io.github.vrcmteam.vrcm.service.FriendService
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
+import com.vrcn.app.presentation.screens.auth.AuthScreenModel
+import com.vrcn.app.presentation.screens.activity.FriendActivityTimelineModel
+import com.vrcn.app.presentation.favorites.AuthenticatedFavoriteEntrySource
+import com.vrcn.app.presentation.favorites.FavoriteEntrySource
+import com.vrcn.app.presentation.screens.avatar.AvatarGalleryLoader
+import com.vrcn.app.presentation.screens.avatar.NetworkAvatarGalleryLoader
+import com.vrcn.app.presentation.screens.avatar.AvatarCoverLimits
+import com.vrcn.app.presentation.screens.avatar.AvatarDeleter
+import com.vrcn.app.presentation.screens.avatar.AvatarDeletionResultStore
+import com.vrcn.app.presentation.screens.avatar.AvatarEditor
+import com.vrcn.app.presentation.screens.avatar.AvatarModerationSource
+import com.vrcn.app.presentation.screens.avatar.AvatarFallbackSetter
+import com.vrcn.app.presentation.screens.avatar.AvatarSelector
+import com.vrcn.app.presentation.screens.avatar.AvatarImpostorDeletionSource
+import com.vrcn.app.presentation.screens.avatar.AvatarImpostorBuilder
+import com.vrcn.app.presentation.screens.avatar.AvatarProfileLoader
+import com.vrcn.app.presentation.screens.avatar.AvatarProfileScreenModel
+import com.vrcn.app.presentation.screens.avatar.NetworkAvatarDeleter
+import com.vrcn.app.presentation.screens.avatar.NetworkAvatarEditor
+import com.vrcn.app.presentation.screens.avatar.NetworkAvatarModerationSource
+import com.vrcn.app.presentation.screens.avatar.NetworkAvatarFallbackSetter
+import com.vrcn.app.presentation.screens.avatar.NetworkAvatarProfileLoader
+import com.vrcn.app.presentation.screens.avatar.NetworkAvatarSelector
+import com.vrcn.app.presentation.screens.avatar.AvatarGalleryUploader
+import com.vrcn.app.presentation.screens.avatar.NetworkAvatarGalleryUploader
+import com.vrcn.app.presentation.screens.avatar.NetworkAvatarImpostorDeletionSource
+import com.vrcn.app.presentation.screens.avatar.NetworkAvatarImpostorBuilder
+import com.vrcn.app.presentation.screens.gallery.GalleryScreenModel
+import com.vrcn.app.presentation.screens.favorites.FavoritesGroupsModel
+import com.vrcn.app.presentation.screens.gallery.GalleryDataSource
+import com.vrcn.app.presentation.screens.gallery.GallerySelectionSessionStore
+import com.vrcn.app.presentation.screens.gallery.NetworkGalleryDataSource
+import com.vrcn.app.presentation.screens.gallery.editor.CropTransformCalculator
+import com.vrcn.app.presentation.screens.gallery.editor.AvatarCoverCanvasSpec
+import com.vrcn.app.presentation.screens.gallery.editor.DefaultPrintImageProcessor
+import com.vrcn.app.presentation.screens.gallery.editor.ImageEditorSubmitter
+import com.vrcn.app.presentation.screens.gallery.editor.ImageEditorTarget
+import com.vrcn.app.presentation.screens.gallery.editor.NetworkImageEditorSubmitter
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageEditorScreenModel
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageEditorSessionStore
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageLimits
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageProcessor
+import com.vrcn.app.presentation.screens.gallery.editor.canvasSpec
+import com.vrcn.app.presentation.screens.group.GroupProfileScreenModel
+import com.vrcn.app.presentation.screens.home.HomeScreenModel
+import com.vrcn.app.presentation.screens.inventory.InventoryScreenModel
+import com.vrcn.app.presentation.screens.meetup.MeetupCardScreenModel
+import com.vrcn.app.presentation.screens.notification.NotificationCenterModel
+import com.vrcn.app.presentation.screens.settings.RewardCodeScreenModel
+import com.vrcn.app.presentation.screens.settings.AuthenticatedInviteMessageSlotsSource
+import com.vrcn.app.presentation.screens.settings.InviteMessageSlotsModel
+import com.vrcn.app.presentation.screens.settings.InviteMessageSlotsSource
+import com.vrcn.app.presentation.screens.settings.PlayerModerationListScreenModel
+import com.vrcn.app.presentation.screens.meetup.editor.MeetupPhotoPreparer
+import com.vrcn.app.presentation.screens.meetup.editor.MeetupPhotoSelectionCoordinator
+import com.vrcn.app.presentation.screens.meetup.editor.MeetupPhotoSessionStore
+import com.vrcn.app.presentation.screens.home.pager.FriendListPagerModel
+import com.vrcn.app.presentation.screens.home.pager.FriendLocationPagerModel
+import com.vrcn.app.presentation.screens.home.pager.GroupInstancePagerModel
+import com.vrcn.app.presentation.screens.home.pager.SearchListPagerModel
+import com.vrcn.app.presentation.screens.user.FriendNetworkScreenModel
+import com.vrcn.app.presentation.screens.user.MutualFriendsScreenModel
+import com.vrcn.app.presentation.screens.user.UserProfileScreenModel
+import com.vrcn.app.presentation.screens.world.RecentWorldsScreenModel
+import com.vrcn.app.presentation.screens.world.WorldProfileScreenModel
+import com.vrcn.app.presentation.screens.world.NetworkWorldEditor
+import com.vrcn.app.presentation.screens.world.WorldEditor
+import com.vrcn.app.presentation.screens.world.NetworkWorldImageEditor
+import com.vrcn.app.presentation.screens.world.WorldImageEditor
+import com.vrcn.app.presentation.settings.SettingsModel
+import com.vrcn.app.presentation.settings.theme.ThemeColor
+import com.vrcn.app.network.api.inventory.InventoryApi
+import com.vrcn.app.service.AuthService
+import com.vrcn.app.service.PrintUploadService
+import com.vrcn.app.service.PrintUploader
+import com.vrcn.app.service.FriendActivityService
+import com.vrcn.app.service.FriendService
+import com.vrcn.app.core.shared.SharedFlowCentre
 import io.ktor.client.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -93,7 +93,7 @@ import org.koin.core.module.Module
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.onClose
 import org.koin.core.module.dsl.singleOf
-import io.github.vrcmteam.vrcm.presentation.screens.scan.QrScannerModel
+import com.vrcn.app.presentation.screens.scan.QrScannerModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
@@ -109,7 +109,7 @@ val presentationModule: Module = module {
     viewModelOf(::AuthScreenModel)
     viewModel { FriendActivityTimelineModel(get<FriendActivityService>()) }
     viewModelOf(::HomeScreenModel)
-    viewModel { QrScannerModel(get(), io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre.currentSession, get()) }
+    viewModel { QrScannerModel(get(), com.vrcn.app.core.shared.SharedFlowCentre.currentSession, get()) }
     viewModel {
         InventoryScreenModel(
             authService = get<AuthService>(),
@@ -281,7 +281,7 @@ private val imageLoaderDefinition: Definition<ImageLoader> = {
         .diskCache {
             DiskCache.Builder()
                 .maxSizePercent(0.03)
-                .directory(FileSystem.SYSTEM_TEMPORARY_DIRECTORY / "vrcm_coil_disk_cache")
+                .directory(FileSystem.SYSTEM_TEMPORARY_DIRECTORY / "vrcn_coil_disk_cache")
                 .build()
         }
         .crossfade(500)

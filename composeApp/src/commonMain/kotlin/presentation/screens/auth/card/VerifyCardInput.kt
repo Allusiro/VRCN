@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.auth.card
+package com.vrcn.app.presentation.screens.auth.card
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,19 +14,19 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.compoments.CodeTextField
-import io.github.vrcmteam.vrcm.presentation.compoments.LoadingButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButtonSize
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButtonStyle
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppShapes
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTextField
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.screens.auth.data.AuthCardPage
-import io.github.vrcmteam.vrcm.presentation.screens.auth.data.AuthUIState
-import io.github.vrcmteam.vrcm.presentation.screens.auth.data.normalizeVerifyCode
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
+import com.vrcn.app.presentation.compoments.CodeTextField
+import com.vrcn.app.presentation.compoments.LoadingButton
+import com.vrcn.app.presentation.designsystem.AppButton
+import com.vrcn.app.presentation.designsystem.AppButtonSize
+import com.vrcn.app.presentation.designsystem.AppButtonStyle
+import com.vrcn.app.presentation.designsystem.AppShapes
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTextField
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.screens.auth.data.AuthCardPage
+import com.vrcn.app.presentation.screens.auth.data.AuthUIState
+import com.vrcn.app.presentation.screens.auth.data.normalizeVerifyCode
+import com.vrcn.app.presentation.settings.locale.strings
 
 @Composable
 fun VerifyCardInput(

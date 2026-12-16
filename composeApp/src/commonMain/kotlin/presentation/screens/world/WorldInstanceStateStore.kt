@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.presentation.screens.world
+package com.vrcn.app.presentation.screens.world
 
-import io.github.vrcmteam.vrcm.network.api.instances.data.InstanceCloseResponse
-import io.github.vrcmteam.vrcm.network.api.instances.data.InstanceData
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.InstanceVo
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.InstanceVo.Owner
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.WorldProfileVo
+import com.vrcn.app.network.api.instances.data.InstanceCloseResponse
+import com.vrcn.app.network.api.instances.data.InstanceData
+import com.vrcn.app.presentation.screens.world.data.InstanceVo
+import com.vrcn.app.presentation.screens.world.data.InstanceVo.Owner
+import com.vrcn.app.presentation.screens.world.data.WorldProfileVo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock

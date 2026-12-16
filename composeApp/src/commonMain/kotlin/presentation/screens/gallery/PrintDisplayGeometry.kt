@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery
+package com.vrcn.app.presentation.screens.gallery
 
 import androidx.compose.animation.BoundsTransform
 import androidx.compose.animation.AnimatedVisibilityScope
@@ -31,10 +31,10 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.animations.DefaultSpring
-import io.github.vrcmteam.vrcm.presentation.compoments.LocalSharedTransitionDialogScope
-import io.github.vrcmteam.vrcm.presentation.compoments.sharedElementBy
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintCanvasSpec
+import com.vrcn.app.presentation.animations.DefaultSpring
+import com.vrcn.app.presentation.compoments.LocalSharedTransitionDialogScope
+import com.vrcn.app.presentation.compoments.sharedElementBy
+import com.vrcn.app.presentation.screens.gallery.editor.PrintCanvasSpec
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt

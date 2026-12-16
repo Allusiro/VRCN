@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.storage.meetup
+package com.vrcn.app.storage.meetup
 
-import io.github.vrcmteam.vrcm.AppPlatform
+import com.vrcn.app.AppPlatform
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -19,7 +19,7 @@ internal actual fun meetupCardAssetRoot(appPlatform: AppPlatform): Path {
         domainMask = NSUserDomainMask,
         expandTilde = true,
     ).first() as String
-    val directory = "$applicationSupport/VRCM"
+    val directory = "$applicationSupport/VRCN"
     NSFileManager.defaultManager.createDirectoryAtPath(
         path = directory,
         withIntermediateDirectories = true,

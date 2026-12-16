@@ -1,41 +1,41 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.pager
+package com.vrcn.app.presentation.screens.home.pager
 
 import com.russhwolf.settings.MapSettings
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.AccountWebSocketEvent
-import io.github.vrcmteam.vrcm.core.shared.AuthenticatedAccount
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.di.supports.PersistentCookiesStorage
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.auth.AuthApi
-import io.github.vrcmteam.vrcm.network.api.avatars.AvatarsApi
-import io.github.vrcmteam.vrcm.network.api.favorite.FavoriteApi
-import io.github.vrcmteam.vrcm.network.api.friends.FriendsApi
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.network.api.worlds.WorldsApi
-import io.github.vrcmteam.vrcm.network.websocket.data.WebSocketEvent
-import io.github.vrcmteam.vrcm.network.websocket.data.content.FriendActiveContent
-import io.github.vrcmteam.vrcm.network.websocket.data.content.UserContent
-import io.github.vrcmteam.vrcm.network.websocket.data.type.FriendEvents
-import io.github.vrcmteam.vrcm.service.AuthService
-import io.github.vrcmteam.vrcm.service.FavoriteService
-import io.github.vrcmteam.vrcm.service.FriendService
-import io.github.vrcmteam.vrcm.service.FriendStateSnapshot
-import io.github.vrcmteam.vrcm.service.UserProfileEnrichmentService
-import io.github.vrcmteam.vrcm.service.data.AccountDto
-import io.github.vrcmteam.vrcm.storage.AccountCacheManager
-import io.github.vrcmteam.vrcm.storage.AccountDao
-import io.github.vrcmteam.vrcm.storage.FavoriteLocalDao
-import io.github.vrcmteam.vrcm.storage.InMemoryFavoriteListCacheStore
-import io.github.vrcmteam.vrcm.storage.InMemoryFriendListCacheStore
-import io.github.vrcmteam.vrcm.storage.InMemorySecureStorage
-import io.github.vrcmteam.vrcm.storage.InMemoryUserProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.data.FriendListCache
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardAssetStore
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardConfigDao
-import io.github.vrcmteam.vrcm.testing.MainDispatcherTest
-import io.github.vrcmteam.vrcm.testing.clearAndJoin
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AccountWebSocketEvent
+import com.vrcn.app.core.shared.AuthenticatedAccount
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.di.supports.PersistentCookiesStorage
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.auth.AuthApi
+import com.vrcn.app.network.api.avatars.AvatarsApi
+import com.vrcn.app.network.api.favorite.FavoriteApi
+import com.vrcn.app.network.api.friends.FriendsApi
+import com.vrcn.app.network.api.friends.date.FriendData
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.network.api.worlds.WorldsApi
+import com.vrcn.app.network.websocket.data.WebSocketEvent
+import com.vrcn.app.network.websocket.data.content.FriendActiveContent
+import com.vrcn.app.network.websocket.data.content.UserContent
+import com.vrcn.app.network.websocket.data.type.FriendEvents
+import com.vrcn.app.service.AuthService
+import com.vrcn.app.service.FavoriteService
+import com.vrcn.app.service.FriendService
+import com.vrcn.app.service.FriendStateSnapshot
+import com.vrcn.app.service.UserProfileEnrichmentService
+import com.vrcn.app.service.data.AccountDto
+import com.vrcn.app.storage.AccountCacheManager
+import com.vrcn.app.storage.AccountDao
+import com.vrcn.app.storage.FavoriteLocalDao
+import com.vrcn.app.storage.InMemoryFavoriteListCacheStore
+import com.vrcn.app.storage.InMemoryFriendListCacheStore
+import com.vrcn.app.storage.InMemorySecureStorage
+import com.vrcn.app.storage.InMemoryUserProfileCacheStore
+import com.vrcn.app.storage.data.FriendListCache
+import com.vrcn.app.storage.meetup.MeetupCardAssetStore
+import com.vrcn.app.storage.meetup.MeetupCardConfigDao
+import com.vrcn.app.testing.MainDispatcherTest
+import com.vrcn.app.testing.clearAndJoin
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope
@@ -122,7 +122,7 @@ class FriendListPagerModelTest : MainDispatcherTest() {
         val accountCacheManager = AccountCacheManager(
             friendListCacheStore = friendListCacheStore,
             userProfileCacheStore = InMemoryUserProfileCacheStore(),
-            friendActivityStore = io.github.vrcmteam.vrcm.storage.NoOpFriendActivityCacheStore,
+            friendActivityStore = com.vrcn.app.storage.NoOpFriendActivityCacheStore,
             meetupCardConfigDao = MeetupCardConfigDao(MapSettings()),
             meetupCardAssetStore = MeetupCardAssetStore(
                 FakeFileSystem(),
@@ -201,7 +201,7 @@ class FriendListPagerModelTest : MainDispatcherTest() {
         val accountCacheManager = AccountCacheManager(
             friendListCacheStore = friendListCacheStore,
             userProfileCacheStore = InMemoryUserProfileCacheStore(),
-            friendActivityStore = io.github.vrcmteam.vrcm.storage.NoOpFriendActivityCacheStore,
+            friendActivityStore = com.vrcn.app.storage.NoOpFriendActivityCacheStore,
             meetupCardConfigDao = MeetupCardConfigDao(MapSettings()),
             meetupCardAssetStore = MeetupCardAssetStore(
                 FakeFileSystem(),
@@ -336,7 +336,7 @@ class FriendListPagerModelTest : MainDispatcherTest() {
         val accountCacheManager = AccountCacheManager(
             friendListCacheStore = friendListCacheStore,
             userProfileCacheStore = InMemoryUserProfileCacheStore(),
-            friendActivityStore = io.github.vrcmteam.vrcm.storage.NoOpFriendActivityCacheStore,
+            friendActivityStore = com.vrcn.app.storage.NoOpFriendActivityCacheStore,
             meetupCardConfigDao = MeetupCardConfigDao(MapSettings()),
             meetupCardAssetStore = MeetupCardAssetStore(
                 FakeFileSystem(),
@@ -964,7 +964,7 @@ class FriendListPagerModelTest : MainDispatcherTest() {
         val accountCacheManager = AccountCacheManager(
             friendListCacheStore = friendListCacheStore,
             userProfileCacheStore = InMemoryUserProfileCacheStore(),
-            friendActivityStore = io.github.vrcmteam.vrcm.storage.NoOpFriendActivityCacheStore,
+            friendActivityStore = com.vrcn.app.storage.NoOpFriendActivityCacheStore,
             meetupCardConfigDao = MeetupCardConfigDao(MapSettings()),
             meetupCardAssetStore = MeetupCardAssetStore(
                 FakeFileSystem(),

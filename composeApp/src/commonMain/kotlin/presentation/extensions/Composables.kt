@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.extensions
+package com.vrcn.app.presentation.extensions
 
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.systemBars
@@ -6,9 +6,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.navigation.AppNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.currentOrThrow
+import com.vrcn.app.presentation.navigation.AppNavigator
+import com.vrcn.app.presentation.navigation.LocalNavigator
+import com.vrcn.app.presentation.navigation.currentOrThrow
 
 val currentNavigator: AppNavigator
     @Composable

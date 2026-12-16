@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.auth.data
+package com.vrcn.app.presentation.screens.auth.data
 
 data class AuthUIState(
     val userId: String = "",

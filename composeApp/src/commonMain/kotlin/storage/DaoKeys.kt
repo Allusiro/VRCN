@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
-import io.github.vrcmteam.vrcm.network.api.attributes.CookieNames
+import com.vrcn.app.network.api.attributes.CookieNames
 
 object DaoKeys{
 
-    const val PREFIX = "vrcm"
+    const val PREFIX = "vrcn"
 
     /**
      * 是否是当前的

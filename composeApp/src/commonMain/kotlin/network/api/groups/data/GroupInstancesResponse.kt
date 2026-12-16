@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.network.api.groups.data
+package com.vrcn.app.network.api.groups.data
 
-import io.github.vrcmteam.vrcm.network.api.instances.data.InstanceData
+import com.vrcn.app.network.api.instances.data.InstanceData
 import kotlinx.serialization.Serializable
 
 @Serializable

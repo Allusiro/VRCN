@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.websocket.data.type
+package com.vrcn.app.network.websocket.data.type
 
 object NotificationEvents {
     /**

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.user
+package com.vrcn.app.presentation.screens.user
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -12,11 +12,11 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
-import io.github.vrcmteam.vrcm.presentation.screens.user.data.UserProfileVo
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.presentation.designsystem.*
+import com.vrcn.app.presentation.screens.user.data.UserProfileVo
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
 
 private val LANGUAGE_OPTIONS = listOf(
     "eng" to "English", "kor" to "Korean", "rus" to "Russian",

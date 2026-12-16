@@ -1,6 +1,6 @@
-# VRCM 产品介绍页
+# VRCN 产品介绍页
 
-面向用户的单页介绍，线上地址：https://vrcm-team.github.io/VRCM/ （由 `.github/workflows/pages.yml` 在 `main` 分支改动本目录时自动部署）。
+面向用户的单页介绍，线上地址：https://vrcn-team.github.io/VRCN/ （由 `.github/workflows/pages.yml` 在 `main` 分支改动本目录时自动部署）。
 
 ```
 docs/介绍页/

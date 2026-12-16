@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.network.api.notification
+package com.vrcn.app.network.api.notification
 
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.NotificationItemData
+import com.vrcn.app.presentation.screens.home.data.NotificationItemData
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -101,7 +101,7 @@ class NotificationApiTest {
             defaultRequest { url("https://api.vrchat.cloud/api/1/") }
         }
 
-        io.github.vrcmteam.vrcm.network.api.invite.InviteApi(client).respondInviteWithPhoto(
+        com.vrcn.app.network.api.invite.InviteApi(client).respondInviteWithPhoto(
             notificationId = "not_response",
             responseSlot = 3,
             imageBytes = byteArrayOf(
@@ -130,7 +130,7 @@ class NotificationApiTest {
         }
 
         kotlin.test.assertFailsWith<IllegalArgumentException> {
-            io.github.vrcmteam.vrcm.network.api.invite.InviteApi(client)
+            com.vrcn.app.network.api.invite.InviteApi(client)
                 .respondInviteWithPhoto("not_response", 12, byteArrayOf())
         }
         kotlin.test.assertEquals(0, requestCount)

@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.presentation.theme
+package com.vrcn.app.presentation.theme
 
 import androidx.compose.ui.graphics.Color
-import io.github.vrcmteam.vrcm.network.api.attributes.TrustRank
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.attributes.TrustRank
+import com.vrcn.app.network.api.attributes.UserStatus
 
 object GameColor {
     object Status {

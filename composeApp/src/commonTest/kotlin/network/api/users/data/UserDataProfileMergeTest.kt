@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.network.api.users.data
+package com.vrcn.app.network.api.users.data
 
-import io.github.vrcmteam.vrcm.network.api.attributes.AgeVerificationStatus
-import io.github.vrcmteam.vrcm.network.api.attributes.UserState
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.profile.data.ProfileAppearanceData
+import com.vrcn.app.network.api.attributes.AgeVerificationStatus
+import com.vrcn.app.network.api.attributes.UserState
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.profile.data.ProfileAppearanceData
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

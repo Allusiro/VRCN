@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -17,9 +17,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
 import coil3.ImageLoader
 import coil3.PlatformContext
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.screens.user.data.UserProfileVo
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.screens.user.data.UserProfileVo
 import org.koin.compose.KoinApplication
 import org.koin.dsl.module
 import kotlin.test.Test
@@ -237,7 +237,7 @@ class UserStatusRowSharedTransitionTest {
         const val ScaleToBoundsModifierName = "androidx.compose.animation.SkipToLookaheadSizeElement"
         const val SharedBoundsNodeElementName = "androidx.compose.animation.SharedBoundsNodeElement"
         const val StringSharedElementKeyName =
-            "io.github.vrcmteam.vrcm.presentation.compoments.StringSharedElementKey"
+            "com.vrcn.app.presentation.compoments.StringSharedElementKey"
         const val UserId = "usr_shared_transition"
         const val StableUserId = "usr_stable_shared_transition"
         const val UserName = "Shared Transition User"

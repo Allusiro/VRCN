@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.supports
+package com.vrcn.app.presentation.supports
 
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.runtime.Composable

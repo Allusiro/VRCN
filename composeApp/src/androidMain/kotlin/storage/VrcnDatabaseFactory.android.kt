@@ -1,21 +1,21 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.driver.AndroidSQLiteDriver
 import androidx.sqlite.SQLiteDriver
-import io.github.vrcmteam.vrcm.AndroidAppPlatform
-import io.github.vrcmteam.vrcm.AppPlatform
+import com.vrcn.app.AndroidAppPlatform
+import com.vrcn.app.AppPlatform
 
 internal actual fun statisticsSQLiteDriver(): SQLiteDriver = AndroidSQLiteDriver()
 
-internal actual fun platformVrcmDatabaseBuilder(
+internal actual fun platformVrcnDatabaseBuilder(
     appPlatform: AppPlatform,
-): RoomDatabase.Builder<VrcmDatabase> {
+): RoomDatabase.Builder<VrcnDatabase> {
     val context = (appPlatform as AndroidAppPlatform).context
     return Room.databaseBuilder(
         context = context,
-        klass = VrcmDatabase::class.java,
-        name = context.getDatabasePath(VRCM_DATABASE_NAME).absolutePath,
+        klass = VrcnDatabase::class.java,
+        name = context.getDatabasePath(VRCN_DATABASE_NAME).absolutePath,
     ).setDriver(AndroidSQLiteDriver())
 }

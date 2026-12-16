@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup
+package com.vrcn.app.presentation.screens.meetup
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size

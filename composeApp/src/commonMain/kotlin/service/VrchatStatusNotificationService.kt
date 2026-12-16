@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.network.api.status.VrchatStatusApi
-import io.github.vrcmteam.vrcm.presentation.notifications.FriendOnlineNotifier
-import io.github.vrcmteam.vrcm.storage.SettingsDao
+import com.vrcn.app.network.api.status.VrchatStatusApi
+import com.vrcn.app.presentation.notifications.FriendOnlineNotifier
+import com.vrcn.app.storage.SettingsDao
 import org.koin.core.logger.Logger
 
 internal sealed interface VrchatStatusTransition {

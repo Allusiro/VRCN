@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.core.shared
+package com.vrcn.app.core.shared
 
 object AppConst {
     const val APP_NAME = "VRCN"

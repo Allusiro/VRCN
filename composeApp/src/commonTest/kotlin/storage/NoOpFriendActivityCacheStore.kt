@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 object NoOpFriendActivityCacheStore : FriendActivityCacheStore {
     override suspend fun clearAccount(ownerUserId: String) = Unit

@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm.presentation.screens.user
+package com.vrcn.app.presentation.screens.user
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.network.api.users.data.PlayerInteractionModerationData
-import io.github.vrcmteam.vrcm.network.api.users.data.PlayerInteractionOverride
-import io.github.vrcmteam.vrcm.network.api.users.data.PlayerInteractionSnapshot
-import io.github.vrcmteam.vrcm.network.api.users.data.resolvePlayerInteractionSnapshot
-import io.github.vrcmteam.vrcm.service.AuthService
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.network.api.users.data.PlayerInteractionModerationData
+import com.vrcn.app.network.api.users.data.PlayerInteractionOverride
+import com.vrcn.app.network.api.users.data.PlayerInteractionSnapshot
+import com.vrcn.app.network.api.users.data.resolvePlayerInteractionSnapshot
+import com.vrcn.app.service.AuthService
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.flow.MutableStateFlow

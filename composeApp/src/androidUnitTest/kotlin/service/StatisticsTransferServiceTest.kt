@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
 import android.content.ContentProvider
 import android.content.ContentValues
@@ -9,14 +9,14 @@ import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
 import androidx.room.Room
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.service.data.AccountDto
-import io.github.vrcmteam.vrcm.storage.FriendActivitySummaryEntity
-import io.github.vrcmteam.vrcm.storage.RoomFriendActivityStore
-import io.github.vrcmteam.vrcm.storage.StatisticsArchive
-import io.github.vrcmteam.vrcm.storage.StatisticsSnapshot
-import io.github.vrcmteam.vrcm.storage.VrcmDatabase
-import io.github.vrcmteam.vrcm.storage.statisticsSQLiteDriver
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.service.data.AccountDto
+import com.vrcn.app.storage.FriendActivitySummaryEntity
+import com.vrcn.app.storage.RoomFriendActivityStore
+import com.vrcn.app.storage.StatisticsArchive
+import com.vrcn.app.storage.StatisticsSnapshot
+import com.vrcn.app.storage.VrcnDatabase
+import com.vrcn.app.storage.statisticsSQLiteDriver
 import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.manualFileKitCoreInitialization
@@ -85,7 +85,7 @@ class StatisticsTransferServiceTest {
     ) = runBlocking {
         val context = RuntimeEnvironment.getApplication()
         FileKit.manualFileKitCoreInitialization(context)
-        val database = Room.inMemoryDatabaseBuilder<VrcmDatabase>(context)
+        val database = Room.inMemoryDatabaseBuilder<VrcnDatabase>(context)
             .setDriver(statisticsSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
             .build()
@@ -118,7 +118,7 @@ class StatisticsTransferServiceTest {
     )
 
     private class StatisticsDocumentProvider(private val file: File) : ContentProvider() {
-        val uri: Uri = Uri.parse("content://vrcm.statistics.test/document/backup")
+        val uri: Uri = Uri.parse("content://vrcn.statistics.test/document/backup")
         var reportedSize: Long? = file.length()
         var includeSize = true
 

@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.presentation.screens.user
+package com.vrcn.app.presentation.screens.user
 
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
-import io.github.vrcmteam.vrcm.storage.data.WorldDetailRevision
+import com.vrcn.app.network.api.worlds.data.WorldData
+import com.vrcn.app.storage.data.WorldDetailRevision
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

@@ -1,15 +1,15 @@
-package io.github.vrcmteam.vrcm.network.api.avatars
+package com.vrcn.app.network.api.avatars
 
-import io.github.vrcmteam.vrcm.core.extensions.fetchDataList
-import io.github.vrcmteam.vrcm.network.api.attributes.AVATARS_API_PREFIX
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarImpostorQueueStats
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarImpostorServiceStatus
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarSelectionData
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarStyle
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarUpdateData
-import io.github.vrcmteam.vrcm.network.api.auth.data.CurrentUserData
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.core.extensions.fetchDataList
+import com.vrcn.app.network.api.attributes.AVATARS_API_PREFIX
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.network.api.avatars.data.AvatarImpostorQueueStats
+import com.vrcn.app.network.api.avatars.data.AvatarImpostorServiceStatus
+import com.vrcn.app.network.api.avatars.data.AvatarSelectionData
+import com.vrcn.app.network.api.avatars.data.AvatarStyle
+import com.vrcn.app.network.api.avatars.data.AvatarUpdateData
+import com.vrcn.app.network.api.auth.data.CurrentUserData
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.http.*

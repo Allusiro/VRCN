@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.pager
+package com.vrcn.app.presentation.screens.home.pager
 
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.layout.Arrangement
@@ -22,21 +22,21 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.presentation.adaptive.AppWindowWidthClass
-import io.github.vrcmteam.vrcm.presentation.adaptive.LocalAppWindowWidthClass
-import io.github.vrcmteam.vrcm.presentation.compoments.InviteSelf
-import io.github.vrcmteam.vrcm.presentation.compoments.ListStateOverlay
-import io.github.vrcmteam.vrcm.presentation.compoments.LocationCard
-import io.github.vrcmteam.vrcm.presentation.compoments.RefreshBox
-import io.github.vrcmteam.vrcm.presentation.compoments.withContentTopInset
-import io.github.vrcmteam.vrcm.presentation.extensions.animateScrollToFirst
-import io.github.vrcmteam.vrcm.presentation.extensions.currentNavigator
-import io.github.vrcmteam.vrcm.presentation.extensions.getInsetPadding
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.FriendLocation
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.WorldProfileVo
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.presentation.adaptive.AppWindowWidthClass
+import com.vrcn.app.presentation.adaptive.LocalAppWindowWidthClass
+import com.vrcn.app.presentation.compoments.InviteSelf
+import com.vrcn.app.presentation.compoments.ListStateOverlay
+import com.vrcn.app.presentation.compoments.LocationCard
+import com.vrcn.app.presentation.compoments.RefreshBox
+import com.vrcn.app.presentation.compoments.withContentTopInset
+import com.vrcn.app.presentation.extensions.animateScrollToFirst
+import com.vrcn.app.presentation.extensions.currentNavigator
+import com.vrcn.app.presentation.extensions.getInsetPadding
+import com.vrcn.app.presentation.screens.home.data.FriendLocation
+import com.vrcn.app.presentation.screens.world.WorldProfileScreen
+import com.vrcn.app.presentation.screens.world.data.WorldProfileVo
+import com.vrcn.app.presentation.settings.locale.strings
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 

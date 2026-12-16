@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.presentation.screens.avatar
+package com.vrcn.app.presentation.screens.avatar
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.network.api.files.data.FileData
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.network.api.files.data.FileData
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs

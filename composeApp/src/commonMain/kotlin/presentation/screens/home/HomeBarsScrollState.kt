@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home
+package com.vrcn.app.presentation.screens.home
 
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.animate
@@ -17,7 +17,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Velocity
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.designsystem.AppTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch

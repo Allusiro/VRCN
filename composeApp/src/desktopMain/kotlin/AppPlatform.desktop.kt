@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 class DesktopAppPlatform : AppPlatform {
     override val name: String  = System.getProperty("os.name")

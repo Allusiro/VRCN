@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.presentation.notifications
+package com.vrcn.app.presentation.notifications
 
 import android.app.Application
 import android.app.Notification
 import android.graphics.Bitmap
 import android.text.format.DateFormat
-import io.github.vrcmteam.vrcm.service.NotificationLaunchDestination
+import com.vrcn.app.service.NotificationLaunchDestination
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner

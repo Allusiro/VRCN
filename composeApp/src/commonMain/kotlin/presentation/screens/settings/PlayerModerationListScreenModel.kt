@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm.presentation.screens.settings
+package com.vrcn.app.presentation.screens.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.playermoderation.data.PlayerModerationData
-import io.github.vrcmteam.vrcm.network.api.playermoderation.data.PlayerModerationType
-import io.github.vrcmteam.vrcm.service.PlayerModerationCleanupResponse
-import io.github.vrcmteam.vrcm.service.PlayerModerationCleanupSource
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.playermoderation.data.PlayerModerationData
+import com.vrcn.app.network.api.playermoderation.data.PlayerModerationType
+import com.vrcn.app.service.PlayerModerationCleanupResponse
+import com.vrcn.app.service.PlayerModerationCleanupSource
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart

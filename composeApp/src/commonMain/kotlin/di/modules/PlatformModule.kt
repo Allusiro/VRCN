@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.di.modules
+package com.vrcn.app.di.modules
 
 import org.koin.core.module.Module
 

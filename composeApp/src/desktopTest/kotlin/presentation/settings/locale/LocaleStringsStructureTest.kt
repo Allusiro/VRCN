@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.settings.locale
+package com.vrcn.app.presentation.settings.locale
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

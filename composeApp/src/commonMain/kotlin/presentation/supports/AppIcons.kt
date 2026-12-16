@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.supports
+package com.vrcn.app.presentation.supports
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType

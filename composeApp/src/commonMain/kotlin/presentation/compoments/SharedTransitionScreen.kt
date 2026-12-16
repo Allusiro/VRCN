@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.animation.*
 import androidx.compose.animation.SharedTransitionScope.*
@@ -36,23 +36,23 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
-import io.github.vrcmteam.vrcm.presentation.animations.DefaultBoundsTransform
-import io.github.vrcmteam.vrcm.presentation.animations.DefaultScreenTransition
-import io.github.vrcmteam.vrcm.presentation.animations.ParentClip
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppVerticalDivider
-import io.github.vrcmteam.vrcm.presentation.navigation.AppNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.AppRoute
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalBackNavigationPolicy
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalPaneSharedTransitionsEnabled
-import io.github.vrcmteam.vrcm.presentation.navigation.adaptivePaneMetadata
-import io.github.vrcmteam.vrcm.presentation.navigation.rememberAppListDetailSceneStrategy
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
+import com.vrcn.app.presentation.animations.DefaultBoundsTransform
+import com.vrcn.app.presentation.animations.DefaultScreenTransition
+import com.vrcn.app.presentation.animations.ParentClip
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.designsystem.AppVerticalDivider
+import com.vrcn.app.presentation.navigation.AppNavigator
+import com.vrcn.app.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.navigation.LocalBackNavigationPolicy
+import com.vrcn.app.presentation.navigation.LocalPaneSharedTransitionsEnabled
+import com.vrcn.app.presentation.navigation.adaptivePaneMetadata
+import com.vrcn.app.presentation.navigation.rememberAppListDetailSceneStrategy
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
 
-private const val AppRouteMetadataKey = "vrcm:app-route"
+private const val AppRouteMetadataKey = "vrcn:app-route"
 
 internal val Scene<AppRoute>.route: AppRoute
     get() = entries.last().metadata.getValue(AppRouteMetadataKey) as AppRoute

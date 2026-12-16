@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.websocket.data.content
+package com.vrcn.app.network.websocket.data.content
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject

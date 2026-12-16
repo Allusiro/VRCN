@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import android.content.Context
-import io.github.vrcmteam.vrcm.AndroidAppPlatform
+import com.vrcn.app.AndroidAppPlatform
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
@@ -15,24 +15,24 @@ import kotlin.test.assertEquals
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [24])
-class VrcmDatabaseFactoryTest {
+class VrcnDatabaseFactoryTest {
     private lateinit var context: Context
 
     @Before
     fun setUp() {
         context = RuntimeEnvironment.getApplication()
-        context.deleteDatabase(VRCM_DATABASE_NAME)
+        context.deleteDatabase(VRCN_DATABASE_NAME)
     }
 
     @After
     fun tearDown() {
-        context.deleteDatabase(VRCM_DATABASE_NAME)
+        context.deleteDatabase(VRCN_DATABASE_NAME)
     }
 
     @Test
     fun androidSystemSqliteSupportsTheRoomDatabaseAtMinSdk() = runBlocking {
-        val database = buildVrcmDatabase(
-            platformVrcmDatabaseBuilder(AndroidAppPlatform(context, EmptyLogger())),
+        val database = buildVrcnDatabase(
+            platformVrcnDatabaseBuilder(AndroidAppPlatform(context, EmptyLogger())),
         )
         try {
             val dao = database.friendActivityDao()

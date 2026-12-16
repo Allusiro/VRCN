@@ -1,13 +1,13 @@
 @file:Suppress("unused", "FunctionName")
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import androidx.compose.ui.window.ComposeUIViewController
-import io.github.vrcmteam.vrcm.di.commonModules
-import io.github.vrcmteam.vrcm.di.modules.platformModule
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.display.MeetupPresentationRootViewController
+import com.vrcn.app.di.commonModules
+import com.vrcn.app.di.modules.platformModule
+import com.vrcn.app.presentation.screens.meetup.display.MeetupPresentationRootViewController
 import org.koin.core.context.startKoin
 import platform.UIKit.UIViewController
-import io.github.vrcmteam.vrcm.service.ScanLaunchInbox
+import com.vrcn.app.service.ScanLaunchInbox
 
 private val scanLaunchInbox = ScanLaunchInbox()
 

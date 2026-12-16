@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.avatar
+package com.vrcn.app.presentation.screens.avatar
 
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.background
@@ -25,47 +25,47 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
-import io.github.vrcmteam.vrcm.presentation.navigation.AppDetailRoute
+import com.vrcn.app.presentation.designsystem.*
+import com.vrcn.app.presentation.navigation.AppDetailRoute
 import org.koin.compose.viewmodel.koinViewModel
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalNavigator
-import io.github.vrcmteam.vrcm.core.extensions.toLocalDate
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteType
-import io.github.vrcmteam.vrcm.network.api.files.FileApi
-import io.github.vrcmteam.vrcm.presentation.compoments.ABottomSheet
-import io.github.vrcmteam.vrcm.presentation.compoments.ATooltipBox
-import io.github.vrcmteam.vrcm.presentation.compoments.ContentReportSheet
-import io.github.vrcmteam.vrcm.presentation.compoments.FullTextMenuBox
-import io.github.vrcmteam.vrcm.presentation.compoments.LocalSharedSuffixKey
-import io.github.vrcmteam.vrcm.presentation.compoments.OfficialUrlShareButton
-import io.github.vrcmteam.vrcm.presentation.compoments.ProfileScaffold
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
-import io.github.vrcmteam.vrcm.presentation.compoments.sharedBoundsBy
-import io.github.vrcmteam.vrcm.presentation.extensions.currentNavigator
-import io.github.vrcmteam.vrcm.presentation.extensions.getInsetPadding
-import io.github.vrcmteam.vrcm.presentation.extensions.simpleClickable
-import io.github.vrcmteam.vrcm.presentation.extensions.simpleFormat
-import io.github.vrcmteam.vrcm.presentation.favorites.FavoriteEntryState
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.data.AvatarPlatformInfo
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.data.AvatarProfileVo
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.ImagePreviewDialog
-import io.github.vrcmteam.vrcm.presentation.compoments.LocationDialogContent
+import com.vrcn.app.presentation.navigation.LocalNavigator
+import com.vrcn.app.core.extensions.toLocalDate
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.attributes.FavoriteType
+import com.vrcn.app.network.api.files.FileApi
+import com.vrcn.app.presentation.compoments.ABottomSheet
+import com.vrcn.app.presentation.compoments.ATooltipBox
+import com.vrcn.app.presentation.compoments.ContentReportSheet
+import com.vrcn.app.presentation.compoments.FullTextMenuBox
+import com.vrcn.app.presentation.compoments.LocalSharedSuffixKey
+import com.vrcn.app.presentation.compoments.OfficialUrlShareButton
+import com.vrcn.app.presentation.compoments.ProfileScaffold
+import com.vrcn.app.presentation.compoments.ToastText
+import com.vrcn.app.presentation.compoments.sharedBoundsBy
+import com.vrcn.app.presentation.extensions.currentNavigator
+import com.vrcn.app.presentation.extensions.getInsetPadding
+import com.vrcn.app.presentation.extensions.simpleClickable
+import com.vrcn.app.presentation.extensions.simpleFormat
+import com.vrcn.app.presentation.favorites.FavoriteEntryState
+import com.vrcn.app.presentation.screens.avatar.data.AvatarPlatformInfo
+import com.vrcn.app.presentation.screens.avatar.data.AvatarProfileVo
+import com.vrcn.app.presentation.screens.gallery.ImagePreviewDialog
+import com.vrcn.app.presentation.compoments.LocationDialogContent
 import coil3.ImageLoader
 import coil3.compose.SubcomposeAsyncImage
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.ImageEditorTarget
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageEditorScreen
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageEditorSessionStore
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageProcessor
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.handoffPreparedImageToEditor
-import io.github.vrcmteam.vrcm.presentation.screens.user.UserProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.user.data.UserProfileVo
-import io.github.vrcmteam.vrcm.presentation.screens.world.components.FavoriteGroupBottomSheet
-import io.github.vrcmteam.vrcm.presentation.settings.locale.LocaleStrings
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.service.data.ContentReportType
-import io.github.vrcmteam.vrcm.service.data.ReportTarget
+import com.vrcn.app.presentation.screens.gallery.editor.ImageEditorTarget
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageEditorScreen
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageEditorSessionStore
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageProcessor
+import com.vrcn.app.presentation.screens.gallery.editor.handoffPreparedImageToEditor
+import com.vrcn.app.presentation.screens.user.UserProfileScreen
+import com.vrcn.app.presentation.screens.user.data.UserProfileVo
+import com.vrcn.app.presentation.screens.world.components.FavoriteGroupBottomSheet
+import com.vrcn.app.presentation.settings.locale.LocaleStrings
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.service.data.ContentReportType
+import com.vrcn.app.service.data.ReportTarget
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import org.koin.compose.koinInject
@@ -856,8 +856,8 @@ private fun AvatarGalleryMessage(
 
 @Composable
 private fun AvatarGalleryGrid(
-    files: List<io.github.vrcmteam.vrcm.network.api.files.data.FileData>,
-    onOpen: (io.github.vrcmteam.vrcm.network.api.files.data.FileData, Int) -> Unit,
+    files: List<com.vrcn.app.network.api.files.data.FileData>,
+    onOpen: (com.vrcn.app.network.api.files.data.FileData, Int) -> Unit,
 ) {
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
         val columns = if (maxWidth >= 560.dp) 3 else 2

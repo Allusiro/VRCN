@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.AppUpdateSource
-import io.github.vrcmteam.vrcm.core.shared.AppConst
-import io.github.vrcmteam.vrcm.network.api.appstore.AppStoreApi
-import io.github.vrcmteam.vrcm.network.api.appstore.data.AppStoreAppData
-import io.github.vrcmteam.vrcm.network.api.github.GitHubApi
-import io.github.vrcmteam.vrcm.service.data.VersionDto
-import io.github.vrcmteam.vrcm.storage.SettingsDao
+import com.vrcn.app.AppUpdateSource
+import com.vrcn.app.core.shared.AppConst
+import com.vrcn.app.network.api.appstore.AppStoreApi
+import com.vrcn.app.network.api.appstore.data.AppStoreAppData
+import com.vrcn.app.network.api.github.GitHubApi
+import com.vrcn.app.service.data.VersionDto
+import com.vrcn.app.storage.SettingsDao
 
 class VersionService(
     private val gitHubApi: GitHubApi,

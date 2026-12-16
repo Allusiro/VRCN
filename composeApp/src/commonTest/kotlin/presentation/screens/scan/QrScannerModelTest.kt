@@ -1,15 +1,15 @@
-package io.github.vrcmteam.vrcm.presentation.screens.scan
+package com.vrcn.app.presentation.screens.scan
 
 import androidx.lifecycle.ViewModelStore
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.AuthenticatedAccount
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
-import io.github.vrcmteam.vrcm.network.api.auth.data.DeviceAuthInfoData
-import io.github.vrcmteam.vrcm.network.api.auth.data.DeviceAuthGeolocationData
-import io.github.vrcmteam.vrcm.service.DeviceAuthGateway
-import io.github.vrcmteam.vrcm.service.SessionBoundResponse
-import io.github.vrcmteam.vrcm.service.data.AccountDto
-import io.github.vrcmteam.vrcm.testing.MainDispatcherTest
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AuthenticatedAccount
+import com.vrcn.app.network.supports.VRCApiException
+import com.vrcn.app.network.api.auth.data.DeviceAuthInfoData
+import com.vrcn.app.network.api.auth.data.DeviceAuthGeolocationData
+import com.vrcn.app.service.DeviceAuthGateway
+import com.vrcn.app.service.SessionBoundResponse
+import com.vrcn.app.service.data.AccountDto
+import com.vrcn.app.testing.MainDispatcherTest
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow

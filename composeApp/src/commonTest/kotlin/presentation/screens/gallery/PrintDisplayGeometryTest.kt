@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery
+package com.vrcn.app.presentation.screens.gallery
 
 import androidx.compose.ui.geometry.Rect
 import kotlin.test.Test

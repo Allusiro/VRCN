@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.invite.data.InviteMessageData
-import io.github.vrcmteam.vrcm.network.api.invite.data.InviteMessageType
-import io.github.vrcmteam.vrcm.service.data.AccountDto
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.invite.data.InviteMessageData
+import com.vrcn.app.network.api.invite.data.InviteMessageType
+import com.vrcn.app.service.data.AccountDto
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async

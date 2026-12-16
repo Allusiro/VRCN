@@ -1,15 +1,15 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup.editor
+package com.vrcn.app.presentation.screens.meetup.editor
 
 import androidx.compose.ui.graphics.ImageBitmap
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.CropRenderRequest
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.CropTransformCalculator
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.DecodeRequest
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.DecodedImage
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.ImageSize
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PlatformImageCodec
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageFailure
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupOrientation
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupPhotoSource
+import com.vrcn.app.presentation.screens.gallery.editor.CropRenderRequest
+import com.vrcn.app.presentation.screens.gallery.editor.CropTransformCalculator
+import com.vrcn.app.presentation.screens.gallery.editor.DecodeRequest
+import com.vrcn.app.presentation.screens.gallery.editor.DecodedImage
+import com.vrcn.app.presentation.screens.gallery.editor.ImageSize
+import com.vrcn.app.presentation.screens.gallery.editor.PlatformImageCodec
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageFailure
+import com.vrcn.app.storage.meetup.MeetupOrientation
+import com.vrcn.app.storage.meetup.MeetupPhotoSource
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

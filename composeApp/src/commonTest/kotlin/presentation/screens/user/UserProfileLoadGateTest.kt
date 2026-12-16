@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.user
+package com.vrcn.app.presentation.screens.user
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart

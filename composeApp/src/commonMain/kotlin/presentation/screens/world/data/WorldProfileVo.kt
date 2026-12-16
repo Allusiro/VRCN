@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.presentation.screens.world.data
+package com.vrcn.app.presentation.screens.world.data
 
-import io.github.vrcmteam.vrcm.network.api.files.data.PlatformFileSize
-import io.github.vrcmteam.vrcm.network.api.files.data.PlatformType
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
-import io.github.vrcmteam.vrcm.network.api.worlds.data.supportedPlatforms
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.HomeInstanceVo
+import com.vrcn.app.network.api.files.data.PlatformFileSize
+import com.vrcn.app.network.api.files.data.PlatformType
+import com.vrcn.app.network.api.worlds.data.WorldData
+import com.vrcn.app.network.api.worlds.data.supportedPlatforms
+import com.vrcn.app.presentation.screens.home.data.HomeInstanceVo
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 

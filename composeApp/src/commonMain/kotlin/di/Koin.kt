@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.di
+package com.vrcn.app.di
 
-import io.github.vrcmteam.vrcm.di.modules.networkModule
-import io.github.vrcmteam.vrcm.di.modules.presentationModule
-import io.github.vrcmteam.vrcm.di.modules.serviceModule
-import io.github.vrcmteam.vrcm.di.modules.storageModule
+import com.vrcn.app.di.modules.networkModule
+import com.vrcn.app.di.modules.presentationModule
+import com.vrcn.app.di.modules.serviceModule
+import com.vrcn.app.di.modules.storageModule
 
 
 val commonModules = listOf(presentationModule, serviceModule, storageModule, networkModule)

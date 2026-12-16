@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import android.content.Context
 import android.content.Intent
@@ -7,8 +7,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Environment
 import androidx.core.content.FileProvider
-import io.github.vrcmteam.vrcm.core.shared.AppConst
-import io.github.vrcmteam.vrcm.service.isNewerVersion
+import com.vrcn.app.core.shared.AppConst
+import com.vrcn.app.service.isNewerVersion
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
@@ -254,12 +254,12 @@ private val downloadMirrors = listOf(
 )
 private const val APK_MIME_TYPE = "application/vnd.android.package-archive"
 private const val UPDATE_DIRECTORY = "updates"
-private const val APK_NAME_PREFIX = "VRCM-"
+private const val APK_NAME_PREFIX = "VRCN-"
 private const val APK_NAME_SUFFIX = ".apk"
 
 /** 1.1.2、1.1.3 的应用内更新在这里记下 DownloadManager 的下载任务。 */
-private const val LEGACY_UPDATE_PREFS = "vrcm_update"
-private const val USER_AGENT = "VRCM/${AppConst.APP_VERSION}"
+private const val LEGACY_UPDATE_PREFS = "vrcn_update"
+private const val USER_AGENT = "VRCN/${AppConst.APP_VERSION}"
 private const val PROBE_TIMEOUT_MILLIS = 30_000L
 private const val CONNECT_TIMEOUT_MILLIS = 10_000L
 private const val STALL_TIMEOUT_MILLIS = 20_000L

@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup
+package com.vrcn.app.presentation.screens.meetup
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.DpSize
-import io.github.vrcmteam.vrcm.presentation.adaptive.LocalAppContentSize
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupOrientation
+import com.vrcn.app.presentation.adaptive.LocalAppContentSize
+import com.vrcn.app.storage.meetup.MeetupOrientation
 
 /**
  * 铭牌整页在指定方向下的实际尺寸：取页面内容区而非窗口——Desktop 上自绘标题栏

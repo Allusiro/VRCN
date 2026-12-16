@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
 import android.app.PendingIntent
 import android.app.Service
@@ -8,9 +8,9 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.IBinder
 import androidx.core.content.ContextCompat
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.websocket.WebSocketApi
-import io.github.vrcmteam.vrcm.presentation.notifications.FriendNotificationFactory
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.websocket.WebSocketApi
+import com.vrcn.app.presentation.notifications.FriendNotificationFactory
 import org.koin.core.logger.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -117,9 +117,9 @@ class FriendActivityForegroundService : Service() {
 
     companion object {
         internal const val ACTION_RESET_MONITORING_TIMER =
-            "io.github.vrcmteam.vrcm.action.RESET_MONITORING_TIMER"
+            "com.vrcn.app.action.RESET_MONITORING_TIMER"
         private const val ACTION_RESTORE_MONITOR_NOTIFICATION =
-            "io.github.vrcmteam.vrcm.action.RESTORE_MONITOR_NOTIFICATION"
+            "com.vrcn.app.action.RESTORE_MONITOR_NOTIFICATION"
         private const val MONITOR_ID = 0x5652434d
         private const val FALLBACK_REFRESH_INTERVAL_MILLIS = 15 * 60 * 1_000L
     }

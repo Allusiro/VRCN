@@ -1,28 +1,28 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.russhwolf.settings.MapSettings
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.AuthenticatedAccount
-import io.github.vrcmteam.vrcm.presentation.screens.activity.FriendActivityTimelineFilter
-import io.github.vrcmteam.vrcm.service.FriendActivityAccessType
-import io.github.vrcmteam.vrcm.service.FriendActivityBatch
-import io.github.vrcmteam.vrcm.service.FriendActivityEventType
-import io.github.vrcmteam.vrcm.service.FriendActivityEventDraft
-import io.github.vrcmteam.vrcm.service.FriendActivityInputSnapshot
-import io.github.vrcmteam.vrcm.service.FriendActivityObservation
-import io.github.vrcmteam.vrcm.service.FriendActivitySourceSnapshot
-import io.github.vrcmteam.vrcm.service.FriendActivityTrackingControl
-import io.github.vrcmteam.vrcm.service.FriendActivityTrackingState
-import io.github.vrcmteam.vrcm.service.FriendSocketPresenceEvent
-import io.github.vrcmteam.vrcm.service.FriendSocketPresenceType
-import io.github.vrcmteam.vrcm.service.FriendMeetingChange
-import io.github.vrcmteam.vrcm.service.data.AccountDto
-import io.github.vrcmteam.vrcm.service.toSocketPresenceInputSnapshot
-import io.github.vrcmteam.vrcm.service.trackFriendActivity
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardAssetStore
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardConfigDao
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AuthenticatedAccount
+import com.vrcn.app.presentation.screens.activity.FriendActivityTimelineFilter
+import com.vrcn.app.service.FriendActivityAccessType
+import com.vrcn.app.service.FriendActivityBatch
+import com.vrcn.app.service.FriendActivityEventType
+import com.vrcn.app.service.FriendActivityEventDraft
+import com.vrcn.app.service.FriendActivityInputSnapshot
+import com.vrcn.app.service.FriendActivityObservation
+import com.vrcn.app.service.FriendActivitySourceSnapshot
+import com.vrcn.app.service.FriendActivityTrackingControl
+import com.vrcn.app.service.FriendActivityTrackingState
+import com.vrcn.app.service.FriendSocketPresenceEvent
+import com.vrcn.app.service.FriendSocketPresenceType
+import com.vrcn.app.service.FriendMeetingChange
+import com.vrcn.app.service.data.AccountDto
+import com.vrcn.app.service.toSocketPresenceInputSnapshot
+import com.vrcn.app.service.trackFriendActivity
+import com.vrcn.app.storage.meetup.MeetupCardAssetStore
+import com.vrcn.app.storage.meetup.MeetupCardConfigDao
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
@@ -1052,7 +1052,7 @@ class FriendActivityRoomStoreTest {
     }
 
     private suspend fun withStore(block: suspend (RoomFriendActivityStore) -> Unit) {
-        val database = Room.inMemoryDatabaseBuilder<VrcmDatabase>()
+        val database = Room.inMemoryDatabaseBuilder<VrcnDatabase>()
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
             .build()

@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.network.api.profile
+package com.vrcn.app.network.api.profile
 
-import io.github.vrcmteam.vrcm.di.modules.createNetworkJson
-import io.github.vrcmteam.vrcm.network.api.profile.data.UpdateProfileData
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
+import com.vrcn.app.di.modules.createNetworkJson
+import com.vrcn.app.network.api.profile.data.UpdateProfileData
+import com.vrcn.app.network.supports.VRCApiException
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond

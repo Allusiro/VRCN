@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.network.api.attributes.LocationType
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
+import com.vrcn.app.network.api.attributes.LocationType
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.friends.date.FriendData
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch

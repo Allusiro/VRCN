@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.prints.data
+package com.vrcn.app.network.api.prints.data
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

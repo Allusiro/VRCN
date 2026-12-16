@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.designsystem
+package com.vrcn.app.presentation.designsystem
 
 import android.provider.Settings
 import androidx.compose.runtime.Composable

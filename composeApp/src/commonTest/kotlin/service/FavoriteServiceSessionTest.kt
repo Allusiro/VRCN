@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
 import com.russhwolf.settings.MapSettings
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteType
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteGroupVisibility
-import io.github.vrcmteam.vrcm.network.api.favorite.FavoriteApi
-import io.github.vrcmteam.vrcm.service.data.AccountDto
-import io.github.vrcmteam.vrcm.storage.FavoriteLocalDao
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.attributes.FavoriteType
+import com.vrcn.app.network.api.attributes.FavoriteGroupVisibility
+import com.vrcn.app.network.api.favorite.FavoriteApi
+import com.vrcn.app.service.data.AccountDto
+import com.vrcn.app.storage.FavoriteLocalDao
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope

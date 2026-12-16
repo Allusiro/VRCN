@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.pager
+package com.vrcn.app.presentation.screens.home.pager
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -9,24 +9,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteType
-import io.github.vrcmteam.vrcm.presentation.adaptive.AppWindowWidthClass
-import io.github.vrcmteam.vrcm.presentation.adaptive.LocalAppWindowWidthClass
-import io.github.vrcmteam.vrcm.presentation.compoments.*
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
-import io.github.vrcmteam.vrcm.presentation.extensions.animateScrollToFirst
-import io.github.vrcmteam.vrcm.presentation.extensions.currentNavigator
-import io.github.vrcmteam.vrcm.presentation.extensions.getInsetPadding
-import io.github.vrcmteam.vrcm.presentation.navigation.HandleBackNavigation
-import io.github.vrcmteam.vrcm.presentation.screens.favorites.FavoriteGroupEditDialog
-import io.github.vrcmteam.vrcm.presentation.screens.home.compoments.FavoriteGroupClearDialog
-import io.github.vrcmteam.vrcm.presentation.screens.home.compoments.GroupOptionsUI
-import io.github.vrcmteam.vrcm.presentation.screens.user.UserProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.user.data.UserProfileVo
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.presentation.supports.Pager
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.attributes.FavoriteType
+import com.vrcn.app.presentation.adaptive.AppWindowWidthClass
+import com.vrcn.app.presentation.adaptive.LocalAppWindowWidthClass
+import com.vrcn.app.presentation.compoments.*
+import com.vrcn.app.presentation.designsystem.*
+import com.vrcn.app.presentation.extensions.animateScrollToFirst
+import com.vrcn.app.presentation.extensions.currentNavigator
+import com.vrcn.app.presentation.extensions.getInsetPadding
+import com.vrcn.app.presentation.navigation.HandleBackNavigation
+import com.vrcn.app.presentation.screens.favorites.FavoriteGroupEditDialog
+import com.vrcn.app.presentation.screens.home.compoments.FavoriteGroupClearDialog
+import com.vrcn.app.presentation.screens.home.compoments.GroupOptionsUI
+import com.vrcn.app.presentation.screens.user.UserProfileScreen
+import com.vrcn.app.presentation.screens.user.data.UserProfileVo
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.presentation.supports.Pager
 import org.koin.compose.viewmodel.koinViewModel
 
 object FriendListPager : Pager {

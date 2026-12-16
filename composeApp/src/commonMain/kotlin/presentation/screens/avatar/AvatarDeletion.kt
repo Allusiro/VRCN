@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.presentation.screens.avatar
+package com.vrcn.app.presentation.screens.avatar
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.avatars.AvatarsApi
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
-import io.github.vrcmteam.vrcm.service.AuthService
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.avatars.AvatarsApi
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.network.supports.VRCApiException
+import com.vrcn.app.service.AuthService
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

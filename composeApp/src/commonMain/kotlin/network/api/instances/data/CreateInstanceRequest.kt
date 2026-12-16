@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.network.api.instances.data
+package com.vrcn.app.network.api.instances.data
 
-import io.github.vrcmteam.vrcm.network.api.attributes.AccessType
-import io.github.vrcmteam.vrcm.network.api.attributes.RegionType
+import com.vrcn.app.network.api.attributes.AccessType
+import com.vrcn.app.network.api.attributes.RegionType
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

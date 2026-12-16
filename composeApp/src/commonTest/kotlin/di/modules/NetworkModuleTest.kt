@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.di.modules
+package com.vrcn.app.di.modules
 
 import kotlinx.serialization.Serializable
 import kotlin.test.Test

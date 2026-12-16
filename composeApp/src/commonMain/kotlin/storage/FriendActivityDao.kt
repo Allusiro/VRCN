@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import androidx.room.Dao
 import androidx.room.Insert
@@ -6,11 +6,11 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
-import io.github.vrcmteam.vrcm.service.FriendActivityBatch
-import io.github.vrcmteam.vrcm.service.FriendActivityEventDraft
-import io.github.vrcmteam.vrcm.service.FriendActivityEventType
-import io.github.vrcmteam.vrcm.service.FriendActivityObservation
-import io.github.vrcmteam.vrcm.service.FriendMeetingChange
+import com.vrcn.app.service.FriendActivityBatch
+import com.vrcn.app.service.FriendActivityEventDraft
+import com.vrcn.app.service.FriendActivityEventType
+import com.vrcn.app.service.FriendActivityObservation
+import com.vrcn.app.service.FriendMeetingChange
 import kotlinx.coroutines.flow.Flow
 
 internal data class FriendActivityWriteToken(

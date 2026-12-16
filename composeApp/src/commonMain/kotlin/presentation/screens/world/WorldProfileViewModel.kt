@@ -1,44 +1,44 @@
-package io.github.vrcmteam.vrcm.presentation.screens.world
+package com.vrcn.app.presentation.screens.world
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.AuthenticatedAccount
-import io.github.vrcmteam.vrcm.network.api.attributes.BlueprintType
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteType
-import io.github.vrcmteam.vrcm.network.api.groups.GroupsApi
-import io.github.vrcmteam.vrcm.network.api.instances.InstancesApi
-import io.github.vrcmteam.vrcm.network.api.instances.data.InstanceCreationOptions
-import io.github.vrcmteam.vrcm.network.api.invite.InviteApi
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.network.api.worlds.WorldsApi
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
-import io.github.vrcmteam.vrcm.network.api.worlds.data.supportedPlatforms
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
-import io.github.vrcmteam.vrcm.presentation.favorites.FavoriteEntrySource
-import io.github.vrcmteam.vrcm.presentation.favorites.FavoriteEntryState
-import io.github.vrcmteam.vrcm.presentation.favorites.FavoriteEntryStateModel
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.InstanceCreationDraft
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.InstanceCreationGroup
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.InstanceCreationGroupsState
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.InstanceCreationRole
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.InstanceCreationSubmissionState
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.InstanceVo
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.InstanceVo.Owner
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.WorldProfileVo
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.validationError
-import io.github.vrcmteam.vrcm.presentation.settings.locale.LocaleStrings
-import io.github.vrcmteam.vrcm.service.AuthService
-import io.github.vrcmteam.vrcm.service.HomeWorldManager
-import io.github.vrcmteam.vrcm.service.HomeWorldSessionChangedException
-import io.github.vrcmteam.vrcm.service.HomeWorldStateChangedException
-import io.github.vrcmteam.vrcm.service.HomeWorldUserContext
-import io.github.vrcmteam.vrcm.service.InstanceCreationResult
-import io.github.vrcmteam.vrcm.service.InstanceCreationService
-import io.github.vrcmteam.vrcm.service.WorldPlatformService
-import io.github.vrcmteam.vrcm.storage.WorldProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.data.WorldProfileCache
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AuthenticatedAccount
+import com.vrcn.app.network.api.attributes.BlueprintType
+import com.vrcn.app.network.api.attributes.FavoriteType
+import com.vrcn.app.network.api.groups.GroupsApi
+import com.vrcn.app.network.api.instances.InstancesApi
+import com.vrcn.app.network.api.instances.data.InstanceCreationOptions
+import com.vrcn.app.network.api.invite.InviteApi
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.network.api.worlds.WorldsApi
+import com.vrcn.app.network.api.worlds.data.WorldData
+import com.vrcn.app.network.api.worlds.data.supportedPlatforms
+import com.vrcn.app.presentation.compoments.ToastText
+import com.vrcn.app.presentation.favorites.FavoriteEntrySource
+import com.vrcn.app.presentation.favorites.FavoriteEntryState
+import com.vrcn.app.presentation.favorites.FavoriteEntryStateModel
+import com.vrcn.app.presentation.screens.world.data.InstanceCreationDraft
+import com.vrcn.app.presentation.screens.world.data.InstanceCreationGroup
+import com.vrcn.app.presentation.screens.world.data.InstanceCreationGroupsState
+import com.vrcn.app.presentation.screens.world.data.InstanceCreationRole
+import com.vrcn.app.presentation.screens.world.data.InstanceCreationSubmissionState
+import com.vrcn.app.presentation.screens.world.data.InstanceVo
+import com.vrcn.app.presentation.screens.world.data.InstanceVo.Owner
+import com.vrcn.app.presentation.screens.world.data.WorldProfileVo
+import com.vrcn.app.presentation.screens.world.data.validationError
+import com.vrcn.app.presentation.settings.locale.LocaleStrings
+import com.vrcn.app.service.AuthService
+import com.vrcn.app.service.HomeWorldManager
+import com.vrcn.app.service.HomeWorldSessionChangedException
+import com.vrcn.app.service.HomeWorldStateChangedException
+import com.vrcn.app.service.HomeWorldUserContext
+import com.vrcn.app.service.InstanceCreationResult
+import com.vrcn.app.service.InstanceCreationService
+import com.vrcn.app.service.WorldPlatformService
+import com.vrcn.app.storage.WorldProfileCacheStore
+import com.vrcn.app.storage.data.WorldProfileCache
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
@@ -1092,7 +1092,7 @@ internal fun homeWorldActionAvailability(
     worldId: String?,
     user: HomeWorldUserContext?,
 ): HomeWorldActionAvailability = when {
-    worldId == null || !io.github.vrcmteam.vrcm.service.isWorldId(worldId) || user == null ->
+    worldId == null || !com.vrcn.app.service.isWorldId(worldId) || user == null ->
         HomeWorldActionAvailability.Unavailable
     user.homeLocation == worldId -> HomeWorldActionAvailability.Current
     else -> HomeWorldActionAvailability.CanSet

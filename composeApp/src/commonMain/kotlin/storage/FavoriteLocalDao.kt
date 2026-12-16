@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import com.russhwolf.settings.Settings
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteType
+import com.vrcn.app.network.api.attributes.FavoriteType
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 

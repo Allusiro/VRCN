@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.feedback.data
+package com.vrcn.app.network.api.feedback.data
 
 import kotlinx.serialization.Serializable
 

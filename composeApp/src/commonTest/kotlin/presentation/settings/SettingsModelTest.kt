@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.presentation.settings
+package com.vrcn.app.presentation.settings
 
 import com.russhwolf.settings.MapSettings
-import io.github.vrcmteam.vrcm.presentation.settings.theme.ThemeColor
-import io.github.vrcmteam.vrcm.storage.SettingsDao
+import com.vrcn.app.presentation.settings.theme.ThemeColor
+import com.vrcn.app.storage.SettingsDao
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue

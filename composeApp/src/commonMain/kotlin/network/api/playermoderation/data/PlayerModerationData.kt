@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.playermoderation.data
+package com.vrcn.app.network.api.playermoderation.data
 
 import kotlinx.serialization.Serializable
 

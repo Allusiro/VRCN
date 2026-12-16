@@ -1,19 +1,19 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery.editor
+package com.vrcn.app.presentation.screens.gallery.editor
 
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.network.api.files.data.FileTagType
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarCoverFile
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryTarget
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryUpdate
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryUploadFailure
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryUploader
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarEditor
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GalleryDataSource
-import io.github.vrcmteam.vrcm.service.PrintUploader
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldImageEditor
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldImageFile
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldImageUpdate
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.network.api.files.data.FileTagType
+import com.vrcn.app.presentation.screens.avatar.AvatarCoverFile
+import com.vrcn.app.presentation.screens.avatar.AvatarGalleryTarget
+import com.vrcn.app.presentation.screens.avatar.AvatarGalleryUpdate
+import com.vrcn.app.presentation.screens.avatar.AvatarGalleryUploadFailure
+import com.vrcn.app.presentation.screens.avatar.AvatarGalleryUploader
+import com.vrcn.app.presentation.screens.avatar.AvatarEditor
+import com.vrcn.app.presentation.screens.gallery.GalleryDataSource
+import com.vrcn.app.service.PrintUploader
+import com.vrcn.app.presentation.screens.world.WorldImageEditor
+import com.vrcn.app.presentation.screens.world.WorldImageFile
+import com.vrcn.app.presentation.screens.world.WorldImageUpdate
 
 sealed interface ImageEditorTarget {
     data object Print : ImageEditorTarget

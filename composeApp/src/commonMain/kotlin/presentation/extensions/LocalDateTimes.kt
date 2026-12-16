@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.extensions
+package com.vrcn.app.presentation.extensions
 
 import kotlinx.datetime.*
 import kotlinx.datetime.format.char

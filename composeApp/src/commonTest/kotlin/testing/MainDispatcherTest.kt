@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.testing
+package com.vrcn.app.testing
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi

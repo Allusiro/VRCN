@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 // GitHub Release 分发的 APK：查询 GitHub 新版本，并在应用内下载、安装新 APK。
 

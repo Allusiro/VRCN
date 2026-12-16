@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup
+package com.vrcn.app.presentation.screens.meetup
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

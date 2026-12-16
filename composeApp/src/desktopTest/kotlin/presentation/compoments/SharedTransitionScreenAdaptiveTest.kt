@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.animation.BoundsTransform
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -26,15 +26,15 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.adaptive.LocalAppContentSize
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.navigation.AppDetailRoute
-import io.github.vrcmteam.vrcm.presentation.navigation.AppListRoute
-import io.github.vrcmteam.vrcm.presentation.navigation.AppNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.AppRoute
-import io.github.vrcmteam.vrcm.presentation.navigation.BackNavigationPolicy
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalBackNavigationPolicy
+import com.vrcn.app.presentation.adaptive.LocalAppContentSize
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.navigation.AppDetailRoute
+import com.vrcn.app.presentation.navigation.AppListRoute
+import com.vrcn.app.presentation.navigation.AppNavigator
+import com.vrcn.app.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.navigation.BackNavigationPolicy
+import com.vrcn.app.presentation.navigation.LocalBackNavigationPolicy
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue

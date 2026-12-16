@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
@@ -10,11 +10,11 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.window.FrameWindowScope
 import androidx.compose.ui.window.WindowState
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.settings.LocalSettingsState
-import io.github.vrcmteam.vrcm.presentation.settings.data.SettingsVo
-import io.github.vrcmteam.vrcm.presentation.settings.locale.LanguageTag
-import io.github.vrcmteam.vrcm.presentation.settings.theme.ThemeColor
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.settings.LocalSettingsState
+import com.vrcn.app.presentation.settings.data.SettingsVo
+import com.vrcn.app.presentation.settings.locale.LanguageTag
+import com.vrcn.app.presentation.settings.theme.ThemeColor
 import javax.swing.SwingUtilities
 import kotlin.test.Test
 import kotlin.test.assertEquals

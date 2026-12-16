@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.designsystem
+package com.vrcn.app.presentation.designsystem
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor

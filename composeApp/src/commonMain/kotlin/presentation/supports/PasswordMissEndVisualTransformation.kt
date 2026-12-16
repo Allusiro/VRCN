@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.supports
+package com.vrcn.app.presentation.supports
 
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.OffsetMapping

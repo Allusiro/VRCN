@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import com.sun.jna.platform.win32.Crypt32Util
 import okio.FileSystem

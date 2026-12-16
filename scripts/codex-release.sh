@@ -9,13 +9,13 @@ ROOT_DIR="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
 GRADLEW="$ROOT_DIR/gradlew"
 VERSION_FILE="$ROOT_DIR/gradle/libs.versions.toml"
 APP_CONST_FILE="$ROOT_DIR/composeApp/src/commonMain/kotlin/core/shared/AppConst.kt"
-INSTALLER_FILE="$ROOT_DIR/installer/VRCM.iss"
+INSTALLER_FILE="$ROOT_DIR/installer/VRCN.iss"
 IOS_PROJECT_FILE="$ROOT_DIR/iosApp/iosApp.xcodeproj/project.pbxproj"
 IOS_PLIST_FILE="$ROOT_DIR/iosApp/iosApp/Info.plist"
 IPA_SCRIPT="$ROOT_DIR/iosApp/package-ipa.sh"
 RELEASE_CONTENT_SCHEMA="$SCRIPT_DIR/release-content.schema.json"
 
-REPOSITORY="${GITHUB_REPOSITORY:-vrcm-team/VRCM}"
+REPOSITORY="${GITHUB_REPOSITORY:-vrcn-team/VRCN}"
 GITHUB_API="${GITHUB_API_URL:-https://api.github.com}"
 VERSION=""
 VERSION_CODE=""
@@ -56,7 +56,7 @@ usage() {
 
 环境变量：
   GH_TOKEN / GITHUB_TOKEN    GitHub API token，需要 contents:write 权限（可选）
-  GITHUB_REPOSITORY          仓库，默认 vrcm-team/VRCM
+  GITHUB_REPOSITORY          仓库，默认 vrcn-team/VRCN
   ISCC_PATH                  Windows Inno Setup 编译器路径（可选）
 
 本地凭据：
@@ -169,7 +169,7 @@ copy_latest_matching() {
 build_android() {
   # GitHub Release 只发 github 渠道的 APK；play 渠道用 :composeApp:bundlePlayRelease 打 AAB 上传 Google Play
   run_gradle :composeApp:assembleGithubRelease
-  copy_latest_matching "$ROOT_DIR/composeApp/build/outputs/apk/github/release" '*.apk' "$ARTIFACT_DIR/VRCM-v$VERSION.apk"
+  copy_latest_matching "$ROOT_DIR/composeApp/build/outputs/apk/github/release" '*.apk' "$ARTIFACT_DIR/VRCN-v$VERSION.apk"
 }
 
 find_iscc() {
@@ -189,13 +189,13 @@ build_desktop() {
   local os_name iscc
   os_name="$(uname -s)"
   case "$os_name" in
-    Darwin) copy_latest_matching "$ROOT_DIR/composeApp/build/compose/binaries/main-release" '*.dmg' "$ARTIFACT_DIR/VRCM-v$VERSION.dmg" ;;
-    Linux) copy_latest_matching "$ROOT_DIR/composeApp/build/compose/binaries/main-release" '*.deb' "$ARTIFACT_DIR/VRCM-v$VERSION.deb" ;;
+    Darwin) copy_latest_matching "$ROOT_DIR/composeApp/build/compose/binaries/main-release" '*.dmg' "$ARTIFACT_DIR/VRCN-v$VERSION.dmg" ;;
+    Linux) copy_latest_matching "$ROOT_DIR/composeApp/build/compose/binaries/main-release" '*.deb' "$ARTIFACT_DIR/VRCN-v$VERSION.deb" ;;
     MINGW*|MSYS*|CYGWIN*)
-      copy_latest_matching "$ROOT_DIR/composeApp/build/compose/binaries/main-release" '*.msi' "$ARTIFACT_DIR/VRCM-v$VERSION.msi"
+      copy_latest_matching "$ROOT_DIR/composeApp/build/compose/binaries/main-release" '*.msi' "$ARTIFACT_DIR/VRCN-v$VERSION.msi"
       if iscc="$(find_iscc)"; then
-        "$iscc" "$ROOT_DIR/installer/VRCM.iss"
-        copy_one "$ROOT_DIR/composeApp/build/installer/VRCM-v$VERSION-setup.exe" "$ARTIFACT_DIR/VRCM-v$VERSION-setup.exe"
+        "$iscc" "$ROOT_DIR/installer/VRCN.iss"
+        copy_one "$ROOT_DIR/composeApp/build/installer/VRCN-v$VERSION-setup.exe" "$ARTIFACT_DIR/VRCN-v$VERSION-setup.exe"
       else
         log "未找到 Inno Setup，跳过 Windows EXE 安装器；可设置 ISCC_PATH 后重试"
       fi
@@ -207,18 +207,18 @@ build_desktop() {
 build_ios() {
   [[ "$(uname -s)" == "Darwin" ]] || { log "当前不是 macOS，跳过 iOS IPA（需要 macOS + Xcode）"; return 0; }
   require_command xcodebuild
-  local archive_dir="$ROOT_DIR/composeApp/build/release/ios/VRCM.xcarchive"
+  local archive_dir="$ROOT_DIR/composeApp/build/release/ios/VRCN.xcarchive"
   rm -rf "$archive_dir"
   xcodebuild \
     -project "$ROOT_DIR/iosApp/iosApp.xcodeproj" \
     -scheme iosApp -configuration Release -sdk iphoneos \
     -archivePath "$archive_dir" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-    VRCM_DISTRIBUTION_CHANNEL=GitHub archive
-  "$IPA_SCRIPT" "$archive_dir" "$ARTIFACT_DIR/VRCM-v$VERSION.ipa"
+    VRCN_DISTRIBUTION_CHANNEL=GitHub archive
+  "$IPA_SCRIPT" "$archive_dir" "$ARTIFACT_DIR/VRCN-v$VERSION.ipa"
 }
 
 generate_notes() {
-  NOTES_PATH="$RELEASE_DIR/VRCM-v$VERSION-release-notes.md"
+  NOTES_PATH="$RELEASE_DIR/VRCN-v$VERSION-release-notes.md"
   if [[ -n "$NOTES_FILE" ]]; then
     [[ -f "$NOTES_FILE" ]] || fail "文案文件不存在：$NOTES_FILE"
     if ! [[ "$NOTES_FILE" -ef "$NOTES_PATH" ]]; then
@@ -254,7 +254,7 @@ generate_notes() {
   if ! codex exec --ephemeral --sandbox read-only --color never \
     --cd "$ROOT_DIR" --output-schema "$RELEASE_CONTENT_SCHEMA" \
     --output-last-message "$content_output" - >"$codex_log" 2>&1 <<EOF
-你是 VRCM 的 Release 文案编辑。请为版本 $VERSION 编写 GitHub Release 正文，以及英文、简体中文、日文三份详细更新文档。
+你是 VRCN 的 Release 文案编辑。请为版本 $VERSION 编写 GitHub Release 正文，以及英文、简体中文、日文三份详细更新文档。
 
 请先以只读方式检查仓库中与本版本有关的实际改动（版本范围为 $base_tag..HEAD）、git diff，以及 docs/releases/ 下可用的版本详解。以下提交标题只是线索，不能直接当作文案：
 
@@ -282,7 +282,7 @@ GitHub Release 正文（release_body）必须遵守：
 3. 合并同类改动，每个分组保持简洁，通常使用 3 至 6 条；没有可靠依据的内容不要编造。
 4. 不要直接照抄提交标题。遇到英文提交标题时必须理解实际改动后，用自然中文归纳到中文区，不能把纯英文句子混入中文区。
 5. 避免缓存类型、协程、Cookie 回滚、pipeline、函数名、CI、Shields 等内部实现术语；确有必要时改写成用户能感知的结果。
-6. 产品名和平台名（VRCM、VRChat、Gallery、Print、Android、iOS、macOS、Windows、GitHub）可以保留英文，除此之外中文区应使用自然、易读的中文。
+6. 产品名和平台名（VRCN、VRChat、Gallery、Print、Android、iOS、macOS、Windows、GitHub）可以保留英文，除此之外中文区应使用自然、易读的中文。
 7. 英文区必须逐项准确对应中文区，使用自然英文，不能用笼统占位句，也不能遗漏中文要点。
 8. 不要把用户无法感知的重构或纯发行维护写成主要功能；只有影响下载、安装、版本识别等用户体验时才可归纳。
 9. 最后一行必须原样为：详情 / Details: <$details_url>
@@ -291,7 +291,7 @@ GitHub Release 正文（release_body）必须遵守：
 
 详细更新文档（details_en、details_zh、details_ja）必须遵守：
 1. 三份文档分别使用自然的英文、简体中文和日文，不做生硬逐字翻译；内容范围、事实和章节顺序保持一致。
-2. 英文标题使用 “# VRCM ${VERSION}: What's New”，中文标题使用“# VRCM ${VERSION}：新功能详解”，日文标题使用“# VRCM ${VERSION}：新機能の詳細”。
+2. 英文标题使用 “# VRCN ${VERSION}: What's New”，中文标题使用“# VRCN ${VERSION}：新功能详解”，日文标题使用“# VRCN ${VERSION}：新機能の詳細”。
 3. 标题下提供 English / 中文 / 日本語 三语互链，分别指向 $VERSION.md、${VERSION}_ZH.md、${VERSION}_JP.md。
 4. 开头先用短段落说明这次更新对用户最重要的变化，再按真实使用场景组织章节，例如收藏管理、图片上传、更新下载、连接恢复；不要按代码模块或提交顺序罗列。
 5. 每个主要章节优先回答：用户从哪里使用、现在可以完成什么、相较以前改善了什么。必要时再说明权限、平台差异、数据范围或失败边界。
@@ -300,7 +300,7 @@ GitHub Release 正文（release_body）必须遵守：
 8. 对尚未支持的平台或有限制的功能明确说明，不夸大能力，不把预览版描述为正式商店发行版。
 9. 可以包含简洁的平台差异表和升级提示，但只保留用户作出下载、授权或操作决定所需的信息。
 10. 文末提供返回对应语言 README 和下载页的链接，链接必须使用仓库内正确的相对路径。
-11. 目标读者是使用 VRCM 的普通用户，不是项目贡献者。不要描述“旧响应被丢弃”“API 行为”“认证状态机”“Compose Desktop”“Inno Setup”等实现或构建过程；改写为页面上能观察到的变化。只有安装包格式或签名限制会影响用户选择时才简要说明。
+11. 目标读者是使用 VRCN 的普通用户，不是项目贡献者。不要描述“旧响应被丢弃”“API 行为”“认证状态机”“Compose Desktop”“Inno Setup”等实现或构建过程；改写为页面上能观察到的变化。只有安装包格式或签名限制会影响用户选择时才简要说明。
 12. 每个章节的第一段先讲用户收益，再给出操作入口或例子，最后才说明必要限制。平台差异表只比较应用功能，不把打包任务或构建能力当成功能。
 EOF
   then

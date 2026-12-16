@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup
+package com.vrcn.app.presentation.screens.meetup
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,18 +20,18 @@ import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.intercept.Interceptor
 import coil3.request.ErrorResult
-import io.github.vrcmteam.vrcm.presentation.adaptive.LocalAppContentSize
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.service.meetup.DecorationSlot
-import io.github.vrcmteam.vrcm.service.meetup.ResolvedDecoration
-import io.github.vrcmteam.vrcm.storage.meetup.MEETUP_QR_MAX_CODES
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardTemplate
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupGroupDisplayStyle
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupGroupSnapshot
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupOrientation
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupProfileSnapshot
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupQrLinkType
-import io.github.vrcmteam.vrcm.storage.meetup.defaultMeetupCardConfig
+import com.vrcn.app.presentation.adaptive.LocalAppContentSize
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.service.meetup.DecorationSlot
+import com.vrcn.app.service.meetup.ResolvedDecoration
+import com.vrcn.app.storage.meetup.MEETUP_QR_MAX_CODES
+import com.vrcn.app.storage.meetup.MeetupCardTemplate
+import com.vrcn.app.storage.meetup.MeetupGroupDisplayStyle
+import com.vrcn.app.storage.meetup.MeetupGroupSnapshot
+import com.vrcn.app.storage.meetup.MeetupOrientation
+import com.vrcn.app.storage.meetup.MeetupProfileSnapshot
+import com.vrcn.app.storage.meetup.MeetupQrLinkType
+import com.vrcn.app.storage.meetup.defaultMeetupCardConfig
 import androidx.compose.ui.unit.DpSize
 import org.koin.compose.KoinApplication
 import org.koin.dsl.module
@@ -473,7 +473,7 @@ class MeetupCardTemplateLayoutTest {
                 groupDisplayStyle = displayStyle,
                 profile = state.config.profile.copy(
                     representedGroup = MeetupGroupSnapshot(
-                        name = "VRCM Community",
+                        name = "VRCN Community",
                         bannerUrl = "https://example.test/group-banner.png",
                         iconUrl = "https://example.test/group-icon.png",
                     ),

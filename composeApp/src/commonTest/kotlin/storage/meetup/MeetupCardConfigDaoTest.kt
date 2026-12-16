@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.storage.meetup
+package com.vrcn.app.storage.meetup
 
 import com.russhwolf.settings.MapSettings
-import io.github.vrcmteam.vrcm.storage.DaoKeys
+import com.vrcn.app.storage.DaoKeys
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.boolean
@@ -128,7 +128,7 @@ class MeetupCardConfigDaoTest {
     }
 
     @Test
-    fun legacyVrcmQrTypeKeepsTheRestOfTheSavedConfiguration() {
+    fun legacyVrcnQrTypeKeepsTheRestOfTheSavedConfiguration() {
         val settings = MapSettings()
         val dao = MeetupCardConfigDao(settings)
         val expected = defaultMeetupCardConfig("usr_a").copy(
@@ -150,7 +150,7 @@ class MeetupCardConfigDaoTest {
             key,
             raw.replace(
                 "\"qrLinkTypes\":[\"VrchatWeb\"]",
-                "\"qrLinkTypes\":[\"VrcmDeepLink\"]",
+                "\"qrLinkTypes\":[\"VrcnDeepLink\"]",
             ),
         )
 

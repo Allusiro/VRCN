@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.drawer
+package com.vrcn.app.presentation.screens.home.drawer
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -21,20 +21,20 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.presentation.animations.NoClip
-import io.github.vrcmteam.vrcm.presentation.animations.TextBoundsTransform
-import io.github.vrcmteam.vrcm.presentation.compoments.AImage
-import io.github.vrcmteam.vrcm.presentation.compoments.LocalSharedTransitionDialogScope
-import io.github.vrcmteam.vrcm.presentation.compoments.SharedTextBoundsResizeMode
-import io.github.vrcmteam.vrcm.presentation.compoments.UserStateIcon
-import io.github.vrcmteam.vrcm.presentation.compoments.UserStatusIndicator
-import io.github.vrcmteam.vrcm.presentation.compoments.VrcPlusIcon
-import io.github.vrcmteam.vrcm.presentation.compoments.sharedBoundsBy
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
-import io.github.vrcmteam.vrcm.presentation.extensions.enableIf
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.presentation.animations.NoClip
+import com.vrcn.app.presentation.animations.TextBoundsTransform
+import com.vrcn.app.presentation.compoments.AImage
+import com.vrcn.app.presentation.compoments.LocalSharedTransitionDialogScope
+import com.vrcn.app.presentation.compoments.SharedTextBoundsResizeMode
+import com.vrcn.app.presentation.compoments.UserStateIcon
+import com.vrcn.app.presentation.compoments.UserStatusIndicator
+import com.vrcn.app.presentation.compoments.VrcPlusIcon
+import com.vrcn.app.presentation.compoments.sharedBoundsBy
+import com.vrcn.app.presentation.designsystem.*
+import com.vrcn.app.presentation.extensions.enableIf
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
 
 data class PersonalDrawerUser(
     val id: String,

@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.network.api.users
+package com.vrcn.app.network.api.users
 
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
+import com.vrcn.app.network.supports.VRCApiException
 
 fun Throwable.isBoopCooldown(): Boolean = this is VRCApiException && code == 429
 

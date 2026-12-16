@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest

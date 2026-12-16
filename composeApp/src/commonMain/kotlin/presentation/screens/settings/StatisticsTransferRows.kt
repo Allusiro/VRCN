@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.settings
+package com.vrcn.app.presentation.screens.settings
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
@@ -12,24 +12,24 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppActivityIndicator
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppAlert
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButtonStyle
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppDivider
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppRow
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSpacing
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.settings.locale.LocaleStrings
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.service.PreparedStatisticsImport
-import io.github.vrcmteam.vrcm.service.StatisticsTransferService
-import io.github.vrcmteam.vrcm.storage.StatisticsTransferException
-import io.github.vrcmteam.vrcm.storage.StatisticsTransferFailure
-import io.github.vrcmteam.vrcm.storage.StatisticsSnapshot
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.presentation.compoments.ToastText
+import com.vrcn.app.presentation.designsystem.AppActivityIndicator
+import com.vrcn.app.presentation.designsystem.AppAlert
+import com.vrcn.app.presentation.designsystem.AppButton
+import com.vrcn.app.presentation.designsystem.AppButtonStyle
+import com.vrcn.app.presentation.designsystem.AppDivider
+import com.vrcn.app.presentation.designsystem.AppRow
+import com.vrcn.app.presentation.designsystem.AppSpacing
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.settings.locale.LocaleStrings
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.service.PreparedStatisticsImport
+import com.vrcn.app.service.StatisticsTransferService
+import com.vrcn.app.storage.StatisticsTransferException
+import com.vrcn.app.storage.StatisticsTransferFailure
+import com.vrcn.app.storage.StatisticsSnapshot
 import io.github.vinceglb.filekit.dialogs.FileKitType
 import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
 import io.github.vinceglb.filekit.dialogs.compose.rememberFileSaverLauncher
@@ -114,7 +114,7 @@ internal fun StatisticsTransferRows(enabled: Boolean) {
                 job = scope.launch {
                     try {
                         exportSnapshot = service.prepareExport(token)
-                        saver.launch(suggestedName = "VRCM-statistics-${token.userId}", extension = "sqlite3")
+                        saver.launch(suggestedName = "VRCN-statistics-${token.userId}", extension = "sqlite3")
                     } catch (error: Exception) {
                         operation = null
                         report(error)

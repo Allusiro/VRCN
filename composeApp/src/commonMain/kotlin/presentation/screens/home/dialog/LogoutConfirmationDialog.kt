@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.dialog
+package com.vrcn.app.presentation.screens.home.dialog
 
 import androidx.compose.runtime.Composable
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppAlert
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButtonStyle
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
+import com.vrcn.app.presentation.designsystem.AppAlert
+import com.vrcn.app.presentation.designsystem.AppButton
+import com.vrcn.app.presentation.designsystem.AppButtonStyle
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.settings.locale.strings
 
 @Composable
 fun LogoutConfirmationDialog(

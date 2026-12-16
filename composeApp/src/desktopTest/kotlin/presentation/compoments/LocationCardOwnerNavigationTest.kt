@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.layout.Box
@@ -14,16 +14,16 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.network.api.attributes.BlueprintType
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.navigation.AppNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.AppRoute
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalNavigator
-import io.github.vrcmteam.vrcm.presentation.screens.group.GroupProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.FriendLocation
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.HomeInstanceVo
-import io.github.vrcmteam.vrcm.presentation.screens.user.UserProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.user.data.UserProfileVo
+import com.vrcn.app.network.api.attributes.BlueprintType
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.navigation.AppNavigator
+import com.vrcn.app.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.navigation.LocalNavigator
+import com.vrcn.app.presentation.screens.group.GroupProfileScreen
+import com.vrcn.app.presentation.screens.home.data.FriendLocation
+import com.vrcn.app.presentation.screens.home.data.HomeInstanceVo
+import com.vrcn.app.presentation.screens.user.UserProfileScreen
+import com.vrcn.app.presentation.screens.user.data.UserProfileVo
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.settings.locale
+package com.vrcn.app.presentation.settings.locale
 
 internal object LocaleStringsZhHans : LocaleStrings() {
     override val scanQrCode = "扫一扫"
@@ -40,7 +40,7 @@ internal object LocaleStringsZhHans : LocaleStrings() {
     override val statisticsImportSuccess = "统计数据已导入"
     override val statisticsInvalidFile = "此文件不是有效的统计数据库。"
     override val statisticsWrongAccount = "数据库中没有当前账号的统计，请登录对应的 VRChat 账号。"
-    override val statisticsUnsupportedVersion = "此备份由更新版本创建，请更新 VRCM 后再导入。"
+    override val statisticsUnsupportedVersion = "此备份由更新版本创建，请更新 VRCN 后再导入。"
     override val statisticsEmpty = "暂无可迁移的统计数据。"
     override val statisticsSessionChanged = "账号已切换，请重试。"
     override val statisticsIoFailed = "无法读取或写入统计文件，请检查文件和存储访问权限后重试。"
@@ -787,7 +787,7 @@ internal object LocaleStringsZhHans : LocaleStrings() {
     override val friendActivityLastActivity = "最近活动"
     override val friendActivityMeetingCount = "见面次数"
     override val friendActivityTogetherTime = "共同游玩时长"
-    override val friendActivityObservedHint = "仅统计 VRCM 运行期间观察到的数据"
+    override val friendActivityObservedHint = "仅统计 VRCN 运行期间观察到的数据"
     override val friendActivityTimelineTitle = "好友动态"
     override val friendActivityTimelineEmpty = "暂无观察到的好友动态"
     override val friendActivityTimelineError = "无法加载好友动态"
@@ -906,7 +906,7 @@ internal object LocaleStringsZhHans : LocaleStrings() {
     override val drawerMyProfile = "我的资料"
     override val drawerSettings = "设置"
     override val logoutConfirmTitle = "退出登录？"
-    override val logoutConfirmMessage = "再次使用 VRCM 时需要重新登录。"
+    override val logoutConfirmMessage = "再次使用 VRCN 时需要重新登录。"
     override val back = "返回"
     override val refresh = "刷新"
     override val close = "关闭"
@@ -1129,7 +1129,7 @@ internal object LocaleStringsZhHans : LocaleStrings() {
     override val shareOfficialUrl = "分享官网链接"
     override val officialUrlShareFailed = "无法打开系统分享"
     override val officialLinkPromptTitle = "打开 VRChat 内容"
-    override val officialLinkPromptMessage = "剪贴板中有一个 VRChat %s链接或 ID，是否在 VRCM 中打开？"
+    override val officialLinkPromptMessage = "剪贴板中有一个 VRChat %s链接或 ID，是否在 VRCN 中打开？"
     override val officialLinkOpen = "打开"
     override val officialLinkOpenFailed = "无法打开此内容。内容可能已失效、被删除，或当前账户无权查看。"
     override val officialLinkTypeUser = "用户"

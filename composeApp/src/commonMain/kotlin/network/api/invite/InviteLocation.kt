@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.network.api.invite
+package com.vrcn.app.network.api.invite
 
-import io.github.vrcmteam.vrcm.network.api.auth.data.Presence
-import io.github.vrcmteam.vrcm.network.api.auth.data.presenceLocation
+import com.vrcn.app.network.api.auth.data.Presence
+import com.vrcn.app.network.api.auth.data.presenceLocation
 
 /** Both invite APIs require a full world:instance location in their instanceId field. */
 internal fun Presence.inviteLocationOrNull(): String? {

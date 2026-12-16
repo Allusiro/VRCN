@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import android.content.Intent
-import io.github.vrcmteam.vrcm.service.NotificationLaunchDestination
-import io.github.vrcmteam.vrcm.service.NotificationLaunchInbox
+import com.vrcn.app.service.NotificationLaunchDestination
+import com.vrcn.app.service.NotificationLaunchInbox
 
 internal const val ACTION_OPEN_NOTIFICATION_TARGET =
-    "io.github.vrcmteam.vrcm.action.OPEN_NOTIFICATION_TARGET"
+    "com.vrcn.app.action.OPEN_NOTIFICATION_TARGET"
 internal const val EXTRA_NOTIFICATION_DESTINATION = "notification-destination"
 internal const val EXTRA_NOTIFICATION_TARGET_ID = "notification-target-id"
 

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.navigation
+package com.vrcn.app.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect

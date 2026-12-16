@@ -1,19 +1,19 @@
-package io.github.vrcmteam.vrcm.service.meetup
+package com.vrcn.app.service.meetup
 
 import com.russhwolf.settings.MapSettings
-import io.github.vrcmteam.vrcm.network.api.inventory.data.InventoryTemplateAsset
-import io.github.vrcmteam.vrcm.network.api.inventory.data.InventoryTemplateData
-import io.github.vrcmteam.vrcm.network.api.inventory.data.InventoryTemplateMetadata
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.animation.AnimatedWebpDecoder
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.animation.DecodedAnimation
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.animation.OwnedAnimationFrame
-import io.github.vrcmteam.vrcm.storage.DaoKeys
-import io.github.vrcmteam.vrcm.storage.meetup.DecorationAssetType
-import io.github.vrcmteam.vrcm.storage.meetup.DecorationTemplateCache
-import io.github.vrcmteam.vrcm.storage.meetup.DecorationTemplateCacheDao
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupAssetRef
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardAssetStore
+import com.vrcn.app.network.api.inventory.data.InventoryTemplateAsset
+import com.vrcn.app.network.api.inventory.data.InventoryTemplateData
+import com.vrcn.app.network.api.inventory.data.InventoryTemplateMetadata
+import com.vrcn.app.network.supports.VRCApiException
+import com.vrcn.app.presentation.screens.meetup.animation.AnimatedWebpDecoder
+import com.vrcn.app.presentation.screens.meetup.animation.DecodedAnimation
+import com.vrcn.app.presentation.screens.meetup.animation.OwnedAnimationFrame
+import com.vrcn.app.storage.DaoKeys
+import com.vrcn.app.storage.meetup.DecorationAssetType
+import com.vrcn.app.storage.meetup.DecorationTemplateCache
+import com.vrcn.app.storage.meetup.DecorationTemplateCacheDao
+import com.vrcn.app.storage.meetup.MeetupAssetRef
+import com.vrcn.app.storage.meetup.MeetupCardAssetStore
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -492,7 +492,7 @@ class DecorationResolverTest {
         val prefix = DaoKeys.MeetupDecoration.KEY_PREFIX
         dao.save(DecorationTemplateCache(templateId = "inv_saved"))
         settings.putString("${prefix}s.inv_other", "keep")
-        settings.putString("vrcm.meetup.decoration.other.inv_other", "keep")
+        settings.putString("vrcn.meetup.decoration.other.inv_other", "keep")
 
         assertFailsWith<IllegalArgumentException> {
             dao.save(DecorationTemplateCache(templateId = "../inv_escape"))
@@ -504,7 +504,7 @@ class DecorationResolverTest {
 
         assertNull(settings.getStringOrNull("$prefix.inv_saved"))
         assertEquals("keep", settings.getStringOrNull("${prefix}s.inv_other"))
-        assertEquals("keep", settings.getStringOrNull("vrcm.meetup.decoration.other.inv_other"))
+        assertEquals("keep", settings.getStringOrNull("vrcn.meetup.decoration.other.inv_other"))
     }
 
     @Test

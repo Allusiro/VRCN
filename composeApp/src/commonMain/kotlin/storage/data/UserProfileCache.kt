@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.storage.data
+package com.vrcn.app.storage.data
 
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.network.api.users.data.LimitedUserGroup
-import io.github.vrcmteam.vrcm.network.api.users.data.UserData
-import io.github.vrcmteam.vrcm.network.api.worlds.data.FavoritedWorld
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.network.api.users.data.LimitedUserGroup
+import com.vrcn.app.network.api.users.data.UserData
+import com.vrcn.app.network.api.worlds.data.FavoritedWorld
+import com.vrcn.app.network.api.worlds.data.WorldData
 import kotlinx.serialization.Serializable
 
 @Serializable

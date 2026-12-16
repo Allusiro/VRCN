@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup
+package com.vrcn.app.presentation.screens.meetup
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -12,15 +12,15 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.CropTransformCalculator
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.ImageSize
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.animation.DecorationVisualImage
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.animation.rememberDecorationVisual
-import io.github.vrcmteam.vrcm.service.meetup.DecorationSlot
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardTemplate
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupOrientation
-import io.github.vrcmteam.vrcm.storage.meetup.templateFor
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.screens.gallery.editor.CropTransformCalculator
+import com.vrcn.app.presentation.screens.gallery.editor.ImageSize
+import com.vrcn.app.presentation.screens.meetup.animation.DecorationVisualImage
+import com.vrcn.app.presentation.screens.meetup.animation.rememberDecorationVisual
+import com.vrcn.app.service.meetup.DecorationSlot
+import com.vrcn.app.storage.meetup.MeetupCardTemplate
+import com.vrcn.app.storage.meetup.MeetupOrientation
+import com.vrcn.app.storage.meetup.templateFor
 import org.koin.compose.koinInject
 
 /**

@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
-import io.github.vrcmteam.vrcm.service.FriendActivityBatch
-import io.github.vrcmteam.vrcm.service.FriendActivityEventType
-import io.github.vrcmteam.vrcm.service.FriendActivityObservation
+import com.vrcn.app.service.FriendActivityBatch
+import com.vrcn.app.service.FriendActivityEventType
+import com.vrcn.app.service.FriendActivityObservation
 import kotlinx.coroutines.flow.Flow
 
 interface FriendActivityCacheStore {

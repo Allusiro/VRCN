@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.settings
+package com.vrcn.app.presentation.settings
 
 import androidx.compose.runtime.Composable
 import android.Manifest
@@ -12,7 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
-import io.github.vrcmteam.vrcm.presentation.extensions.findActivity
+import com.vrcn.app.presentation.extensions.findActivity
 
 @Composable
 actual fun rememberSystemInDarkTheme(): Boolean = isSystemInDarkTheme()

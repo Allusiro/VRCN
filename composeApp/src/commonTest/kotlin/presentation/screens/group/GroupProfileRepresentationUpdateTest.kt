@@ -1,15 +1,15 @@
-package io.github.vrcmteam.vrcm.presentation.screens.group
+package com.vrcn.app.presentation.screens.group
 
 import androidx.lifecycle.ViewModelStore
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.groups.GroupsApi
-import io.github.vrcmteam.vrcm.network.api.groups.data.GroupData
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.presentation.screens.group.data.GroupProfileVo
-import io.github.vrcmteam.vrcm.service.data.AccountDto
-import io.github.vrcmteam.vrcm.storage.GroupProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.data.GroupProfileCache
-import io.github.vrcmteam.vrcm.testing.MainDispatcherTest
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.groups.GroupsApi
+import com.vrcn.app.network.api.groups.data.GroupData
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.presentation.screens.group.data.GroupProfileVo
+import com.vrcn.app.service.data.AccountDto
+import com.vrcn.app.storage.GroupProfileCacheStore
+import com.vrcn.app.storage.data.GroupProfileCache
+import com.vrcn.app.testing.MainDispatcherTest
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandler

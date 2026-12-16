@@ -1,33 +1,33 @@
-package io.github.vrcmteam.vrcm.di.modules
+package com.vrcn.app.di.modules
 
 import com.russhwolf.settings.Settings
-import io.github.vrcmteam.vrcm.di.supports.PersistentCookiesStorage
-import io.github.vrcmteam.vrcm.storage.AccountDao
-import io.github.vrcmteam.vrcm.storage.AccountCacheManager
-import io.github.vrcmteam.vrcm.storage.DaoKeys
-import io.github.vrcmteam.vrcm.storage.FavoriteLocalDao
-import io.github.vrcmteam.vrcm.storage.FavoriteListCacheStore
-import io.github.vrcmteam.vrcm.storage.FriendActivityCacheStore
-import io.github.vrcmteam.vrcm.storage.RoomFriendActivityStore
-import io.github.vrcmteam.vrcm.storage.RoomFavoriteListCacheStore
-import io.github.vrcmteam.vrcm.storage.SettingsDao
-import io.github.vrcmteam.vrcm.storage.SecureStorage
-import io.github.vrcmteam.vrcm.storage.FriendListCacheStore
-import io.github.vrcmteam.vrcm.storage.FriendNetworkCacheStore
-import io.github.vrcmteam.vrcm.storage.GroupProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.RoomFriendListCacheStore
-import io.github.vrcmteam.vrcm.storage.RoomFriendNetworkCacheStore
-import io.github.vrcmteam.vrcm.storage.RoomGroupProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.RoomUserProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.RoomWorldProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.UserProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.WorldProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.buildVrcmDatabase
-import io.github.vrcmteam.vrcm.storage.meetup.DecorationTemplateCacheDao
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardAssetStore
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardConfigDao
-import io.github.vrcmteam.vrcm.storage.meetup.meetupCardAssetRoot
-import io.github.vrcmteam.vrcm.storage.platformVrcmDatabaseBuilder
+import com.vrcn.app.di.supports.PersistentCookiesStorage
+import com.vrcn.app.storage.AccountDao
+import com.vrcn.app.storage.AccountCacheManager
+import com.vrcn.app.storage.DaoKeys
+import com.vrcn.app.storage.FavoriteLocalDao
+import com.vrcn.app.storage.FavoriteListCacheStore
+import com.vrcn.app.storage.FriendActivityCacheStore
+import com.vrcn.app.storage.RoomFriendActivityStore
+import com.vrcn.app.storage.RoomFavoriteListCacheStore
+import com.vrcn.app.storage.SettingsDao
+import com.vrcn.app.storage.SecureStorage
+import com.vrcn.app.storage.FriendListCacheStore
+import com.vrcn.app.storage.FriendNetworkCacheStore
+import com.vrcn.app.storage.GroupProfileCacheStore
+import com.vrcn.app.storage.RoomFriendListCacheStore
+import com.vrcn.app.storage.RoomFriendNetworkCacheStore
+import com.vrcn.app.storage.RoomGroupProfileCacheStore
+import com.vrcn.app.storage.RoomUserProfileCacheStore
+import com.vrcn.app.storage.RoomWorldProfileCacheStore
+import com.vrcn.app.storage.UserProfileCacheStore
+import com.vrcn.app.storage.WorldProfileCacheStore
+import com.vrcn.app.storage.buildVrcnDatabase
+import com.vrcn.app.storage.meetup.DecorationTemplateCacheDao
+import com.vrcn.app.storage.meetup.MeetupCardAssetStore
+import com.vrcn.app.storage.meetup.MeetupCardConfigDao
+import com.vrcn.app.storage.meetup.meetupCardAssetRoot
+import com.vrcn.app.storage.platformVrcnDatabaseBuilder
 import io.ktor.client.plugins.cookies.*
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
@@ -65,9 +65,9 @@ internal val storageModule: Module = module {
     single { MeetupCardConfigDao(get { parametersOf(DaoKeys.MeetupCard.NAME) }) }
     single { DecorationTemplateCacheDao(get { parametersOf(DaoKeys.MeetupDecoration.NAME) }) }
     single { MeetupCardAssetStore(FileSystem.SYSTEM, meetupCardAssetRoot(get())) }
-    single { buildVrcmDatabase(platformVrcmDatabaseBuilder(get())) }
-    single { get<io.github.vrcmteam.vrcm.storage.VrcmDatabase>().friendActivityDao() }
-    single { get<io.github.vrcmteam.vrcm.storage.VrcmDatabase>().cachedBlobDao() }
+    single { buildVrcnDatabase(platformVrcnDatabaseBuilder(get())) }
+    single { get<com.vrcn.app.storage.VrcnDatabase>().friendActivityDao() }
+    single { get<com.vrcn.app.storage.VrcnDatabase>().cachedBlobDao() }
     single<UserProfileCacheStore> { RoomUserProfileCacheStore(get(), appClock) }
     single<FavoriteListCacheStore> { RoomFavoriteListCacheStore(get(), appClock) }
     single<FriendListCacheStore> { RoomFriendListCacheStore(get(), appClock) }

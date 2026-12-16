@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
-import io.github.vrcmteam.vrcm.network.supports.ApiNotice
+import com.vrcn.app.network.supports.ApiNotice
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue

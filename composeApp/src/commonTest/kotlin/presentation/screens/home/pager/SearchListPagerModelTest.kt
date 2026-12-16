@@ -1,26 +1,26 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.pager
+package com.vrcn.app.presentation.screens.home.pager
 
 import androidx.lifecycle.ViewModel
 import com.russhwolf.settings.MapSettings
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.di.supports.PersistentCookiesStorage
-import io.github.vrcmteam.vrcm.network.api.auth.AuthApi
-import io.github.vrcmteam.vrcm.network.api.groups.GroupsApi
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.network.api.worlds.WorldsApi
-import io.github.vrcmteam.vrcm.presentation.screens.home.compoments.SortOption
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.WorldSearchOptions
-import io.github.vrcmteam.vrcm.service.AuthService
-import io.github.vrcmteam.vrcm.service.data.AccountDto
-import io.github.vrcmteam.vrcm.storage.AccountDao
-import io.github.vrcmteam.vrcm.storage.InMemorySecureStorage
-import io.github.vrcmteam.vrcm.storage.AccountCacheManager
-import io.github.vrcmteam.vrcm.storage.InMemoryFriendListCacheStore
-import io.github.vrcmteam.vrcm.storage.InMemoryUserProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardAssetStore
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardConfigDao
-import io.github.vrcmteam.vrcm.testing.MainDispatcherTest
-import io.github.vrcmteam.vrcm.testing.clearAndJoin
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.di.supports.PersistentCookiesStorage
+import com.vrcn.app.network.api.auth.AuthApi
+import com.vrcn.app.network.api.groups.GroupsApi
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.network.api.worlds.WorldsApi
+import com.vrcn.app.presentation.screens.home.compoments.SortOption
+import com.vrcn.app.presentation.screens.home.data.WorldSearchOptions
+import com.vrcn.app.service.AuthService
+import com.vrcn.app.service.data.AccountDto
+import com.vrcn.app.storage.AccountDao
+import com.vrcn.app.storage.InMemorySecureStorage
+import com.vrcn.app.storage.AccountCacheManager
+import com.vrcn.app.storage.InMemoryFriendListCacheStore
+import com.vrcn.app.storage.InMemoryUserProfileCacheStore
+import com.vrcn.app.storage.meetup.MeetupCardAssetStore
+import com.vrcn.app.storage.meetup.MeetupCardConfigDao
+import com.vrcn.app.testing.MainDispatcherTest
+import com.vrcn.app.testing.clearAndJoin
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandler
@@ -692,7 +692,7 @@ private suspend fun createFixture(
         accountCacheManager = AccountCacheManager(
             friendListCacheStore = InMemoryFriendListCacheStore(),
             userProfileCacheStore = InMemoryUserProfileCacheStore(),
-            friendActivityStore = io.github.vrcmteam.vrcm.storage.NoOpFriendActivityCacheStore,
+            friendActivityStore = com.vrcn.app.storage.NoOpFriendActivityCacheStore,
             meetupCardConfigDao = MeetupCardConfigDao(MapSettings()),
             meetupCardAssetStore = MeetupCardAssetStore(
                 FakeFileSystem(),

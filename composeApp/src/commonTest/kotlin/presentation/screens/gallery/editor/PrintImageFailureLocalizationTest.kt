@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery.editor
+package com.vrcn.app.presentation.screens.gallery.editor
 
-import io.github.vrcmteam.vrcm.presentation.settings.locale.LocaleStringsEn
+import com.vrcn.app.presentation.settings.locale.LocaleStringsEn
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

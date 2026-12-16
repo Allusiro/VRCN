@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.settings
+package com.vrcn.app.presentation.settings
 
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.tween
@@ -6,10 +6,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.settings.data.SettingsVo
-import io.github.vrcmteam.vrcm.presentation.settings.locale.LanguageTag
-import io.github.vrcmteam.vrcm.presentation.settings.theme.ThemeColor
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.settings.data.SettingsVo
+import com.vrcn.app.presentation.settings.locale.LanguageTag
+import com.vrcn.app.presentation.settings.theme.ThemeColor
 import org.koin.compose.koinInject
 
 @Composable

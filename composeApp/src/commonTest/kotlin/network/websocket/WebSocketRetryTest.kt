@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.websocket
+package com.vrcn.app.network.websocket
 
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin

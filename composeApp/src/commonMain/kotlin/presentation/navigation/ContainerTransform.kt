@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.presentation.navigation
+package com.vrcn.app.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.currentCompositeKeyHashCode
 import androidx.compose.runtime.saveable.rememberSaveable
-import io.github.vrcmteam.vrcm.presentation.compoments.LocalSharedTransitionScreenScope
+import com.vrcn.app.presentation.compoments.LocalSharedTransitionScreenScope
 
 internal fun containerTransformToken(seed: Any?, positionKey: Any?): String =
     "ct-$seed-$positionKey"

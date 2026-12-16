@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.avatars.data
+package com.vrcn.app.network.api.avatars.data
 
 import kotlinx.serialization.Serializable
 

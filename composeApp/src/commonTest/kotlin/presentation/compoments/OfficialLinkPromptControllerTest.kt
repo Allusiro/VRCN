@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
-import io.github.vrcmteam.vrcm.service.OfficialLinkRequest
-import io.github.vrcmteam.vrcm.service.OfficialLinkType
+import com.vrcn.app.service.OfficialLinkRequest
+import com.vrcn.app.service.OfficialLinkType
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent

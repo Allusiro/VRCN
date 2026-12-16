@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.network.websocket.data.content
+package com.vrcn.app.network.websocket.data.content
 
-import io.github.vrcmteam.vrcm.network.api.attributes.LocationType
+import com.vrcn.app.network.api.attributes.LocationType
 import kotlinx.serialization.Serializable
 
 @Serializable

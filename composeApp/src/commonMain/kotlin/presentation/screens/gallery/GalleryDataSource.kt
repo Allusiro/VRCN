@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery
+package com.vrcn.app.presentation.screens.gallery
 
-import io.github.vrcmteam.vrcm.network.api.files.FileApi
-import io.github.vrcmteam.vrcm.network.api.files.data.FileData
-import io.github.vrcmteam.vrcm.network.api.files.data.FileTagType
-import io.github.vrcmteam.vrcm.network.api.prints.PrintsApi
-import io.github.vrcmteam.vrcm.network.api.prints.data.PrintData
-import io.github.vrcmteam.vrcm.service.AuthService
+import com.vrcn.app.network.api.files.FileApi
+import com.vrcn.app.network.api.files.data.FileData
+import com.vrcn.app.network.api.files.data.FileTagType
+import com.vrcn.app.network.api.prints.PrintsApi
+import com.vrcn.app.network.api.prints.data.PrintData
+import com.vrcn.app.service.AuthService
 import kotlinx.coroutines.CancellationException
 
 internal interface GalleryDataSource {

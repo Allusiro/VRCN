@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.adaptive
+package com.vrcn.app.presentation.adaptive
 
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.staticCompositionLocalOf

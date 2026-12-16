@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.network.api.files.data.PlatformType
-import io.github.vrcmteam.vrcm.network.api.worlds.data.FavoritedWorld
-import io.github.vrcmteam.vrcm.network.api.worlds.data.UnityPackage
-import io.github.vrcmteam.vrcm.storage.data.FavoritedWorldGroup
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.network.api.files.data.PlatformType
+import com.vrcn.app.network.api.worlds.data.FavoritedWorld
+import com.vrcn.app.network.api.worlds.data.UnityPackage
+import com.vrcn.app.storage.data.FavoritedWorldGroup
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -109,7 +109,7 @@ class RoomFavoriteListCacheStoreTest {
     }
 
     private fun withStore(block: suspend (FavoriteListCacheStore) -> Unit) = runTest {
-        val database = Room.inMemoryDatabaseBuilder<VrcmDatabase>()
+        val database = Room.inMemoryDatabaseBuilder<VrcnDatabase>()
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
             .build()

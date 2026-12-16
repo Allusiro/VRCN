@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.network.websocket.data.type
+package com.vrcn.app.network.websocket.data.type
 
-import io.github.vrcmteam.vrcm.network.websocket.data.content.FriendActiveContent
-import io.github.vrcmteam.vrcm.network.websocket.data.content.FriendLocationContent
-import io.github.vrcmteam.vrcm.network.websocket.data.content.FriendOnlineContent
+import com.vrcn.app.network.websocket.data.content.FriendActiveContent
+import com.vrcn.app.network.websocket.data.content.FriendLocationContent
+import com.vrcn.app.network.websocket.data.content.FriendOnlineContent
 
 
 object FriendEvents {

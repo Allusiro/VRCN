@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.presentation.screens.user
+package com.vrcn.app.presentation.screens.user
 
-import io.github.vrcmteam.vrcm.presentation.screens.user.data.UserProfileVo
+import com.vrcn.app.presentation.screens.user.data.UserProfileVo
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals

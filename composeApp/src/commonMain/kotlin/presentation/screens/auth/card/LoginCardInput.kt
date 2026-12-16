@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.auth.card
+package com.vrcn.app.presentation.screens.auth.card
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardActions
@@ -18,17 +18,17 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.core.shared.AppConst
-import io.github.vrcmteam.vrcm.getAppPlatform
-import io.github.vrcmteam.vrcm.presentation.compoments.IPasswordField
-import io.github.vrcmteam.vrcm.presentation.compoments.ITextField
-import io.github.vrcmteam.vrcm.presentation.compoments.LoadingButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.extensions.openUrl
-import io.github.vrcmteam.vrcm.presentation.screens.auth.data.AuthUIState
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
+import com.vrcn.app.core.shared.AppConst
+import com.vrcn.app.getAppPlatform
+import com.vrcn.app.presentation.compoments.IPasswordField
+import com.vrcn.app.presentation.compoments.ITextField
+import com.vrcn.app.presentation.compoments.LoadingButton
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.extensions.openUrl
+import com.vrcn.app.presentation.screens.auth.data.AuthUIState
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
 
 @Composable
 fun LoginCardInput(

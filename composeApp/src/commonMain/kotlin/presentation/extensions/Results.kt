@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.presentation.extensions
+package com.vrcn.app.presentation.extensions
 
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
+import com.vrcn.app.network.supports.VRCApiException
 import io.ktor.util.network.*
 
 inline fun <T> Result<T>.onApiFailure(name: String, messageCall: (message: String) -> Unit): Result<T> =

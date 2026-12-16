@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.favorites
+package com.vrcn.app.presentation.screens.favorites
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,20 +15,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteGroupVisibility
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppActivityIndicator
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppAlert
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButtonStyle
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSegment
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSegmentedRow
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTextField
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.designsystem.LocalContentColor
-import io.github.vrcmteam.vrcm.presentation.screens.home.pager.FavoriteGroupEditFailure
-import io.github.vrcmteam.vrcm.presentation.screens.home.pager.FavoriteGroupEditState
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
+import com.vrcn.app.network.api.attributes.FavoriteGroupVisibility
+import com.vrcn.app.presentation.designsystem.AppActivityIndicator
+import com.vrcn.app.presentation.designsystem.AppAlert
+import com.vrcn.app.presentation.designsystem.AppButton
+import com.vrcn.app.presentation.designsystem.AppButtonStyle
+import com.vrcn.app.presentation.designsystem.AppSegment
+import com.vrcn.app.presentation.designsystem.AppSegmentedRow
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTextField
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.designsystem.LocalContentColor
+import com.vrcn.app.presentation.screens.home.pager.FavoriteGroupEditFailure
+import com.vrcn.app.presentation.screens.home.pager.FavoriteGroupEditState
+import com.vrcn.app.presentation.settings.locale.strings
 
 @Composable
 internal fun FavoriteGroupEditDialog(

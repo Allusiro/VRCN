@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.supports
+package com.vrcn.app.network.supports
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

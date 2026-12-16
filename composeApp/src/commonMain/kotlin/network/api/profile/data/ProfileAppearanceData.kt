@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.profile.data
+package com.vrcn.app.network.api.profile.data
 
 import kotlinx.serialization.Serializable
 

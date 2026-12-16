@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.favorites
+package com.vrcn.app.presentation.screens.favorites
 
 internal enum class FavoritesTab(val favoriteModelTabIndex: Int?) {
     Player(favoriteModelTabIndex = 0),

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.attributes
+package com.vrcn.app.network.api.attributes
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.avatars
+package com.vrcn.app.network.api.avatars
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
@@ -12,8 +12,8 @@ import io.ktor.http.ContentType
 import io.ktor.http.headersOf
 import io.ktor.http.content.OutgoingContent
 import io.ktor.serialization.kotlinx.json.json
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarUpdateData
-import io.github.vrcmteam.vrcm.testing.currentUserJson
+import com.vrcn.app.network.api.avatars.data.AvatarUpdateData
+import com.vrcn.app.testing.currentUserJson
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlin.test.Test

@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.network.api.avatars
+package com.vrcn.app.network.api.avatars
 
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarModerationData
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AVATAR_BLOCK_MODERATION_TYPE
-import io.github.vrcmteam.vrcm.network.api.avatars.data.CreateAvatarModerationRequest
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.network.api.avatars.data.AvatarModerationData
+import com.vrcn.app.network.api.avatars.data.AVATAR_BLOCK_MODERATION_TYPE
+import com.vrcn.app.network.api.avatars.data.CreateAvatarModerationRequest
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.HttpClient
 import io.ktor.client.request.delete
 import io.ktor.client.request.get

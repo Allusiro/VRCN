@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.testing
+package com.vrcn.app.testing
 
-import io.github.vrcmteam.vrcm.network.api.auth.data.CurrentUserData
+import com.vrcn.app.network.api.auth.data.CurrentUserData
 import kotlinx.serialization.json.Json
 
 private val currentUserFixtureJson = Json { ignoreUnknownKeys = true }

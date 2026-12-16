@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.presentation.screens.settings
+package com.vrcn.app.presentation.screens.settings
 
 import androidx.compose.runtime.Composable
-import io.github.vrcmteam.vrcm.presentation.navigation.AppDetailRoute
+import com.vrcn.app.presentation.navigation.AppDetailRoute
 import kotlinx.serialization.Serializable
 
 /**

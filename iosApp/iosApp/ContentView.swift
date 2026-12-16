@@ -72,7 +72,7 @@ final class QrCaptureController: UIViewController, AVCaptureMetadataOutputObject
     var onAlbum: (() -> Void)?
     var scanTint = UIColor.systemBlue
     private let session = AVCaptureSession()
-    private let cameraQueue = DispatchQueue(label: "io.github.vrcmteam.vrcm.qr-camera")
+    private let cameraQueue = DispatchQueue(label: "io.github.vrcnteam.vrcn.qr-camera")
     private var preview: AVCaptureVideoPreviewLayer?
     private var finished = false
     private var configured = false

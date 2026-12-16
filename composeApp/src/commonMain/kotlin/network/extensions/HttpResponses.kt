@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.network.extensions
+package com.vrcn.app.network.extensions
 
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
+import com.vrcn.app.network.supports.VRCApiException
 import io.ktor.client.call.*
 import io.ktor.client.statement.*
 

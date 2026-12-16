@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.presentation.screens.world.data
+package com.vrcn.app.presentation.screens.world.data
 
 import androidx.compose.ui.graphics.vector.ImageVector
-import io.github.vrcmteam.vrcm.network.api.attributes.AccessType
-import io.github.vrcmteam.vrcm.network.api.attributes.BlueprintType
-import io.github.vrcmteam.vrcm.network.api.attributes.RegionType
-import io.github.vrcmteam.vrcm.network.api.instances.data.InstanceData
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.HomeInstanceVo
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
+import com.vrcn.app.network.api.attributes.AccessType
+import com.vrcn.app.network.api.attributes.BlueprintType
+import com.vrcn.app.network.api.attributes.RegionType
+import com.vrcn.app.network.api.instances.data.InstanceData
+import com.vrcn.app.presentation.screens.home.data.HomeInstanceVo
+import com.vrcn.app.presentation.supports.AppIcons
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 

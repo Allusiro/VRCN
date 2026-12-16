@@ -1,22 +1,22 @@
-#define AppName "VRCM"
+#define AppName "VRCN"
 #define AppVersion "1.1.6"
-#define SourceDir "..\composeApp\build\compose\binaries\main-release\app\VRCM"
+#define SourceDir "..\composeApp\build\compose\binaries\main-release\app\VRCN"
 
 [Setup]
 AppId={{AEBFB803-0655-4C7E-8C79-F29E14618397}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppPublisher=VRCM Team
-AppPublisherURL=https://github.com/vrcm-team/VRCM
+AppPublisher=VRCN Team
+AppPublisherURL=https://github.com/vrcn-team/VRCN
 DefaultDirName={localappdata}\Programs\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\composeApp\build\installer
-OutputBaseFilename=VRCM-v{#AppVersion}-setup
-SetupIconFile=..\composeApp\src\desktopMain\resources\VRCM.ico
-UninstallDisplayIcon={app}\VRCM.exe
+OutputBaseFilename=VRCN-v{#AppVersion}-setup
+SetupIconFile=..\composeApp\src\desktopMain\resources\VRCN.ico
+UninstallDisplayIcon={app}\VRCN.exe
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -36,10 +36,10 @@ english.AdditionalShortcuts=Additional shortcuts:
 chinesesimplified.AdditionalShortcuts=附加快捷方式：
 chinesetraditional.AdditionalShortcuts=其他捷徑：
 japanese.AdditionalShortcuts=追加のショートカット：
-english.LaunchVrcm=Launch VRCM
-chinesesimplified.LaunchVrcm=启动 VRCM
-chinesetraditional.LaunchVrcm=啟動 VRCM
-japanese.LaunchVrcm=VRCM を起動
+english.LaunchVrcn=Launch VRCN
+chinesesimplified.LaunchVrcn=启动 VRCN
+chinesetraditional.LaunchVrcn=啟動 VRCN
+japanese.LaunchVrcn=VRCN を起動
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopShortcut}"; GroupDescription: "{cm:AdditionalShortcuts}"
@@ -52,8 +52,8 @@ Type: filesandordirs; Name: "{app}\runtime"
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\VRCM"; Filename: "{app}\VRCM.exe"
-Name: "{autodesktop}\VRCM"; Filename: "{app}\VRCM.exe"; Tasks: desktopicon
+Name: "{group}\VRCN"; Filename: "{app}\VRCN.exe"
+Name: "{autodesktop}\VRCN"; Filename: "{app}\VRCN.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\VRCM.exe"; Description: "{cm:LaunchVrcm}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\VRCN.exe"; Description: "{cm:LaunchVrcn}"; Flags: nowait postinstall skipifsilent

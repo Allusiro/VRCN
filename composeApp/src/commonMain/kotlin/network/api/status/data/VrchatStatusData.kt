@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.status.data
+package com.vrcn.app.network.api.status.data
 
 import kotlinx.serialization.Serializable
 

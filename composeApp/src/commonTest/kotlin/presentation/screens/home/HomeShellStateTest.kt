@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home
+package com.vrcn.app.presentation.screens.home
 
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppDrawerValue
-import io.github.vrcmteam.vrcm.presentation.screens.favorites.FavoritesTab
+import com.vrcn.app.presentation.designsystem.AppDrawerValue
+import com.vrcn.app.presentation.screens.favorites.FavoritesTab
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

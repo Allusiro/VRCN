@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.network.api.friends
+package com.vrcn.app.network.api.friends
 
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
+import com.vrcn.app.network.api.friends.date.FriendData
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals

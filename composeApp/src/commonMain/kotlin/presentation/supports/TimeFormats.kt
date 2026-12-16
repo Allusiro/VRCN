@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.supports
+package com.vrcn.app.presentation.supports
 
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime

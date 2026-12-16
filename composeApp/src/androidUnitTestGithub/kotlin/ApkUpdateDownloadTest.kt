@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
@@ -48,7 +48,7 @@ class ApkUpdateDownloadTest {
         val progress = mutableListOf<Long>()
         try {
             client.downloadFromFastestSource(
-                source = "https://github.com/vrcm-team/VRCM/releases/download/9.9.9/VRCM-v9.9.9.apk",
+                source = "https://github.com/vrcn-team/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
                 target = target,
                 verify = {
                     check(it.readBytes().contentEquals(apk)) { "Not the APK" }
@@ -97,7 +97,7 @@ class ApkUpdateDownloadTest {
         try {
             assertFailsWith<ApkIdentityException> {
                 client.downloadFromFastestSource(
-                    source = "https://github.com/vrcm-team/VRCM/releases/download/9.9.9/VRCM-v9.9.9.apk",
+                    source = "https://github.com/vrcn-team/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
                     target = target,
                     verify = { throw ApkIdentityException("wrong package") },
                     onProgress = { _, _ -> },

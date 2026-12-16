@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.designsystem
+package com.vrcn.app.presentation.designsystem
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
@@ -30,7 +30,7 @@ val LocalContentColor = compositionLocalOf { Color(Palette.LightLabel) }
 val LocalTextStyle = compositionLocalOf { AppTypography.default().body }
 
 /**
- * VRCM 设计系统入口：Apple HIG 而非 Material 3。
+ * VRCN 设计系统入口：Apple HIG 而非 Material 3。
  * - [dark] 默认跟随系统；主题色（[accent]）来自设置里选的内置主题。
  * - 无障碍偏好从系统读取，玻璃 / 动效据此回退。
  * - 按压反馈是整块压暗 / 提亮（[PressHighlightIndication]），不是涟漪。

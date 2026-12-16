@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm.presentation.favorites
+package com.vrcn.app.presentation.favorites
 
-import io.github.vrcmteam.vrcm.core.shared.AuthenticatedAccount
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteType
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteData
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteGroupData
-import io.github.vrcmteam.vrcm.service.AuthService
-import io.github.vrcmteam.vrcm.service.FavoriteService
-import io.github.vrcmteam.vrcm.storage.FavoriteListCacheStore
+import com.vrcn.app.core.shared.AuthenticatedAccount
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.attributes.FavoriteType
+import com.vrcn.app.network.api.favorite.data.FavoriteData
+import com.vrcn.app.network.api.favorite.data.FavoriteGroupData
+import com.vrcn.app.service.AuthService
+import com.vrcn.app.service.FavoriteService
+import com.vrcn.app.storage.FavoriteListCacheStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope

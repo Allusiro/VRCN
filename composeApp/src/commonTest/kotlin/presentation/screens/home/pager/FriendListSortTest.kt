@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.pager
+package com.vrcn.app.presentation.screens.home.pager
 
-import io.github.vrcmteam.vrcm.network.api.attributes.LocationType
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
+import com.vrcn.app.network.api.attributes.LocationType
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.friends.date.FriendData
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

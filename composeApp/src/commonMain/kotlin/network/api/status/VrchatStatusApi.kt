@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.network.api.status
+package com.vrcn.app.network.api.status
 
-import io.github.vrcmteam.vrcm.network.api.status.data.VrchatStatusData
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.network.api.status.data.VrchatStatusData
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 

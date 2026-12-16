@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.playermoderation
+package com.vrcn.app.network.api.playermoderation
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine

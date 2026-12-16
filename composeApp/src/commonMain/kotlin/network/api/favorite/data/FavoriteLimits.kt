@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.favorite.data
+package com.vrcn.app.network.api.favorite.data
 
 import kotlinx.serialization.Serializable
 

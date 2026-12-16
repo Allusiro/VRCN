@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.network.api.inventory
+package com.vrcn.app.network.api.inventory
 
-import io.github.vrcmteam.vrcm.network.api.inventory.data.InventoryData
-import io.github.vrcmteam.vrcm.network.api.inventory.data.InventoryTemplateData
-import io.github.vrcmteam.vrcm.network.api.inventory.data.RewardRedemptionRequestData
-import io.github.vrcmteam.vrcm.network.api.inventory.data.RewardRedemptionResult
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.network.api.inventory.data.InventoryData
+import com.vrcn.app.network.api.inventory.data.InventoryTemplateData
+import com.vrcn.app.network.api.inventory.data.RewardRedemptionRequestData
+import com.vrcn.app.network.api.inventory.data.RewardRedemptionResult
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter

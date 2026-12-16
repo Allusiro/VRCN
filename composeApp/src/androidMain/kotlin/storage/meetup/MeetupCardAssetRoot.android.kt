@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.storage.meetup
+package com.vrcn.app.storage.meetup
 
-import io.github.vrcmteam.vrcm.AndroidAppPlatform
-import io.github.vrcmteam.vrcm.AppPlatform
+import com.vrcn.app.AndroidAppPlatform
+import com.vrcn.app.AppPlatform
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import okio.Path

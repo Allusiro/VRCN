@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.presentation.settings.locale
+package com.vrcn.app.presentation.settings.locale
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
-import io.github.vrcmteam.vrcm.presentation.settings.LocalSettingsState
+import com.vrcn.app.presentation.settings.LocalSettingsState
 
 /**
  * Base strings shared by every locale.
@@ -110,7 +110,7 @@ sealed class LocaleStrings {
     open val statisticsImportSuccess = "Statistics imported"
     open val statisticsInvalidFile = "This file is not a valid statistics database."
     open val statisticsWrongAccount = "This database has no statistics for the current account. Sign in to the matching VRChat account."
-    open val statisticsUnsupportedVersion = "This backup was created by a newer version. Update VRCM before importing."
+    open val statisticsUnsupportedVersion = "This backup was created by a newer version. Update VRCN before importing."
     open val statisticsEmpty = "No statistics to transfer."
     open val statisticsSessionChanged = "The account changed. Please try again."
     open val statisticsIoFailed = "Could not read or write the statistics file. Check the file and storage access, then try again."
@@ -826,7 +826,7 @@ sealed class LocaleStrings {
     open val friendActivityLastActivity: String = "Last activity"
     open val friendActivityMeetingCount: String = "Meetups"
     open val friendActivityTogetherTime: String = "Time together"
-    open val friendActivityObservedHint: String = "Observed while VRCM was running"
+    open val friendActivityObservedHint: String = "Observed while VRCN was running"
     open val friendActivityTimelineTitle: String = "Friend activity"
     open val friendActivityTimelineEmpty: String = "No observed activity yet"
     open val friendActivityTimelineError: String = "Friend activity could not be loaded"
@@ -947,7 +947,7 @@ sealed class LocaleStrings {
     open val drawerMyProfile: String = "My profile"
     open val drawerSettings: String = "Settings"
     open val logoutConfirmTitle: String = "Log out?"
-    open val logoutConfirmMessage: String = "You will need to sign in again to use VRCM."
+    open val logoutConfirmMessage: String = "You will need to sign in again to use VRCN."
     open val back: String = "Back"
     open val refresh: String = "Refresh"
     open val close: String = "Close"
@@ -1195,7 +1195,7 @@ sealed class LocaleStrings {
     open val officialUrlShareFailed: String = "Could not open the share sheet"
     open val officialLinkPromptTitle: String = "Open VRChat content"
     open val officialLinkPromptMessage: String =
-        "A VRChat %s link or ID was found in your clipboard. Open it in VRCM?"
+        "A VRChat %s link or ID was found in your clipboard. Open it in VRCN?"
     open val officialLinkOpen: String = "Open"
     open val officialLinkOpenFailed: String =
         "Could not open this content. It may have expired, been removed, or be unavailable to this account."

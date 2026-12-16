@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.scan
+package com.vrcn.app.presentation.screens.scan
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -21,20 +21,20 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.alexzhirkevich.qrose.rememberQrCodePainter
 import io.github.alexzhirkevich.qrose.options.*
-import io.github.vrcmteam.vrcm.core.extensions.shareImageBytes
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.getAppPlatform
-import io.github.vrcmteam.vrcm.presentation.compoments.AImage
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
-import io.github.vrcmteam.vrcm.presentation.extensions.currentNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.AppRoute
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PlatformImageCodec
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.releasePlatformImageBitmap
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.meetupCardProfileUrl
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.service.AuthService
+import com.vrcn.app.core.extensions.shareImageBytes
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.getAppPlatform
+import com.vrcn.app.presentation.compoments.AImage
+import com.vrcn.app.presentation.compoments.ToastText
+import com.vrcn.app.presentation.designsystem.*
+import com.vrcn.app.presentation.extensions.currentNavigator
+import com.vrcn.app.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.screens.gallery.editor.PlatformImageCodec
+import com.vrcn.app.presentation.screens.gallery.editor.releasePlatformImageBitmap
+import com.vrcn.app.presentation.screens.meetup.meetupCardProfileUrl
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.service.AuthService
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -115,7 +115,7 @@ internal fun MyQrCodeContent(
                             } finally {
                                 releasePlatformImageBitmap(bitmap)
                             }
-                            if (!platform.shareImageBytes(bytes, "VRCM-$userId.png")) {
+                            if (!platform.shareImageBytes(bytes, "VRCN-$userId.png")) {
                                 SharedFlowCentre.toastText.emit(ToastText.Error(locale.imageShareFailed))
                             }
                         } catch (cause: CancellationException) {

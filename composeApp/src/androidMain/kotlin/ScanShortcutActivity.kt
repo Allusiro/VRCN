@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import android.app.Activity
 import android.content.Intent
@@ -22,6 +22,6 @@ class ScanShortcutActivity : Activity() {
     }
 
     companion object {
-        internal const val ACTION_SCAN_QR_CODE = "io.github.vrcmteam.vrcm.SCAN_QR_CODE"
+        internal const val ACTION_SCAN_QR_CODE = "com.vrcn.app.SCAN_QR_CODE"
     }
 }

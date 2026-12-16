@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.di.modules
+package com.vrcn.app.di.modules
 
 import okio.ForwardingFileSystem
 import okio.IOException
@@ -15,7 +15,7 @@ class PlatformSettingsTest {
     @Test
     fun settingsDirectoryUsesPlatformApplicationDataLocation() {
         assertEquals(
-            "C:\\Users\\alice\\AppData\\Roaming\\VRCM",
+            "C:\\Users\\alice\\AppData\\Roaming\\VRCN",
             desktopSettingsDirectory(
                 environment = mapOf("APPDATA" to "C:\\Users\\alice\\AppData\\Roaming"),
                 osName = "Windows 11",
@@ -23,11 +23,11 @@ class PlatformSettingsTest {
             ).toString(),
         )
         assertEquals(
-            "/Users/alice/Library/Application Support/VRCM",
+            "/Users/alice/Library/Application Support/VRCN",
             desktopSettingsDirectory(emptyMap(), "Mac OS X", "/Users/alice").toString(),
         )
         assertEquals(
-            "/home/alice/.config/vrcm",
+            "/home/alice/.config/vrcn",
             desktopSettingsDirectory(emptyMap(), "Linux", "/home/alice").toString(),
         )
     }

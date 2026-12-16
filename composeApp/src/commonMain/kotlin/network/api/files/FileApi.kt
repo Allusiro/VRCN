@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm.network.api.files
+package com.vrcn.app.network.api.files
 
-import io.github.vrcmteam.vrcm.network.api.attributes.FILES_API_PREFIX
-import io.github.vrcmteam.vrcm.network.api.attributes.FILE_API_PREFIX
-import io.github.vrcmteam.vrcm.network.api.files.data.FileData
-import io.github.vrcmteam.vrcm.network.api.files.data.FileDetailsData
-import io.github.vrcmteam.vrcm.network.api.files.data.FileResponse
-import io.github.vrcmteam.vrcm.network.api.files.data.FileTagType
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccessResult
+import com.vrcn.app.network.api.attributes.FILES_API_PREFIX
+import com.vrcn.app.network.api.attributes.FILE_API_PREFIX
+import com.vrcn.app.network.api.files.data.FileData
+import com.vrcn.app.network.api.files.data.FileDetailsData
+import com.vrcn.app.network.api.files.data.FileResponse
+import com.vrcn.app.network.api.files.data.FileTagType
+import com.vrcn.app.network.extensions.checkSuccess
+import com.vrcn.app.network.extensions.checkSuccessResult
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.client.request.forms.*

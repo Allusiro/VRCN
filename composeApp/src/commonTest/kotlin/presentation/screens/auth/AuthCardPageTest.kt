@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.presentation.screens.auth
+package com.vrcn.app.presentation.screens.auth
 
-import io.github.vrcmteam.vrcm.presentation.screens.auth.data.AuthCardPage
-import io.github.vrcmteam.vrcm.presentation.screens.auth.data.normalizeVerifyCode
+import com.vrcn.app.presentation.screens.auth.data.AuthCardPage
+import com.vrcn.app.presentation.screens.auth.data.normalizeVerifyCode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

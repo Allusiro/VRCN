@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.user
+package com.vrcn.app.presentation.screens.user
 
 internal data class FriendActivityBioDiffLine(
     val added: Boolean,

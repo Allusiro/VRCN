@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.github.vrcmteam.vrcm.presentation.navigation
+package com.vrcn.app.presentation.navigation
 
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
@@ -56,8 +56,8 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import io.github.vrcmteam.vrcm.presentation.animations.defaultSpring
-import io.github.vrcmteam.vrcm.presentation.adaptive.LocalAppContentSize
+import com.vrcn.app.presentation.animations.defaultSpring
+import com.vrcn.app.presentation.adaptive.LocalAppContentSize
 
 private val PaneBoundsAnimationSpec = defaultSpring(
     visibilityThreshold = IntRect(1, 1, 1, 1),
@@ -193,7 +193,7 @@ internal class AppListDetailSceneStrategy<T : Any>(
     }
 
     internal companion object {
-        private const val PaneMetadataKey = "vrcm:list-detail-pane"
+        private const val PaneMetadataKey = "vrcn:list-detail-pane"
 
         fun listPane(
             sceneKey: Any = Unit,

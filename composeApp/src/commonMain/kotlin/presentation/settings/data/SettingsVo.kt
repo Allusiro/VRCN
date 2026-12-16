@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.presentation.settings.data
+package com.vrcn.app.presentation.settings.data
 
-import io.github.vrcmteam.vrcm.presentation.settings.locale.LanguageTag
-import io.github.vrcmteam.vrcm.presentation.settings.theme.ThemeColor
-import io.github.vrcmteam.vrcm.service.FriendPresenceFilter
+import com.vrcn.app.presentation.settings.locale.LanguageTag
+import com.vrcn.app.presentation.settings.theme.ThemeColor
+import com.vrcn.app.service.FriendPresenceFilter
 
 data class SettingsVo(
     val isDarkTheme: Boolean?,

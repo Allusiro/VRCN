@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.dialog
+package com.vrcn.app.presentation.screens.home.dialog
 
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -16,16 +16,16 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.auth.data.CurrentUserData
-import io.github.vrcmteam.vrcm.presentation.compoments.*
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
-import io.github.vrcmteam.vrcm.presentation.extensions.glideBack
-import io.github.vrcmteam.vrcm.presentation.screens.home.HomeScreenModel
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.auth.data.CurrentUserData
+import com.vrcn.app.presentation.compoments.*
+import com.vrcn.app.presentation.designsystem.*
+import com.vrcn.app.presentation.extensions.glideBack
+import com.vrcn.app.presentation.screens.home.HomeScreenModel
 import org.koin.compose.viewmodel.koinViewModel
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.presentation.theme.GameColor
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.presentation.theme.GameColor
 
 class UserStatusDialog(
     private val currentUser: CurrentUserData,

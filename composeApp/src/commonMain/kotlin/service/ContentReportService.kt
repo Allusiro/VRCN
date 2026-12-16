@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.network.api.feedback.FeedbackApi
-import io.github.vrcmteam.vrcm.network.api.feedback.data.ModerationReportRequest
-import io.github.vrcmteam.vrcm.network.api.feedback.data.ReportConfigData
-import io.github.vrcmteam.vrcm.service.data.ContentReportType
-import io.github.vrcmteam.vrcm.service.data.ReportCategoryOption
-import io.github.vrcmteam.vrcm.service.data.ReportTarget
-import io.github.vrcmteam.vrcm.service.data.categoriesFor
+import com.vrcn.app.network.api.feedback.FeedbackApi
+import com.vrcn.app.network.api.feedback.data.ModerationReportRequest
+import com.vrcn.app.network.api.feedback.data.ReportConfigData
+import com.vrcn.app.service.data.ContentReportType
+import com.vrcn.app.service.data.ReportCategoryOption
+import com.vrcn.app.service.data.ReportTarget
+import com.vrcn.app.service.data.categoriesFor
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 

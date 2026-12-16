@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.presentation.screens.user
+package com.vrcn.app.presentation.screens.user
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GallerySelection
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GallerySelectionSessionStore
-import io.github.vrcmteam.vrcm.service.ImageInviteRemote
-import io.github.vrcmteam.vrcm.service.ImageInviteRemoteResult
-import io.github.vrcmteam.vrcm.service.PreparedImageInvite
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.presentation.screens.gallery.GallerySelection
+import com.vrcn.app.presentation.screens.gallery.GallerySelectionSessionStore
+import com.vrcn.app.service.ImageInviteRemote
+import com.vrcn.app.service.ImageInviteRemoteResult
+import com.vrcn.app.service.PreparedImageInvite
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.flow.MutableStateFlow

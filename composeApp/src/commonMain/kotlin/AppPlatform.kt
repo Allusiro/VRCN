@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import androidx.compose.runtime.Composable
 import org.koin.compose.getKoin

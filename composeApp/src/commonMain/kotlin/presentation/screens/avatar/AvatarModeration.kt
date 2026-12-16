@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.presentation.screens.avatar
+package com.vrcn.app.presentation.screens.avatar
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.network.api.avatars.AvatarModerationApi
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AVATAR_BLOCK_MODERATION_TYPE
-import io.github.vrcmteam.vrcm.service.AuthService
-import io.github.vrcmteam.vrcm.service.SessionBoundResponse
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.network.api.avatars.AvatarModerationApi
+import com.vrcn.app.network.api.avatars.data.AVATAR_BLOCK_MODERATION_TYPE
+import com.vrcn.app.service.AuthService
+import com.vrcn.app.service.SessionBoundResponse
 
 internal interface AvatarModerationSource {
     suspend fun isBlocked(avatarId: String): Result<Boolean>

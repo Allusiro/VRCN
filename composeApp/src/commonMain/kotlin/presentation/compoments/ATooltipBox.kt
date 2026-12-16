@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTooltipBox
+import com.vrcn.app.presentation.designsystem.AppTooltipBox
 
 @Composable
 fun ATooltipBox(

@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.attributes.lastSeenAt
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
-import io.github.vrcmteam.vrcm.network.api.users.data.MutualFriendData
-import io.github.vrcmteam.vrcm.network.api.users.data.SearchUserData
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.attributes.lastSeenAt
+import com.vrcn.app.network.api.friends.date.FriendData
+import com.vrcn.app.network.api.users.data.MutualFriendData
+import com.vrcn.app.network.api.users.data.SearchUserData
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

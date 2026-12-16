@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.network.api.playermoderation
+package com.vrcn.app.network.api.playermoderation
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.network.api.playermoderation.data.PlayerModerationData
-import io.github.vrcmteam.vrcm.network.api.playermoderation.data.PlayerModerationType
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.network.api.playermoderation.data.PlayerModerationData
+import com.vrcn.app.network.api.playermoderation.data.PlayerModerationType
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond

@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 
-/** Moves externally opened official links into VRCM's own task. */
+/** Moves externally opened official links into VRCN's own task. */
 class OfficialLinkActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

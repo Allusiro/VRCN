@@ -1,14 +1,14 @@
-package io.github.vrcmteam.vrcm.network.websocket
+package com.vrcn.app.network.websocket
 
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.AccountWebSocketEvent
-import io.github.vrcmteam.vrcm.network.api.attributes.AUTH_API_PREFIX
-import io.github.vrcmteam.vrcm.network.api.attributes.VRC_WSS_URL
-import io.github.vrcmteam.vrcm.network.api.auth.data.AuthData
-import io.github.vrcmteam.vrcm.network.websocket.data.WebSocketMessage
-import io.github.vrcmteam.vrcm.network.websocket.data.WebSocketSessionRejectedException
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AccountWebSocketEvent
+import com.vrcn.app.network.api.attributes.AUTH_API_PREFIX
+import com.vrcn.app.network.api.attributes.VRC_WSS_URL
+import com.vrcn.app.network.api.auth.data.AuthData
+import com.vrcn.app.network.websocket.data.WebSocketMessage
+import com.vrcn.app.network.websocket.data.WebSocketSessionRejectedException
+import com.vrcn.app.presentation.compoments.ToastText
 import io.ktor.client.*
 import io.ktor.client.plugins.websocket.*
 import io.ktor.client.plugins.ResponseException

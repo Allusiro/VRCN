@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import android.content.Context
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory

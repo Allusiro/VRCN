@@ -6,8 +6,8 @@
         android:icon="@drawable/ic_scan_shortcut"
         android:shortcutShortLabel="@string/scan_qr_code">
         <intent
-            android:action="io.github.vrcmteam.vrcm.SCAN_QR_CODE"
-            android:targetPackage="io.github.vrcmteam.vrcm.debug"
-            android:targetClass="io.github.vrcmteam.vrcm.ScanShortcutActivity" />
+            android:action="com.vrcn.app.SCAN_QR_CODE"
+            android:targetPackage="com.vrcn.app.debug"
+            android:targetClass="com.vrcn.app.ScanShortcutActivity" />
     </shortcut>
 </shortcuts>

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -33,16 +33,16 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.FrameWindowScope
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowState
-import io.github.vrcmteam.vrcm.core.shared.AppConst.APP_NAME
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppDivider
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
+import com.vrcn.app.core.shared.AppConst.APP_NAME
+import com.vrcn.app.presentation.designsystem.AppDivider
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
 import org.jetbrains.compose.resources.painterResource
-import vrcm.composeapp.generated.resources.Res
-import vrcm.composeapp.generated.resources.logo
+import vrcn.composeapp.generated.resources.Res
+import vrcn.composeapp.generated.resources.logo
 import java.awt.event.MouseEvent
 
 private val TitleBarHeight = 44.dp

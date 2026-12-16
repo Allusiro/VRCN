@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
-import io.github.vrcmteam.vrcm.network.api.worlds.data.FavoritedWorld
-import io.github.vrcmteam.vrcm.network.api.worlds.data.UnityPackage
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
+import com.vrcn.app.network.api.worlds.data.FavoritedWorld
+import com.vrcn.app.network.api.worlds.data.UnityPackage
+import com.vrcn.app.network.api.worlds.data.WorldData
 
 /**
  * 世界 DTO 里最占体积的是 `unityPackages`（每个平台构建一条，含长 CDN 链接）、

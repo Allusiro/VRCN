@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.network.api.feedback.data.ReportCategoryData
-import io.github.vrcmteam.vrcm.network.api.feedback.data.ReportConfigData
-import io.github.vrcmteam.vrcm.network.api.feedback.data.ReportReasonData
-import io.github.vrcmteam.vrcm.service.data.ContentReportType
-import io.github.vrcmteam.vrcm.service.data.categoriesFor
+import com.vrcn.app.network.api.feedback.data.ReportCategoryData
+import com.vrcn.app.network.api.feedback.data.ReportConfigData
+import com.vrcn.app.network.api.feedback.data.ReportReasonData
+import com.vrcn.app.service.data.ContentReportType
+import com.vrcn.app.service.data.categoriesFor
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

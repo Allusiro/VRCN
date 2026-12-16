@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import com.russhwolf.settings.Settings
-import io.github.vrcmteam.vrcm.service.FriendPresenceFilter
-import io.github.vrcmteam.vrcm.storage.data.SettingsData
+import com.vrcn.app.service.FriendPresenceFilter
+import com.vrcn.app.storage.data.SettingsData
 import kotlinx.serialization.json.Json
 
 private val filterJson = Json { ignoreUnknownKeys = true }

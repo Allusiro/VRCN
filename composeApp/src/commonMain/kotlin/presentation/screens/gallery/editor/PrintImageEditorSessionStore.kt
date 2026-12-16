@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery.editor
+package com.vrcn.app.presentation.screens.gallery.editor
 
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryUpdate
-import io.github.vrcmteam.vrcm.network.api.files.data.FileTagType
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldImageUpdate
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.presentation.screens.avatar.AvatarGalleryUpdate
+import com.vrcn.app.network.api.files.data.FileTagType
+import com.vrcn.app.presentation.screens.world.WorldImageUpdate
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

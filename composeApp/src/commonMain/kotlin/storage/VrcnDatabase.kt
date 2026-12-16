@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import androidx.room.ConstructedBy
 import androidx.room.DeleteTable
@@ -28,8 +28,8 @@ import androidx.room.RoomDatabaseConstructor
     ],
     exportSchema = true,
 )
-@ConstructedBy(VrcmDatabaseConstructor::class)
-internal abstract class VrcmDatabase : RoomDatabase() {
+@ConstructedBy(VrcnDatabaseConstructor::class)
+internal abstract class VrcnDatabase : RoomDatabase() {
     abstract fun friendActivityDao(): FriendActivityDao
 
     abstract fun cachedBlobDao(): CachedBlobDao
@@ -39,6 +39,6 @@ internal abstract class VrcmDatabase : RoomDatabase() {
 internal class DropUserProfileCacheTable : AutoMigrationSpec
 
 @Suppress("NO_ACTUAL_FOR_EXPECT")
-internal expect object VrcmDatabaseConstructor : RoomDatabaseConstructor<VrcmDatabase> {
-    override fun initialize(): VrcmDatabase
+internal expect object VrcnDatabaseConstructor : RoomDatabaseConstructor<VrcnDatabase> {
+    override fun initialize(): VrcnDatabase
 }

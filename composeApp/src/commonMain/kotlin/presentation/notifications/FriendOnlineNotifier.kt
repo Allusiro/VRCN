@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.presentation.notifications
+package com.vrcn.app.presentation.notifications
 
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
+import com.vrcn.app.network.api.friends.date.FriendData
 
 /** Platform bridge for opted-in friend activity and inbox alerts. */
 interface FriendOnlineNotifier {

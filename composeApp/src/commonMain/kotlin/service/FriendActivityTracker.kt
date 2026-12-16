@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
 internal data class FriendActivityObservation(
     val userId: String,

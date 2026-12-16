@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.network.supports
+package com.vrcn.app.network.supports
 
-import io.github.vrcmteam.vrcm.core.shared.AppConst
-import io.github.vrcmteam.vrcm.network.api.attributes.VRC_API_URL
+import com.vrcn.app.core.shared.AppConst
+import com.vrcn.app.network.api.attributes.VRC_API_URL
 import io.ktor.client.*
 import io.ktor.client.plugins.*
 import io.ktor.client.plugins.websocket.*

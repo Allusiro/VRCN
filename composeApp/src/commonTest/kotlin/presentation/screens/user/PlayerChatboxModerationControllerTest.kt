@@ -1,20 +1,20 @@
-package io.github.vrcmteam.vrcm.presentation.screens.user
+package com.vrcn.app.presentation.screens.user
 
 import com.russhwolf.settings.MapSettings
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.di.supports.PersistentCookiesStorage
-import io.github.vrcmteam.vrcm.network.api.auth.AuthApi
-import io.github.vrcmteam.vrcm.network.api.playermoderation.PlayerChatboxModerationApi
-import io.github.vrcmteam.vrcm.network.api.playermoderation.PlayerModerationApi
-import io.github.vrcmteam.vrcm.service.AuthService
-import io.github.vrcmteam.vrcm.service.data.AccountDto
-import io.github.vrcmteam.vrcm.storage.AccountCacheManager
-import io.github.vrcmteam.vrcm.storage.AccountDao
-import io.github.vrcmteam.vrcm.storage.InMemoryFriendListCacheStore
-import io.github.vrcmteam.vrcm.storage.InMemorySecureStorage
-import io.github.vrcmteam.vrcm.storage.InMemoryUserProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardAssetStore
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardConfigDao
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.di.supports.PersistentCookiesStorage
+import com.vrcn.app.network.api.auth.AuthApi
+import com.vrcn.app.network.api.playermoderation.PlayerChatboxModerationApi
+import com.vrcn.app.network.api.playermoderation.PlayerModerationApi
+import com.vrcn.app.service.AuthService
+import com.vrcn.app.service.data.AccountDto
+import com.vrcn.app.storage.AccountCacheManager
+import com.vrcn.app.storage.AccountDao
+import com.vrcn.app.storage.InMemoryFriendListCacheStore
+import com.vrcn.app.storage.InMemorySecureStorage
+import com.vrcn.app.storage.InMemoryUserProfileCacheStore
+import com.vrcn.app.storage.meetup.MeetupCardAssetStore
+import com.vrcn.app.storage.meetup.MeetupCardConfigDao
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope
@@ -479,7 +479,7 @@ class PlayerChatboxModerationControllerTest {
             accountCacheManager = AccountCacheManager(
                 friendListCacheStore = InMemoryFriendListCacheStore(),
                 userProfileCacheStore = InMemoryUserProfileCacheStore(),
-                friendActivityStore = io.github.vrcmteam.vrcm.storage.NoOpFriendActivityCacheStore,
+                friendActivityStore = com.vrcn.app.storage.NoOpFriendActivityCacheStore,
                 meetupCardConfigDao = MeetupCardConfigDao(MapSettings()),
                 meetupCardAssetStore = MeetupCardAssetStore(
                     FakeFileSystem(),

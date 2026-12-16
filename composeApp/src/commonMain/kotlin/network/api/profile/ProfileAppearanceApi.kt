@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.network.api.profile
+package com.vrcn.app.network.api.profile
 
-import io.github.vrcmteam.vrcm.network.api.profile.data.ProfileAppearanceData
-import io.github.vrcmteam.vrcm.network.api.profile.data.UpdateProfileData
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.network.api.profile.data.ProfileAppearanceData
+import com.vrcn.app.network.api.profile.data.UpdateProfileData
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter

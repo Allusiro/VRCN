@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.compoments
+package com.vrcn.app.presentation.screens.home.compoments
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,15 +16,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppMenuItem
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppPopUpButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppRadioButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSlider
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppToggle
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.WorldSearchOptions
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
+import com.vrcn.app.presentation.designsystem.AppMenuItem
+import com.vrcn.app.presentation.designsystem.AppPopUpButton
+import com.vrcn.app.presentation.designsystem.AppRadioButton
+import com.vrcn.app.presentation.designsystem.AppSlider
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.designsystem.AppToggle
+import com.vrcn.app.presentation.screens.home.data.WorldSearchOptions
+import com.vrcn.app.presentation.settings.locale.strings
 
 /**
  * 世界搜索高级选项UI组件

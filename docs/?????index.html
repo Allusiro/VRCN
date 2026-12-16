@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VRCM — Your VRChat social life, on your phone</title>
-<meta name="description" content="VRCM is a free, open-source VRChat companion for Android, iOS and desktop: friend network, time together, VRChat+ Gallery on your phone, real-time alerts and meetup name cards.">
+<title>VRCN — Your VRChat social life, on your phone</title>
+<meta name="description" content="VRCN is a free, open-source VRChat companion for Android, iOS and desktop: friend network, time together, VRChat+ Gallery on your phone, real-time alerts and meetup name cards.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://vrcm-team.github.io/VRCM/">
-<link rel="alternate" hreflang="en" href="https://vrcm-team.github.io/VRCM/?lang=en">
-<link rel="alternate" hreflang="zh-Hans" href="https://vrcm-team.github.io/VRCM/?lang=zh">
-<link rel="alternate" hreflang="ja" href="https://vrcm-team.github.io/VRCM/?lang=ja">
-<link rel="alternate" hreflang="x-default" href="https://vrcm-team.github.io/VRCM/">
+<link rel="canonical" href="https://vrcn-team.github.io/VRCN/">
+<link rel="alternate" hreflang="en" href="https://vrcn-team.github.io/VRCN/?lang=en">
+<link rel="alternate" hreflang="zh-Hans" href="https://vrcn-team.github.io/VRCN/?lang=zh">
+<link rel="alternate" hreflang="ja" href="https://vrcn-team.github.io/VRCN/?lang=ja">
+<link rel="alternate" hreflang="x-default" href="https://vrcn-team.github.io/VRCN/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="VRCM">
-<meta property="og:title" content="VRCM — Your VRChat social life, on your phone">
+<meta property="og:site_name" content="VRCN">
+<meta property="og:title" content="VRCN — Your VRChat social life, on your phone">
 <meta property="og:description" content="A free, open-source VRChat companion for Android, iOS and desktop.">
-<meta property="og:url" content="https://vrcm-team.github.io/VRCM/">
-<meta property="og:image" content="https://vrcm-team.github.io/VRCM/img/og.png">
+<meta property="og:url" content="https://vrcn-team.github.io/VRCN/">
+<meta property="og:image" content="https://vrcn-team.github.io/VRCN/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="VRCM app icon next to its Home screen on a desktop window with the wide layout, an Android phone and an iPhone">
+<meta property="og:image:alt" content="VRCN app icon next to its Home screen on a desktop window with the wide layout, an Android phone and an iPhone">
 <meta name="twitter:card" content="summary_large_image">
 <script>
   /* 首帧前套用访客在本页选过的主题模式 / 主题色，避免先闪一下默认外观 */
@@ -32,7 +32,7 @@
     var d = document.documentElement;
     d.className = d.className.replace('no-js', 'js');
     try {
-      var t = localStorage.getItem('vrcm-site-theme'), a = localStorage.getItem('vrcm-site-accent');
+      var t = localStorage.getItem('vrcn-site-theme'), a = localStorage.getItem('vrcn-site-accent');
       if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
       if (a && a !== 'blue') d.setAttribute('data-accent', a);
     } catch (e) {}
@@ -401,13 +401,13 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top"><img src="img/icon.svg" width="28" height="28" alt=""><span>VRCM</span></a>
+    <a class="brand" href="#top"><img src="img/icon.svg" width="28" height="28" alt=""><span>VRCN</span></a>
     <nav class="nav-links" data-i18n-aria="nav.label" aria-label="Sections">
       <a href="#social" data-i18n="nav.features">Features</a>
       <a href="#appearance" data-i18n="nav.appearance">Appearance</a>
       <a href="#download" data-i18n="nav.download">Download</a>
       <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
-      <a href="https://github.com/vrcm-team/VRCM" data-readme-link>GitHub</a>
+      <a href="https://github.com/vrcn-team/VRCN" data-readme-link>GitHub</a>
     </nav>
     <div class="nav-actions">
       <div class="seg seg-sm lang-seg" role="group" data-i18n-aria="lang.label" aria-label="Language" data-lang-group>
@@ -436,12 +436,12 @@
       <img class="hero-icon" src="img/icon.svg" width="88" height="88" alt="">
       <p class="pill" data-i18n="hero.eyebrow">Free and open source</p>
       <h1 data-i18n="hero.title">Bring your VRChat social life to your phone</h1>
-      <p class="lead" data-i18n="hero.lead">VRCM is a cross-platform VRChat companion focused on social connection and convenience. It goes beyond showing who is online: explore your social circles, remember time spent together, and move smoothly from shared links to worlds, interactions, and real-world meetups.</p>
+      <p class="lead" data-i18n="hero.lead">VRCN is a cross-platform VRChat companion focused on social connection and convenience. It goes beyond showing who is online: explore your social circles, remember time spent together, and move smoothly from shared links to worlds, interactions, and real-world meetups.</p>
       <div class="cta">
         <a class="btn btn-primary btn-lg" id="hero-download" href="#download">
           <svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span data-dl-label>Download</span>
         </a>
-        <a class="btn btn-secondary btn-lg" href="https://github.com/vrcm-team/VRCM" data-readme-link>
+        <a class="btn btn-secondary btn-lg" href="https://github.com/vrcn-team/VRCN" data-readme-link>
           <span data-i18n="hero.github">View on GitHub</span><svg class="i" aria-hidden="true"><use href="#i-open-in-new"/></svg>
         </a>
       </div>
@@ -490,7 +490,7 @@
           <li><span class="row-icon" style="--c: var(--ic-green)"><svg class="i" aria-hidden="true"><use href="#i-person-2"/></svg></span><div><h3 data-i18n="social.r3.t">Time together</h3><p data-i18n="social.r3.d">See when you last met, how often you met, and how long you played together.</p></div></li>
           <li><span class="row-icon" style="--c: var(--ic-teal)"><svg class="i" aria-hidden="true"><use href="#i-person-3"/></svg></span><div><h3 data-i18n="social.r4.t">Mutual context</h3><p data-i18n="social.r4.d">Discover mutual friends and mutual groups without leaving the profile flow.</p></div></li>
         </ul>
-        <p class="footnote" data-i18n="social.note">Activity and time-together data cover only what VRCM observed while running. Android can continue observing in the background when background monitoring is enabled. This is not a complete VRChat account history.</p>
+        <p class="footnote" data-i18n="social.note">Activity and time-together data cover only what VRCN observed while running. Android can continue observing in the background when background monitoring is enabled. This is not a complete VRChat account history.</p>
       </div>
       <div class="feature-media reveal">
         <figure class="phone">
@@ -510,8 +510,8 @@
         <h2 id="shortcuts-title" data-i18n="shortcuts.title">Mobile shortcuts and in-game interaction</h2>
         <p class="section-lead" data-i18n="shortcuts.lead">Get from a shared link to the right page in a tap, and from there straight into the game.</p>
         <ul class="group rows">
-          <li><span class="row-icon" style="--c: var(--ic-blue)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></span><div><h3 data-i18n="shortcuts.r1.t">Clipboard recognition</h3><p data-i18n="shortcuts.r1.d">Copy a VRChat user, world, group, or avatar URL/ID, return to VRCM, confirm, and jump directly to it.</p></div></li>
-          <li><span class="row-icon" style="--c: var(--ic-teal)"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span><div><h3 data-i18n="shortcuts.r2.t">Open web links in VRCM</h3><p data-i18n="shortcuts.r2.d">Android can open supported <code>vrchat.com</code> links in VRCM. On Android 12 and later, first check <code>vrchat.com</code> and <code>www.vrchat.com</code> under VRCM’s app info → <b>Open by default</b> → <b>Add link</b>; otherwise these links keep opening in the browser.</p></div></li>
+          <li><span class="row-icon" style="--c: var(--ic-blue)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></span><div><h3 data-i18n="shortcuts.r1.t">Clipboard recognition</h3><p data-i18n="shortcuts.r1.d">Copy a VRChat user, world, group, or avatar URL/ID, return to VRCN, confirm, and jump directly to it.</p></div></li>
+          <li><span class="row-icon" style="--c: var(--ic-teal)"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span><div><h3 data-i18n="shortcuts.r2.t">Open web links in VRCN</h3><p data-i18n="shortcuts.r2.d">Android can open supported <code>vrchat.com</code> links in VRCN. On Android 12 and later, first check <code>vrchat.com</code> and <code>www.vrchat.com</code> under VRCN’s app info → <b>Open by default</b> → <b>Add link</b>; otherwise these links keep opening in the browser.</p></div></li>
           <li><span class="row-icon" style="--c: var(--ic-green)"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg></span><div><h3 data-i18n="shortcuts.r3.t">Native sharing</h3><p data-i18n="shortcuts.r3.d">Share public profile links through the Android/iOS share sheet; Desktop falls back to copying the URL.</p></div></li>
           <li><span class="row-icon" style="--c: var(--ic-pink)"><svg class="i" aria-hidden="true"><use href="#i-hand-wave"/></svg></span><div><h3 data-i18n="shortcuts.r4.t">Act immediately</h3><p data-i18n="shortcuts.r4.d">Inspect a friend’s instance, invite yourself, send several kinds of Boop, and handle friend requests or invitations.</p></div></li>
         </ul>
@@ -519,7 +519,7 @@
       <div class="feature-media reveal">
         <figure class="phone">
           <div class="device"><div class="screen">
-            <img src="img/screens/clipboard.webp" width="720" height="1565" loading="lazy" decoding="async" data-i18n-alt="alt.clipboard" alt="Back in VRCM after copying a VRChat link, a dialog asks: Open VRChat content — a VRChat user link or ID was found in your clipboard. Open it in VRCM? with Cancel and Open">
+            <img src="img/screens/clipboard.webp" width="720" height="1565" loading="lazy" decoding="async" data-i18n-alt="alt.clipboard" alt="Back in VRCN after copying a VRChat link, a dialog asks: Open VRChat content — a VRChat user link or ID was found in your clipboard. Open it in VRCN? with Cancel and Open">
           </div></div>
         </figure>
       </div>
@@ -556,7 +556,7 @@
       <div class="reveal">
         <p class="eyebrow"><span class="row-icon" style="--c: var(--ic-red)"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span><span data-i18n="alerts.eyebrow">Android alerts</span></p>
         <h2 id="alerts-title" data-i18n="alerts.title">Android real-time alerts</h2>
-        <p class="section-lead" data-i18n="alerts.lead">Hear about the friends and events you care about, even when VRCM is in the background.</p>
+        <p class="section-lead" data-i18n="alerts.lead">Hear about the friends and events you care about, even when VRCN is in the background.</p>
         <ul class="group rows">
           <li><span class="row-icon" style="--c: var(--ic-indigo)"><svg class="i" aria-hidden="true"><use href="#i-person-2"/></svg></span><div><h3 data-i18n="alerts.r1.t">Friends you choose</h3><p data-i18n="alerts.r1.d">Filter online/offline alerts by favorite group with allow/deny modes and per-friend overrides.</p></div></li>
           <li><span class="row-icon" style="--c: var(--ic-red)"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span><div><h3 data-i18n="alerts.r2.t">Events that matter</h3><p data-i18n="alerts.r2.d">Receive Boop, friend-request, group event, and VRChat service-status alerts.</p></div></li>
@@ -680,7 +680,7 @@
     <div class="wrap">
       <div class="section-head center reveal">
         <p class="eyebrow"><span class="row-icon" style="--c: var(--ic-blue)"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg></span><span data-i18n="download.eyebrow">Download</span></p>
-        <h2 id="download-title" data-i18n="download.title">Get VRCM</h2>
+        <h2 id="download-title" data-i18n="download.title">Get VRCN</h2>
         <p class="section-lead" data-i18n="download.lead">Free and open source. Every build is published on GitHub Releases.</p>
         <p class="release-meta" data-release-meta hidden></p>
       </div>
@@ -689,35 +689,35 @@
           <div class="platform-head"><span class="row-icon lg" style="--c: var(--ic-green)"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><h3>Android</h3><span class="badge full" data-i18n="download.full">Full support</span></div>
           <p data-i18n="download.android">Includes native alerts, background friend monitoring, and VRChat web-link handling.</p>
           <div class="platform-actions">
-            <a class="btn btn-primary" href="https://github.com/vrcm-team/VRCM/releases/latest" data-asset="android"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span data-i18n="download.apk">Download APK</span><span class="size" data-size="android"></span></a>
+            <a class="btn btn-primary" href="https://github.com/vrcn-team/VRCN/releases/latest" data-asset="android"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span data-i18n="download.apk">Download APK</span><span class="size" data-size="android"></span></a>
           </div>
         </article>
         <article class="platform reveal">
           <div class="platform-head"><span class="row-icon lg" style="--c: var(--ic-blue)"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><h3>iOS</h3><span class="badge" data-i18n="download.supported">Supported</span></div>
           <p data-i18n="download.ios">Requires self-signing; Android background system alerts are not available.</p>
           <div class="platform-actions">
-            <a class="btn btn-primary" href="https://github.com/vrcm-team/VRCM/releases/latest" data-asset="ios"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span data-i18n="download.ipa">Download IPA</span><span class="size" data-size="ios"></span></a>
-            <a class="btn btn-secondary" href="https://github.com/vrcm-team/VRCM/blob/main/self-signing.md" data-i18n="download.selfsign">Self-signing guide</a>
+            <a class="btn btn-primary" href="https://github.com/vrcn-team/VRCN/releases/latest" data-asset="ios"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span data-i18n="download.ipa">Download IPA</span><span class="size" data-size="ios"></span></a>
+            <a class="btn btn-secondary" href="https://github.com/vrcn-team/VRCN/blob/main/self-signing.md" data-i18n="download.selfsign">Self-signing guide</a>
           </div>
         </article>
         <article class="platform reveal">
           <div class="platform-head"><span class="row-icon lg" style="--c: var(--ic-indigo)"><svg class="i" aria-hidden="true"><use href="#i-desktop"/></svg></span><h3>Desktop</h3><span class="badge" data-i18n="download.supported">Supported</span></div>
           <p data-i18n="download.desktop">Native Windows, macOS, and Linux packages; sharing falls back to copying links.</p>
           <div class="platform-actions">
-            <a class="btn btn-primary" href="https://github.com/vrcm-team/VRCM/releases/latest" data-asset="windows"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Windows</span><span class="size" data-size="windows"></span></a>
-            <a class="btn btn-primary" href="https://github.com/vrcm-team/VRCM/releases/latest" data-asset="mac"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>macOS</span><span class="size" data-size="mac"></span></a>
-            <a class="btn btn-primary" href="https://github.com/vrcm-team/VRCM/releases/latest" data-asset="linux" data-optional hidden><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Linux</span><span class="size" data-size="linux"></span></a>
+            <a class="btn btn-primary" href="https://github.com/vrcn-team/VRCN/releases/latest" data-asset="windows"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Windows</span><span class="size" data-size="windows"></span></a>
+            <a class="btn btn-primary" href="https://github.com/vrcn-team/VRCN/releases/latest" data-asset="mac"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>macOS</span><span class="size" data-size="mac"></span></a>
+            <a class="btn btn-primary" href="https://github.com/vrcn-team/VRCN/releases/latest" data-asset="linux" data-optional hidden><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Linux</span><span class="size" data-size="linux"></span></a>
           </div>
         </article>
       </div>
       <aside class="callout reveal">
         <span class="row-icon" style="--c: var(--ic-gray)"><svg class="i" aria-hidden="true"><use href="#i-desktop"/></svg></span>
         <div>
-          <p data-i18n="download.vrcx1">VRCM follows a different product direction from VRCX: VRCX puts greater emphasis on desktop logging and information management, while VRCM prioritizes mobile social connection, convenient interaction, and availability on the go.</p>
+          <p data-i18n="download.vrcx1">VRCN follows a different product direction from VRCX: VRCX puts greater emphasis on desktop logging and information management, while VRCN prioritizes mobile social connection, convenient interaction, and availability on the go.</p>
           <p data-i18n="download.vrcx2">Desktop builds will continue to receive basic support and essential maintenance, but deeper desktop development is not a near-term priority, nor is matching VRCX’s desktop feature depth.</p>
         </div>
       </aside>
-      <p class="all-releases"><a class="link-more" href="https://github.com/vrcm-team/VRCM/releases"><span data-i18n="download.all">All releases and release notes</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></p>
+      <p class="all-releases"><a class="link-more" href="https://github.com/vrcn-team/VRCN/releases"><span data-i18n="download.all">All releases and release notes</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></p>
     </div>
   </section>
 
@@ -729,11 +729,11 @@
         <h2 id="privacy-title" data-i18n="privacy.title">Privacy and disclaimer</h2>
         <ul class="checks">
           <li><svg class="i" aria-hidden="true"><use href="#i-checkmark"/></svg><span data-i18n="privacy.p1">Friend activity, caches, and meetup-card configuration remain on the local device.</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-checkmark"/></svg><span data-i18n="privacy.p2">VRCM is not affiliated with VRChat Inc. and does not represent its views or opinions.</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-checkmark"/></svg><span data-i18n="privacy.p3">VRCM does not modify the game client. Use it responsibly and follow the <a href="https://hello.vrchat.com/legal">VRChat Terms of Service</a> and applicable laws.</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-checkmark"/></svg><span data-i18n="privacy.p2">VRCN is not affiliated with VRChat Inc. and does not represent its views or opinions.</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-checkmark"/></svg><span data-i18n="privacy.p3">VRCN does not modify the game client. Use it responsibly and follow the <a href="https://hello.vrchat.com/legal">VRChat Terms of Service</a> and applicable laws.</span></li>
           <li><svg class="i" aria-hidden="true"><use href="#i-checkmark"/></svg><span data-i18n="privacy.p4">The authors are not responsible for damage caused by using this application.</span></li>
         </ul>
-        <a class="link-more" href="https://github.com/vrcm-team/VRCM/blob/main/privacy-policy.md"><span data-i18n="privacy.link">Read the privacy policy</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+        <a class="link-more" href="https://github.com/vrcn-team/VRCN/blob/main/privacy-policy.md"><span data-i18n="privacy.link">Read the privacy policy</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
       </div>
     </div>
   </section>
@@ -743,11 +743,11 @@
     <div class="wrap">
       <div class="section-head center reveal">
         <h2 id="community-title" data-i18n="community.title">Open source, built in the open</h2>
-        <p class="section-lead" data-i18n="community.lead">VRCM is open source under the MIT License. Code contributions, bug reports, and feature proposals are welcome.</p>
+        <p class="section-lead" data-i18n="community.lead">VRCN is open source under the MIT License. Code contributions, bug reports, and feature proposals are welcome.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="https://github.com/vrcm-team/VRCM" data-readme-link><span data-i18n="community.star">View on GitHub</span></a>
-          <a class="btn btn-secondary" href="https://github.com/vrcm-team/VRCM/issues" data-i18n="community.issue">Report an issue</a>
-          <a class="btn btn-secondary" href="https://github.com/vrcm-team/VRCM/discussions" data-i18n="community.idea">Suggest a feature</a>
+          <a class="btn btn-primary" href="https://github.com/vrcn-team/VRCN" data-readme-link><span data-i18n="community.star">View on GitHub</span></a>
+          <a class="btn btn-secondary" href="https://github.com/vrcn-team/VRCN/issues" data-i18n="community.issue">Report an issue</a>
+          <a class="btn btn-secondary" href="https://github.com/vrcn-team/VRCN/discussions" data-i18n="community.idea">Suggest a feature</a>
         </div>
       </div>
     </div>
@@ -757,15 +757,15 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a class="brand" href="#top"><img src="img/icon.svg" width="22" height="22" alt=""><span>VRCM</span></a>
+      <a class="brand" href="#top"><img src="img/icon.svg" width="22" height="22" alt=""><span>VRCN</span></a>
       <nav data-i18n-aria="footer.label" aria-label="Footer">
-        <a href="https://github.com/vrcm-team/VRCM" data-readme-link>GitHub</a>
-        <a href="https://github.com/vrcm-team/VRCM/releases" data-i18n="footer.releases">Releases</a>
-        <a href="https://github.com/vrcm-team/VRCM/blob/main/privacy-policy.md" data-i18n="footer.privacy">Privacy policy</a>
-        <a href="https://github.com/vrcm-team/VRCM/blob/main/LICENSE" data-i18n="footer.license">MIT License</a>
+        <a href="https://github.com/vrcn-team/VRCN" data-readme-link>GitHub</a>
+        <a href="https://github.com/vrcn-team/VRCN/releases" data-i18n="footer.releases">Releases</a>
+        <a href="https://github.com/vrcn-team/VRCN/blob/main/privacy-policy.md" data-i18n="footer.privacy">Privacy policy</a>
+        <a href="https://github.com/vrcn-team/VRCN/blob/main/LICENSE" data-i18n="footer.license">MIT License</a>
       </nav>
     </div>
-    <p class="foot-note" data-i18n="footer.note">VRCM is not affiliated with VRChat Inc. Screenshots show real app screens; other players’ names and avatars are pixelated.</p>
+    <p class="foot-note" data-i18n="footer.note">VRCN is not affiliated with VRChat Inc. Screenshots show real app screens; other players’ names and avatars are pixelated.</p>
   </div>
 </footer>
 
@@ -774,15 +774,15 @@
 (function () {
   'use strict';
   var root = document.documentElement;
-  var REPO = 'vrcm-team/VRCM';
+  var REPO = 'vrcn-team/VRCN';
   var RELEASES = 'https://github.com/' + REPO + '/releases/latest';
   function store(key, value) { try { if (value == null) localStorage.removeItem(key); else localStorage.setItem(key, value); } catch (e) {} }
   function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 
   /* ---------------- 多语言：HTML 里是英文底稿，中文 / 日文来自 i18n.js ---------------- */
-  var DICT = window.VRCM_I18N || {};
+  var DICT = window.VRCN_I18N || {};
   var HTML_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja' };
-  var README = { en: 'https://github.com/vrcm-team/VRCM', zh: 'https://github.com/vrcm-team/VRCM/blob/main/README_ZH.md', ja: 'https://github.com/vrcm-team/VRCM/blob/main/README_JP.md' };
+  var README = { en: 'https://github.com/vrcn-team/VRCN', zh: 'https://github.com/vrcn-team/VRCN/blob/main/README_ZH.md', ja: 'https://github.com/vrcn-team/VRCN/blob/main/README_JP.md' };
   var en = {
     title: document.title,
     'dl.android': 'Download for Android', 'dl.ios': 'Download for iOS', 'dl.mac': 'Download for macOS',
@@ -810,12 +810,12 @@
     document.querySelectorAll('[data-lang-group] button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
     document.querySelectorAll('[data-lang-select]').forEach(function (s) { s.value = lang; });
     document.querySelectorAll('[data-readme-link]').forEach(function (a) { a.href = README[lang]; });
-    if (persist) store('vrcm-site-lang', lang);
+    if (persist) store('vrcn-site-lang', lang);
     renderDownloads();
   }
   function detectLang() {
     try { var q = new URLSearchParams(location.search).get('lang'); if (q && DICT[q]) return q; } catch (e) {}
-    var st = read('vrcm-site-lang'); if (st && DICT[st]) return st;
+    var st = read('vrcn-site-lang'); if (st && DICT[st]) return st;
     var navs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
     for (var i = 0; i < navs.length; i++) { var code = String(navs[i]).toLowerCase().slice(0, 2); if (DICT[code]) return code; }
     return 'en';
@@ -834,7 +834,7 @@
       m.media = mode === 'system' ? sys : (i === 0) === (mode === 'light') ? 'all' : 'not all';
     });
     document.querySelectorAll('[data-theme-group] button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-mode') === mode)); });
-    if (persist) store('vrcm-site-theme', mode === 'system' ? null : mode);
+    if (persist) store('vrcn-site-theme', mode === 'system' ? null : mode);
   }
   function applyAccent(id, persist) {
     if (!document.querySelector('.swatch[data-accent="' + id + '"]')) id = 'blue';
@@ -844,7 +844,7 @@
       b.setAttribute('aria-checked', String(on));
       b.tabIndex = on ? 0 : -1;
     });
-    if (persist) store('vrcm-site-accent', id === 'blue' ? null : id);
+    if (persist) store('vrcn-site-accent', id === 'blue' ? null : id);
   }
 
   /* ---------------- 下载：按访客平台给主按钮，安装包取自最新 GitHub Release ---------------- */
@@ -856,7 +856,7 @@
     : /Win/i.test(plat) ? 'windows'
     : /Linux/i.test(plat) ? 'linux' : 'other';
   var release = null;
-  // 发版脚本产出 VRCM-v版本号.apk / .ipa / .dmg / .deb / .msi 与 -setup.exe；同一平台有多个包时按数组顺序优先
+  // 发版脚本产出 VRCN-v版本号.apk / .ipa / .dmg / .deb / .msi 与 -setup.exe；同一平台有多个包时按数组顺序优先
   var PATTERNS = {
     android: [/\.apk$/i], ios: [/\.ipa$/i], mac: [/\.dmg$/i],
     windows: [/-setup\.exe$/i, /\.exe$/i, /\.msi$/i], linux: [/\.deb$/i, /\.rpm$/i, /\.AppImage$/i]
@@ -892,14 +892,14 @@
   }
   function loadRelease() {
     var cached = null;
-    try { cached = JSON.parse(sessionStorage.getItem('vrcm-site-release') || 'null'); } catch (e) {}
+    try { cached = JSON.parse(sessionStorage.getItem('vrcn-site-release') || 'null'); } catch (e) {}
     if (cached && Date.now() - cached.at < 3600e3) { release = cached.data; renderDownloads(); return; }
     if (!window.fetch) return;
     fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
         release = { tag_name: data.tag_name, published_at: data.published_at, assets: (data.assets || []).map(function (a) { return { name: a.name, size: a.size, browser_download_url: a.browser_download_url }; }) };
-        try { sessionStorage.setItem('vrcm-site-release', JSON.stringify({ at: Date.now(), data: release })); } catch (e) {}
+        try { sessionStorage.setItem('vrcn-site-release', JSON.stringify({ at: Date.now(), data: release })); } catch (e) {}
         renderDownloads();
       })
       .catch(function () { /* 网络或限流失败时保留指向 Releases 页的静态链接 */ });
@@ -922,8 +922,8 @@
     });
   });
 
-  applyTheme(read('vrcm-site-theme') || 'system', false);
-  applyAccent(read('vrcm-site-accent') || 'blue', false);
+  applyTheme(read('vrcn-site-theme') || 'system', false);
+  applyAccent(read('vrcn-site-accent') || 'blue', false);
   applyLang(detectLang(), false);
   loadRelease();
 

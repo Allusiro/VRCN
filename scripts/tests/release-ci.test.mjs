@@ -33,14 +33,14 @@ const HISTORICAL_NOTES = `## 新增
 
 - Fixed a page crash.
 
-详情 / Details: <https://github.com/vrcm-team/VRCM/tree/main/docs/releases/1.2.3.md>
+详情 / Details: <https://github.com/vrcn-team/VRCN/tree/main/docs/releases/1.2.3.md>
 `;
 
 function temporary(t) {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'vrcm-release-tests-'));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'vrcn-release-tests-'));
   t.after(() => {
     const resolved = fs.realpathSync(directory);
-    if (path.dirname(resolved) !== fs.realpathSync(os.tmpdir()) || !path.basename(resolved).startsWith('vrcm-release-tests-')) throw new Error('Unexpected test cleanup path.');
+    if (path.dirname(resolved) !== fs.realpathSync(os.tmpdir()) || !path.basename(resolved).startsWith('vrcn-release-tests-')) throw new Error('Unexpected test cleanup path.');
     fs.rmSync(resolved, { recursive: true, force: true });
   });
   return directory;
@@ -51,7 +51,7 @@ function repository(t, overrides = {}) {
   const files = {
     'gradle/libs.versions.toml': 'app-version = "1.2.3"\napp-code = "7"\n',
     'composeApp/src/commonMain/kotlin/core/shared/AppConst.kt': 'const val APP_VERSION = "1.2.3"\n',
-    'installer/VRCM.iss': '#define AppVersion "1.2.3"\n',
+    'installer/VRCN.iss': '#define AppVersion "1.2.3"\n',
     'iosApp/iosApp.xcodeproj/project.pbxproj': 'MARKETING_VERSION = 1.2.3;\nCURRENT_PROJECT_VERSION = 7;\nMARKETING_VERSION = 1.2.3;\nCURRENT_PROJECT_VERSION = 7;\n',
     'iosApp/iosApp/Info.plist': '<key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>\n<key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>',
     'docs/releases/1.2.3.md': '# Release details\n',
@@ -96,8 +96,8 @@ test('build-only validation uses committed main without requiring a tag or relea
 });
 
 test('build-only validation rejects another branch or inconsistent platform versions', t => {
-  const { root, git } = repository(t, { 'installer/VRCM.iss': '#define AppVersion "1.2.2"\n' });
-  assert.throws(() => readMetadata(root, '', { buildOnly: true }), /installer\/VRCM\.iss/);
+  const { root, git } = repository(t, { 'installer/VRCN.iss': '#define AppVersion "1.2.2"\n' });
+  assert.throws(() => readMetadata(root, '', { buildOnly: true }), /installer\/VRCN\.iss/);
   fs.writeFileSync(path.join(root, 'unreviewed.txt'), 'unreviewed source');
   git('add', '.');
   git('commit', '-m', 'test: source outside main');
@@ -114,8 +114,8 @@ test('build-only metadata cannot generate notes or publish, even if a tag is sup
 });
 
 test('an installer with a different version stops the release', t => {
-  const { root } = repository(t, { 'installer/VRCM.iss': '#define AppVersion "1.2.2"\n' });
-  assert.throws(() => readMetadata(root, '1.2.3'), /installer\/VRCM\.iss/);
+  const { root } = repository(t, { 'installer/VRCN.iss': '#define AppVersion "1.2.2"\n' });
+  assert.throws(() => readMetadata(root, '1.2.3'), /installer\/VRCN\.iss/);
 });
 
 test('a mismatched second Xcode configuration stops the release', t => {

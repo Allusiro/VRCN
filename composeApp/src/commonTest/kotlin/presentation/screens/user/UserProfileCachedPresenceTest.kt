@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm.presentation.screens.user
+package com.vrcn.app.presentation.screens.user
 
-import io.github.vrcmteam.vrcm.network.api.attributes.AgeVerificationStatus
-import io.github.vrcmteam.vrcm.network.api.attributes.FriendRequestStatus
-import io.github.vrcmteam.vrcm.network.api.attributes.LocationType
-import io.github.vrcmteam.vrcm.network.api.attributes.UserState
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
-import io.github.vrcmteam.vrcm.network.api.users.data.UserData
-import io.github.vrcmteam.vrcm.presentation.screens.user.data.UserProfileVo
+import com.vrcn.app.network.api.attributes.AgeVerificationStatus
+import com.vrcn.app.network.api.attributes.FriendRequestStatus
+import com.vrcn.app.network.api.attributes.LocationType
+import com.vrcn.app.network.api.attributes.UserState
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.friends.date.FriendData
+import com.vrcn.app.network.api.users.data.UserData
+import com.vrcn.app.presentation.screens.user.data.UserProfileVo
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

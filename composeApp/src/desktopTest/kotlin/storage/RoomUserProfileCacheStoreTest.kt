@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
-import io.github.vrcmteam.vrcm.network.api.attributes.AgeVerificationStatus
-import io.github.vrcmteam.vrcm.network.api.attributes.FriendRequestStatus
-import io.github.vrcmteam.vrcm.network.api.attributes.UserState
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.users.data.UserData
-import io.github.vrcmteam.vrcm.storage.data.UserProfileCache
+import com.vrcn.app.network.api.attributes.AgeVerificationStatus
+import com.vrcn.app.network.api.attributes.FriendRequestStatus
+import com.vrcn.app.network.api.attributes.UserState
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.users.data.UserData
+import com.vrcn.app.storage.data.UserProfileCache
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -64,7 +64,7 @@ class RoomUserProfileCacheStoreTest {
         retained: Int = 30,
         block: suspend (UserProfileCacheStore) -> Unit,
     ) = runTest {
-        val database = Room.inMemoryDatabaseBuilder<VrcmDatabase>()
+        val database = Room.inMemoryDatabaseBuilder<VrcnDatabase>()
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
             .build()

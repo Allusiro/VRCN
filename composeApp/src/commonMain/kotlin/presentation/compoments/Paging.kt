@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 internal fun shouldLoadNextPage(
     lastVisibleIndex: Int,

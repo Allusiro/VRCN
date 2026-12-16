@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery
+package com.vrcn.app.presentation.screens.gallery
 
 /** Gallery 单选结果；只携带标识与 URL，不携带图片字节。 */
 data class GallerySelection(

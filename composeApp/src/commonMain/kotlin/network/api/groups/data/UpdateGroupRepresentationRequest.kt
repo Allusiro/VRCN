@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.groups.data
+package com.vrcn.app.network.api.groups.data
 
 import kotlinx.serialization.Serializable
 

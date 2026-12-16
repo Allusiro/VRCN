@@ -1,15 +1,15 @@
-package io.github.vrcmteam.vrcm.presentation.screens.favorites
+package com.vrcn.app.presentation.screens.favorites
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.groups.GroupsApi
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.network.api.users.data.LimitedUserGroup
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
-import io.github.vrcmteam.vrcm.presentation.settings.locale.LocaleStrings
-import io.github.vrcmteam.vrcm.service.AuthService
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.groups.GroupsApi
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.network.api.users.data.LimitedUserGroup
+import com.vrcn.app.presentation.compoments.ToastText
+import com.vrcn.app.presentation.settings.locale.LocaleStrings
+import com.vrcn.app.service.AuthService
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -248,7 +248,7 @@ class FavoritesGroupsModel(
                     } catch (cancelled: CancellationException) {
                         throw cancelled
                     } catch (error: Throwable) {
-                        io.github.vrcmteam.vrcm.service.SessionBoundResponse(
+                        com.vrcn.app.service.SessionBoundResponse(
                             Result.failure(error),
                             currentToken,
                         )

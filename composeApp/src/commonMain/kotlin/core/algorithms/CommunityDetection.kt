@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.core.algorithms
+package com.vrcn.app.core.algorithms
 
 /**
  * Louvain 社区检测算法

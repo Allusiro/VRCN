@@ -1,15 +1,15 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup
+package com.vrcn.app.presentation.screens.meetup
 
 import androidx.compose.runtime.Composable
-import io.github.vrcmteam.vrcm.presentation.navigation.AppRoute
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.currentOrThrow
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.display.MeetupCardDisplayContent
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.editor.MeetupCardEditorContent
+import com.vrcn.app.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.navigation.LocalNavigator
+import com.vrcn.app.presentation.navigation.currentOrThrow
+import com.vrcn.app.presentation.screens.meetup.display.MeetupCardDisplayContent
+import com.vrcn.app.presentation.screens.meetup.editor.MeetupCardEditorContent
 import kotlinx.serialization.Serializable
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
-import io.github.vrcmteam.vrcm.service.meetup.MeetupCardRepository
+import com.vrcn.app.service.meetup.MeetupCardRepository
 
 /** Both the avatar shortcut and scanner use the same first-time setup flow. */
 internal fun MeetupCardRepository.startRoute(ownerUserId: String): AppRoute =

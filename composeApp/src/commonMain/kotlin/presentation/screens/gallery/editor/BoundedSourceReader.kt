@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery.editor
+package com.vrcn.app.presentation.screens.gallery.editor
 
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.size

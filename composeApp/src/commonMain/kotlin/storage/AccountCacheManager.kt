@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
-import io.github.vrcmteam.vrcm.storage.data.FriendListCache
-import io.github.vrcmteam.vrcm.storage.data.FavoritedWorldGroup
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupAssetRef
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardAssetStore
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardConfigDao
+import com.vrcn.app.storage.data.FriendListCache
+import com.vrcn.app.storage.data.FavoritedWorldGroup
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.storage.meetup.MeetupAssetRef
+import com.vrcn.app.storage.meetup.MeetupCardAssetStore
+import com.vrcn.app.storage.meetup.MeetupCardConfigDao
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.CancellationException

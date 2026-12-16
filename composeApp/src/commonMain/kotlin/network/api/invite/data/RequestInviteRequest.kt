@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.invite.data
+package com.vrcn.app.network.api.invite.data
 
 import kotlinx.serialization.Serializable
 
