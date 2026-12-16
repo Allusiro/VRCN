@@ -1,36 +1,34 @@
 <div align="center">
 
-# <img src="image/Logo.png" width="50" height="50" alt="VRCM logo"/> VRCM
+# <img src="image/Logo.png" width="50" height="50" alt="VRCN logo"/> VRCN
 
 **Languages / 语言 / 言語:**<br>
 [English](README.md) · [中文](README_ZH.md) · [日本語](README_JP.md)
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat&labelColor=6e6e73)](https://opensource.org/licenses/MIT)
-[![GitHub release](https://img.shields.io/github/release/vrcm-team/VRCM.svg?style=flat&labelColor=6e6e73)](https://github.com/vrcm-team/VRCM/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/vrcm-team/VRCM/total?style=flat&labelColor=6e6e73&color=6451f1)](https://github.com/vrcm-team/VRCM/releases/latest)
-[![Android](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/vrcm-team/VRCM/main/badge-data/android-installer-size.json&style=flat)](https://github.com/vrcm-team/VRCM/releases/latest)
-[![iOS](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/vrcm-team/VRCM/main/badge-data/ios-installer-size.json&style=flat)](https://github.com/vrcm-team/VRCM/releases/latest)
-[![MacOS](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/vrcm-team/VRCM/main/badge-data/desktop-installer-size.json&style=flat)](https://github.com/vrcm-team/VRCM/releases/latest)
-[![Windows](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/vrcm-team/VRCM/main/badge-data/windows-installer-size.json&style=flat)](https://github.com/vrcm-team/VRCM/releases/latest)
+[![GitHub release](https://img.shields.io/github/release/Allusiro/VRCN.svg?style=flat&labelColor=6e6e73)](https://github.com/Allusiro/VRCN/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Allusiro/VRCN/total?style=flat&labelColor=6e6e73&color=6451f1)](https://github.com/Allusiro/VRCN/releases/latest)
+[![Android](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Allusiro/VRCN/main/badge-data/android-installer-size.json&style=flat)](https://github.com/Allusiro/VRCN/releases/latest)
+[![Windows](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Allusiro/VRCN/main/badge-data/windows-installer-size.json&style=flat)](https://github.com/Allusiro/VRCN/releases/latest)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.20-blue.svg?style=flat&labelColor=6e6e73&logo=kotlin)](https://kotlinlang.org)
 [![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.10.3-blue?style=flat&labelColor=6e6e73)](https://www.jetbrains.com/lp/compose-multiplatform/)
 
 ## VRChat の交流をスマートフォンへ
 
 <div align="center">
-  <img src="image/MultiPlatformPreview.png" width="720" alt="デスクトップ、Android、iPhone の VRCM ホーム。デスクトップは横長レイアウトで、左に縦のタブバー、一覧と詳細を左右に並べて表示"/>
+  <img src="image/MultiPlatformPreview.png" width="720" alt="デスクトップ、Android、iPhone の VRCN ホーム。デスクトップは横長レイアウトで、左に縦のタブバー、一覧と詳細を左右に並べて表示"/>
 </div>
 
-VRCM は、交流と使いやすさを中心に設計されたクロスプラットフォームの VRChat コンパニオンアプリです。オンライン状況の確認だけでなく、交友関係を知り、一緒に遊んだ記録を振り返り、共有リンクからワールド参加、交流、オフラインイベントまでをスマートフォン上でつなぎます。
+VRCN は、交流と使いやすさを中心に設計されたクロスプラットフォームの VRChat コンパニオンアプリです。オンライン状況の確認だけでなく、交友関係を知り、一緒に遊んだ記録を振り返り、共有リンクからワールド参加、交流、オフラインイベントまでをスマートフォン上でつなぎます。
 
-> VRCM と VRCX は製品の方向性が異なります。VRCX がデスクトップでのログ閲覧や情報管理を重視する一方、VRCM はモバイルでの交流、手軽なインタラクション、外出先でもすぐに使えることを優先しています。
+> VRCN と VRCX は製品の方向性が異なります。VRCX がデスクトップでのログ閲覧や情報管理を重視する一方、VRCN はモバイルでの交流、手軽なインタラクション、外出先でもすぐに使えることを優先しています。
 > Desktop 版の基本サポートと必要な保守は継続しますが、当面は重点的な開発対象とせず、VRCX と同等のデスクトップ機能の深さを目指す予定もありません。
 
-[最新版をダウンロード](https://github.com/vrcm-team/VRCM/releases/latest) · [公式サイト](https://vrcm-team.github.io/VRCM/?lang=ja) · [1.1.6 新機能の詳細](docs/releases/1.1.6_JP.md)
+[最新版をダウンロード](https://github.com/Allusiro/VRCN/releases/latest) · [公式サイト](https://github.com/Allusiro/VRCN/?lang=ja) · [1.0.1 release notes
 
 </div>
 
-## VRCM の特徴
+## VRCN の特徴
 
 ### 交友関係と一緒に遊んだ記録
 
@@ -43,12 +41,12 @@ VRCM は、交流と使いやすさを中心に設計されたクロスプラッ
   <img src="image/Feature-Friend-Network.png" width="300" alt="Android 実機のフレンド関係グラフ（自分中心表示）。フレンドにはモザイク"/>
 </div>
 
-> アクティビティと一緒に遊んだ時間は、VRCM の動作中に観測できた範囲のみ記録されます。Android ではバックグラウンド監視を有効にすると、アプリを閉じた後も観測を継続できます。VRChat アカウントの完全な履歴ではありません。
+> アクティビティと一緒に遊んだ時間は、VRCN の動作中に観測できた範囲のみ記録されます。Android ではバックグラウンド監視を有効にすると、アプリを閉じた後も観測を継続できます。VRChat アカウントの完全な履歴ではありません。
 
 ### モバイル向けショートカットとゲーム連携
 
-- **クリップボード認識**：VRChat のユーザー、ワールド、グループ、アバターの公式 URL/ID をコピーし、VRCM に戻って確認すると対象ページへ直接移動できます。
-- **リンクを VRCM で開く**：Android では対応する `vrchat.com` リンクを VRCM で開けます。Android 12 以降は、先に VRCM のアプリ情報 →「デフォルトで開く」→「リンクを追加」で `vrchat.com` と `www.vrchat.com` にチェックを入れてください。設定しない場合、これらのリンクはブラウザで開きます。
+- **クリップボード認識**：VRChat のユーザー、ワールド、グループ、アバターの公式 URL/ID をコピーし、VRCN に戻って確認すると対象ページへ直接移動できます。
+- **リンクを VRCN で開く**：Android では対応する `vrchat.com` リンクを VRCN で開けます。Android 12 以降は、先に VRCN のアプリ情報 →「デフォルトで開く」→「リンクを追加」で `vrchat.com` と `www.vrchat.com` にチェックを入れてください。設定しない場合、これらのリンクはブラウザで開きます。
 - **システム共有**：Android/iOS の共有シートで公開プロフィール URL を共有。Desktop では URL コピーに切り替わります。
 - **すぐに交流**：フレンドのインスタンス確認、自分への招待、複数種類の Boop、フレンドリクエストや招待の処理に対応します。
 
@@ -110,8 +108,8 @@ VRCM は、交流と使いやすさを中心に設計されたクロスプラッ
 ## プライバシーと免責事項
 
 - フレンドアクティビティ、キャッシュ、ネームカード設定は端末内に保存されます。詳細は[プライバシーポリシー](privacy-policy.md)をご覧ください。
-- VRCM は VRChat Inc. と関連がなく、その見解や意見を代表するものではありません。
-- VRCM はゲームクライアントを改変しません。[VRChat 利用規約](https://hello.vrchat.com/legal)と各地域の法令を守ってご利用ください。
+- VRCN は VRChat Inc. と関連がなく、その見解や意見を代表するものではありません。
+- VRCN はゲームクライアントを改変しません。[VRChat 利用規約](https://hello.vrchat.com/legal)と各地域の法令を守ってご利用ください。
 - 本アプリの利用による損害について、作者は責任を負いません。
 
 ## ライセンスと貢献
@@ -120,6 +118,6 @@ VRCM は、交流と使いやすさを中心に設計されたクロスプラッ
 
 <div align="center">
 
-[問題を報告](https://github.com/vrcm-team/VRCM/issues) · [機能を提案](https://github.com/vrcm-team/VRCM/discussions)
+[問題を報告](https://github.com/Allusiro/VRCN/issues) · [機能を提案](https://github.com/Allusiro/VRCN/discussions)
 
 </div>
