@@ -5,11 +5,11 @@ object AppConst {
 
     const val APP_VERSION = "1.0.1"
 
-    const val APP_GITHUB_URL = "https://github.com/vrcm-team/VRCM"
+    const val APP_GITHUB_URL = "https://github.com/Allusiro/VRCN"
 
-    const val APP_GITHUB_LATEST_RELEASE_URL = "https://api.github.com/repos/vrcm-team/VRCM/releases/latest"
+    const val APP_GITHUB_LATEST_RELEASE_URL = "https://api.github.com/repos/Allusiro/VRCN/releases/latest"
 
-    const val APP_PRIVACY_POLICY_URL = "https://github.com/vrcm-team/VRCM/blob/main/privacy-policy.md"
+    const val APP_PRIVACY_POLICY_URL = "https://github.com/Allusiro/VRCN/blob/main/privacy-policy.md"
 
     /** 公开联系邮箱：与隐私政策中的联系方式一致，设置页"联系我们"使用。 */
     const val APP_CONTACT_EMAIL = "592926391@qq.com"
