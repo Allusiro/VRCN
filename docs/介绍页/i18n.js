@@ -1,11 +1,11 @@
-/* VRCM 介绍页译文：英文底稿写在 index.html 里，这里只放 zh（简体中文）/ ja。
+/* VRCN 介绍页译文：英文底稿写在 index.html 里，这里只放 zh（简体中文）/ ja。
    键名对应 index.html 的 data-i18n / data-i18n-alt（alt: 前缀）/ data-i18n-aria（aria: 前缀）；
    title 是页面标题，dl.* 是下载按钮与版本行（index.html 脚本里有英文原文）。值允许写 HTML（<code> <b> <a>）。
    README 里已有的段落沿用 README_ZH.md / README_JP.md 的译文，两边改一处时另一处也要跟着改。 */
-window.VRCM_I18N = {};
+window.VRCN_I18N = {};
 
-window.VRCM_I18N.zh = {
-  title: 'VRCM — 把 VRChat 社交带到手机上',
+window.VRCN_I18N.zh = {
+  title: 'VRCN — 把 VRChat 社交带到手机上',
   skip: '跳到正文',
   'nav.features': '功能',
   'nav.appearance': '外观',
@@ -17,7 +17,7 @@ window.VRCM_I18N.zh = {
 
   'hero.eyebrow': '免费开源',
   'hero.title': '把 VRChat 社交带到手机上',
-  'hero.lead': 'VRCM 是以社交性和便捷性为核心的跨平台 VRChat 伴侣应用。它不只展示谁在线，还帮助你理解社交圈、回顾和好友一起玩过的经历，并把分享链接、加入房间、戳一戳和线下聚会等操作接到手机上的真实使用场景里。',
+  'hero.lead': 'VRCN 是以社交性和便捷性为核心的跨平台 VRChat 伴侣应用。它不只展示谁在线，还帮助你理解社交圈、回顾和好友一起玩过的经历，并把分享链接、加入房间、戳一戳和线下聚会等操作接到手机上的真实使用场景里。',
   'hero.github': '在 GitHub 上查看',
   'dl.android': '下载 Android 版',
   'dl.ios': '下载 iOS 版',
@@ -38,15 +38,15 @@ window.VRCM_I18N.zh = {
   'social.r3.d': '记录最后见面、见面次数和共同游玩时长，让好友列表不只是一排在线状态。',
   'social.r4.t': '共同好友与共同群组',
   'social.r4.d': '从用户资料继续探索彼此的社交联系。',
-  'social.note': '活动与共同游玩数据来自 VRCM 在运行期间观察到的状态；Android 开启后台监测后可在应用退到后台时继续记录。它不是 VRChat 账户的完整历史。',
+  'social.note': '活动与共同游玩数据来自 VRCN 在运行期间观察到的状态；Android 开启后台监测后可在应用退到后台时继续记录。它不是 VRChat 账户的完整历史。',
 
   'shortcuts.eyebrow': '便捷跳转',
   'shortcuts.title': '移动端便捷跳转与游戏互动',
   'shortcuts.lead': '从一条分享链接一步直达对应页面，再从那里直接进入游戏。',
   'shortcuts.r1.t': '剪贴板识别',
-  'shortcuts.r1.d': '复制 VRChat 用户、世界、群组或模型的官网链接/ID，回到 VRCM 确认后即可直达对应页面。',
+  'shortcuts.r1.d': '复制 VRChat 用户、世界、群组或模型的官网链接/ID，回到 VRCN 确认后即可直达对应页面。',
   'shortcuts.r2.t': '系统链接打开',
-  'shortcuts.r2.d': 'Android 可用 VRCM 打开受支持的 <code>vrchat.com</code> 链接。Android 12 及以上需先在 VRCM 的应用信息 →<b>“默认打开”</b>→<b>“添加链接”</b>中勾选 <code>vrchat.com</code> 和 <code>www.vrchat.com</code>，否则这些链接仍会在浏览器中打开。',
+  'shortcuts.r2.d': 'Android 可用 VRCN 打开受支持的 <code>vrchat.com</code> 链接。Android 12 及以上需先在 VRCN 的应用信息 →<b>“默认打开”</b>→<b>“添加链接”</b>中勾选 <code>vrchat.com</code> 和 <code>www.vrchat.com</code>，否则这些链接仍会在浏览器中打开。',
   'shortcuts.r3.t': '一键分享',
   'shortcuts.r3.d': '在 Android/iOS 使用系统分享资料链接，桌面端可复制官网链接。',
   'shortcuts.r4.t': '快速加入与互动',
@@ -66,7 +66,7 @@ window.VRCM_I18N.zh = {
 
   'alerts.eyebrow': 'Android 提醒',
   'alerts.title': 'Android 实时提醒',
-  'alerts.lead': '在意的好友和事件，即使 VRCM 退到后台也能及时知道。',
+  'alerts.lead': '在意的好友和事件，即使 VRCN 退到后台也能及时知道。',
   'alerts.r1.t': '只提醒你在意的好友',
   'alerts.r1.d': '好友上线/下线提醒可按收藏分组设置黑白名单，并对单个好友覆盖规则。',
   'alerts.r2.t': '重要事件不错过',
@@ -117,24 +117,24 @@ window.VRCM_I18N.zh = {
   'more.c4.d': '多账户、邮箱/2FA 登录、多语言、多主题、共享元素动画和宽屏自适应布局。',
 
   'download.eyebrow': '下载',
-  'download.title': '获取 VRCM',
+  'download.title': '获取 VRCN',
   'download.lead': '免费开源，每个版本都发布在 GitHub Releases。',
   'download.full': '完整支持',
-  'download.android': '包含原生系统提醒、后台好友监测，并可用 VRCM 打开 VRChat 官网链接。',
+  'download.android': '包含原生系统提醒、后台好友监测，并可用 VRCN 打开 VRChat 官网链接。',
   'download.apk': '下载 APK',
   'download.supported': '支持',
-  'download.ios': '需要自签；不包含 Android 后台系统提醒。',
+  'download.ios': '暂未发布，未来可能支持。',
   'download.ipa': '下载 IPA',
   'download.selfsign': '自签指南',
-  'download.desktop': 'Windows、macOS、Linux 原生发行包；系统分享回退为复制链接。',
-  'download.vrcx1': 'VRCM 与 VRCX 的产品方向不同：VRCX 更重视桌面端的日志与信息管理，VRCM 则把移动社交、便捷互动和随时可用放在首位。',
-  'download.vrcx2': 'Desktop 版本仍会保持基础支持和必要维护，但近期不会作为重点深入开发，也不会追求与 VRCX 相同的桌面功能深度。',
+  'download.desktop': '暂未发布，未来可能支持。',
+  'download.vrcx1': 'VRCN 是一款以安卓为主的 VRChat 伴侣应用。离开电脑时，好友动态、消息提醒和快捷操作都能随手可达。',
+  'download.vrcx2': '桌面端与 iOS 版本暂未发布。代码基于 Kotlin Multiplatform 编写，未来有扩展更多平台的空间。',
   'download.all': '全部版本与更新说明',
 
   'privacy.title': '隐私与免责声明',
   'privacy.p1': '好友活动、缓存和身份铭牌配置保存在本地设备。',
-  'privacy.p2': 'VRCM 与 VRChat Inc. 无关联，也不代表 VRChat Inc. 的观点或意见。',
-  'privacy.p3': 'VRCM 不修改游戏客户端。请合理使用本应用，并遵守 <a href="https://hello.vrchat.com/legal">VRChat 服务条款</a>及当地法律法规。',
+  'privacy.p2': 'VRCN 与 VRChat Inc. 无关联，也不代表 VRChat Inc. 的观点或意见。',
+  'privacy.p3': 'VRCN 不修改游戏客户端。请合理使用本应用，并遵守 <a href="https://hello.vrchat.com/legal">VRChat 服务条款</a>及当地法律法规。',
   'privacy.p4': '应用作者不对使用本应用造成的损害负责。',
   'privacy.link': '阅读隐私政策',
 
@@ -148,13 +148,13 @@ window.VRCM_I18N.zh = {
   'footer.releases': '版本发布',
   'footer.privacy': '隐私政策',
   'footer.license': 'MIT 许可证',
-  'footer.note': 'VRCM 与 VRChat Inc. 无关联。截图均为真实的应用画面，其他玩家的名字和头像已打码。',
+  'footer.note': 'VRCN 与 VRChat Inc. 无关联。截图均为真实的应用画面，其他玩家的名字和头像已打码。',
 
   'alt:alt.desktop': '宽窗口里的桌面端：左侧竖排标签栏，中间是好友所在世界的首页列表，右侧详情栏打开了一个世界页',
   'alt:alt.androidHome': 'Android 手机上的首页：按房间分组列出好友所在的世界，带世界封面、房间类型和人数；好友名字已打码',
   'alt:alt.home': 'iPhone 上的首页：按房间分组列出好友所在的世界，下面是在私人世界或网页上的其他在线好友；好友名字已打码',
   'alt:alt.network': 'Android 手机上的好友关系网“以我为中心”视图：自己在中间，有关联的好友围在四周，除自己以外的好友都已打码',
-  'alt:alt.clipboard': '复制 VRChat 链接后回到 VRCM，弹窗询问是否打开剪贴板里的 VRChat 用户链接，下方是取消和打开按钮',
+  'alt:alt.clipboard': '复制 VRChat 链接后回到 VRCN，弹窗询问是否打开剪贴板里的 VRChat 用户链接，下方是取消和打开按钮',
   'alt:alt.gallery': 'Android 手机上的 VRChat+ Gallery：Gallery、Print、Icon、Emoji 分类及用量，照片网格和上传按钮',
   'alt:alt.alerts': 'Android 通知设置：戳戳、好友请求和群组提醒，VRChat 服务状态提醒，以及后台监测和通知、耗电设置入口',
   'alt:alt.infobar': '资料栏模板的身份铭牌：上方是大图，下方信息栏有头像、名字、状态、语言旗帜和 VRChat 个人主页二维码',
@@ -163,8 +163,8 @@ window.VRCM_I18N.zh = {
   'alt:alt.settingsDark': '深色模式下的同一个设置页'
 };
 
-window.VRCM_I18N.ja = {
-  title: 'VRCM — VRChat の交流をスマートフォンへ',
+window.VRCN_I18N.ja = {
+  title: 'VRCN — VRChat の交流をスマートフォンへ',
   skip: '本文へスキップ',
   'nav.features': '機能',
   'nav.appearance': '外観',
@@ -176,7 +176,7 @@ window.VRCM_I18N.ja = {
 
   'hero.eyebrow': '無料・オープンソース',
   'hero.title': 'VRChat の交流をスマートフォンへ',
-  'hero.lead': 'VRCM は、交流と使いやすさを中心に設計されたクロスプラットフォームの VRChat コンパニオンアプリです。オンライン状況の確認だけでなく、交友関係を知り、一緒に遊んだ記録を振り返り、共有リンクからワールド参加、交流、オフラインイベントまでをスマートフォン上でつなぎます。',
+  'hero.lead': 'VRCN は、交流と使いやすさを中心に設計されたクロスプラットフォームの VRChat コンパニオンアプリです。オンライン状況の確認だけでなく、交友関係を知り、一緒に遊んだ記録を振り返り、共有リンクからワールド参加、交流、オフラインイベントまでをスマートフォン上でつなぎます。',
   'hero.github': 'GitHub で見る',
   'dl.android': 'Android 版をダウンロード',
   'dl.ios': 'iOS 版をダウンロード',
@@ -197,15 +197,15 @@ window.VRCM_I18N.ja = {
   'social.r3.d': '最後に会った日時、会った回数、一緒に遊んだ時間を記録します。',
   'social.r4.t': '共通のつながり',
   'social.r4.d': '共通フレンドと共通グループをプロフィールの流れで確認できます。',
-  'social.note': 'アクティビティと一緒に遊んだ時間は、VRCM の動作中に観測できた範囲のみ記録されます。Android ではバックグラウンド監視を有効にすると、アプリを閉じた後も観測を継続できます。VRChat アカウントの完全な履歴ではありません。',
+  'social.note': 'アクティビティと一緒に遊んだ時間は、VRCN の動作中に観測できた範囲のみ記録されます。Android ではバックグラウンド監視を有効にすると、アプリを閉じた後も観測を継続できます。VRChat アカウントの完全な履歴ではありません。',
 
   'shortcuts.eyebrow': 'ショートカット',
   'shortcuts.title': 'モバイル向けショートカットとゲーム連携',
   'shortcuts.lead': '共有されたリンクからワンタップで目的のページへ。そこからそのままゲームへ。',
   'shortcuts.r1.t': 'クリップボード認識',
-  'shortcuts.r1.d': 'VRChat のユーザー、ワールド、グループ、アバターの公式 URL/ID をコピーし、VRCM に戻って確認すると対象ページへ直接移動できます。',
-  'shortcuts.r2.t': 'リンクを VRCM で開く',
-  'shortcuts.r2.d': 'Android では対応する <code>vrchat.com</code> リンクを VRCM で開けます。Android 12 以降は、先に VRCM のアプリ情報 →<b>「デフォルトで開く」</b>→<b>「リンクを追加」</b>で <code>vrchat.com</code> と <code>www.vrchat.com</code> にチェックを入れてください。設定しない場合、これらのリンクはブラウザで開きます。',
+  'shortcuts.r1.d': 'VRChat のユーザー、ワールド、グループ、アバターの公式 URL/ID をコピーし、VRCN に戻って確認すると対象ページへ直接移動できます。',
+  'shortcuts.r2.t': 'リンクを VRCN で開く',
+  'shortcuts.r2.d': 'Android では対応する <code>vrchat.com</code> リンクを VRCN で開けます。Android 12 以降は、先に VRCN のアプリ情報 →<b>「デフォルトで開く」</b>→<b>「リンクを追加」</b>で <code>vrchat.com</code> と <code>www.vrchat.com</code> にチェックを入れてください。設定しない場合、これらのリンクはブラウザで開きます。',
   'shortcuts.r3.t': 'システム共有',
   'shortcuts.r3.d': 'Android/iOS の共有シートで公開プロフィール URL を共有。Desktop では URL コピーに切り替わります。',
   'shortcuts.r4.t': 'すぐに交流',
@@ -225,7 +225,7 @@ window.VRCM_I18N.ja = {
 
   'alerts.eyebrow': 'Android 通知',
   'alerts.title': 'Android リアルタイム通知',
-  'alerts.lead': '気になるフレンドや出来事を、VRCM がバックグラウンドにあってもお知らせします。',
+  'alerts.lead': '気になるフレンドや出来事を、VRCN がバックグラウンドにあってもお知らせします。',
   'alerts.r1.t': '通知するフレンドを選べる',
   'alerts.r1.d': 'オンライン/オフライン通知をお気に入りグループの許可/除外ルールとフレンド別設定で絞り込めます。',
   'alerts.r2.t': '大事な出来事を逃さない',
@@ -276,24 +276,24 @@ window.VRCM_I18N.ja = {
   'more.c4.d': '複数アカウント、メール/2FA 認証、4 言語、テーマ、共有要素アニメーション、ワイド画面対応。',
 
   'download.eyebrow': 'ダウンロード',
-  'download.title': 'VRCM を入手',
+  'download.title': 'VRCN を入手',
   'download.lead': '無料・オープンソース。すべてのビルドは GitHub Releases で公開しています。',
   'download.full': '完全対応',
   'download.android': 'システム通知、バックグラウンド監視、VRChat 公式リンクの受け取りを含みます。',
   'download.apk': 'APK をダウンロード',
   'download.supported': '対応',
-  'download.ios': '自己署名が必要です。Android のバックグラウンドシステム通知には対応していません。',
+  'download.ios': '未公開です。将来的に対応の可能性があります。',
   'download.ipa': 'IPA をダウンロード',
   'download.selfsign': '自己署名ガイド',
-  'download.desktop': 'Windows、macOS、Linux のネイティブ配布。共有は URL コピーに切り替わります。',
-  'download.vrcx1': 'VRCM と VRCX は製品の方向性が異なります。VRCX がデスクトップでのログ閲覧や情報管理を重視する一方、VRCM はモバイルでの交流、手軽なインタラクション、外出先でもすぐに使えることを優先しています。',
-  'download.vrcx2': 'Desktop 版の基本サポートと必要な保守は継続しますが、当面は重点的な開発対象とせず、VRCX と同等のデスクトップ機能の深さを目指す予定もありません。',
+  'download.desktop': '未公開です。将来的に対応の可能性があります。',
+  'download.vrcx1': 'VRCN は Android を主軸としたコンパニオンアプリです。PC から離れていても、フレンドの動きや通知、クイック操作をすぐに行えます。',
+  'download.vrcx2': 'デスクトップ版と iOS 版はまだ公開していません。Kotlin Multiplatform を用いて記述されており、将来的な対象追加の可能性もあります。',
   'download.all': 'すべてのリリースとリリースノート',
 
   'privacy.title': 'プライバシーと免責事項',
   'privacy.p1': 'フレンドアクティビティ、キャッシュ、ネームカード設定は端末内に保存されます。',
-  'privacy.p2': 'VRCM は VRChat Inc. と関連がなく、その見解や意見を代表するものではありません。',
-  'privacy.p3': 'VRCM はゲームクライアントを改変しません。<a href="https://hello.vrchat.com/legal">VRChat 利用規約</a>と各地域の法令を守ってご利用ください。',
+  'privacy.p2': 'VRCN は VRChat Inc. と関連がなく、その見解や意見を代表するものではありません。',
+  'privacy.p3': 'VRCN はゲームクライアントを改変しません。<a href="https://hello.vrchat.com/legal">VRChat 利用規約</a>と各地域の法令を守ってご利用ください。',
   'privacy.p4': '本アプリの利用による損害について、作者は責任を負いません。',
   'privacy.link': 'プライバシーポリシーを読む',
 
@@ -307,13 +307,13 @@ window.VRCM_I18N.ja = {
   'footer.releases': 'リリース',
   'footer.privacy': 'プライバシーポリシー',
   'footer.license': 'MIT ライセンス',
-  'footer.note': 'VRCM は VRChat Inc. と関連がありません。スクリーンショットは実際のアプリ画面で、他のプレイヤーの名前とアバターにはモザイクをかけています。',
+  'footer.note': 'VRCN は VRChat Inc. と関連がありません。スクリーンショットは実際のアプリ画面で、他のプレイヤーの名前とアバターにはモザイクをかけています。',
 
   'alt:alt.desktop': '横長のウィンドウで表示したデスクトップ版：左に縦のタブバー、中央にフレンドのいるワールドのホーム一覧、右の詳細ペインにワールドページ',
   'alt:alt.androidHome': 'Android のホーム：フレンドのいるワールドをインスタンスごとに一覧表示。ワールド画像、インスタンスの種類、人数を表示し、フレンド名にはモザイク',
   'alt:alt.home': 'iPhone のホーム：フレンドのいるワールドをインスタンスごとに一覧表示し、その下にプライベートワールドや Web でオンラインのフレンド。フレンド名にはモザイク',
   'alt:alt.network': 'Android のフレンド関係グラフ（自分中心表示）：中央が自分、周りにつながりのあるフレンド。自分以外のフレンドにはモザイク',
-  'alt:alt.clipboard': 'VRChat のリンクをコピーして VRCM に戻ると、クリップボードの VRChat ユーザーリンクを開くか尋ねるダイアログが表示され、キャンセルと開くのボタンが並ぶ',
+  'alt:alt.clipboard': 'VRChat のリンクをコピーして VRCN に戻ると、クリップボードの VRChat ユーザーリンクを開くか尋ねるダイアログが表示され、キャンセルと開くのボタンが並ぶ',
   'alt:alt.gallery': 'Android の VRChat+ Gallery：Gallery、Print、Icon、Emoji の各タブと使用数、写真のグリッドとアップロードボタン',
   'alt:alt.alerts': 'Android の通知設定：Boop・フレンドリクエスト・グループの通知、VRChat サービス状態の通知、バックグラウンド監視と通知・バッテリー設定への導線',
   'alt:alt.infobar': '情報バーテンプレートのネームカード：大きな写真の下に、アバター、名前、ステータス、言語の国旗、VRChat プロフィールの QR コード',
