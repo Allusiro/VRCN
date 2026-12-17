@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import androidx.compose.runtime.Composable
 import org.koin.compose.getKoin
@@ -56,6 +56,47 @@ interface AppUpdateInstaller {
 
 /** 下载好并校验通过的新版本安装包，[path] 是它在本机的位置。 */
 class DownloadedAppUpdate(val path: String)
+
+/** 应用内更新失败的分类：决定给用户看的提示，不能把所有失败都说成网络问题。 */
+enum class UpdateFailureReason {
+    /** 网络不通、超时或被限流。 */
+    Network,
+
+    /** 服务器响应无法使用：状态码不对、不是安装包内容。 */
+    BadResponse,
+
+    /** 下载到的文件损坏或不完整：不是 ZIP、内容长度不符。 */
+    CorruptFile,
+
+    /** 安装包身份不符：包名、版本与 Release 不一致，或签名不同。 */
+    Identity,
+
+    /** 系统没允许本应用安装应用。 */
+    InstallPermission,
+
+    /** 其他原因。 */
+    Unknown;
+
+    companion object {
+        /**
+         * 按本仓库自己抛出的错误消息归类；commonMain 不能引用 Android/JVM 专有异常类型，
+         * 所以只按消息匹配。完整原因始终只进日志，不展示给用户。
+         */
+        fun from(error: Throwable): UpdateFailureReason {
+            val message = error.message.orEmpty()
+            return when {
+                // Android 侧抛出的 SecurityException 消息固定包含 "install packages"
+                "install packages" in message -> InstallPermission
+                "signature" in message || "does not match" in message ||
+                    "not newer" in message -> Identity
+                "ZIP" in message || "valid APK" in message ||
+                    ("Downloaded" in message && "bytes" in message) -> CorruptFile
+                "timed out" in message || "HTTP " in message || "source" in message -> Network
+                else -> Unknown
+            }
+        }
+    }
+}
 
 /** 新版本从哪里查、"更新"跳去哪里。 */
 sealed interface AppUpdateSource {

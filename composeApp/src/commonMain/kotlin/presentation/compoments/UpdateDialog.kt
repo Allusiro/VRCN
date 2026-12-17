@@ -11,13 +11,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import io.github.vrcmteam.vrcm.AppUpdateInstaller
-import io.github.vrcmteam.vrcm.DownloadedAppUpdate
-import io.github.vrcmteam.vrcm.getAppPlatform
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
-import io.github.vrcmteam.vrcm.presentation.extensions.openUrl
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
+import com.vrcn.app.AppUpdateInstaller
+import com.vrcn.app.DownloadedAppUpdate
+import com.vrcn.app.UpdateFailureReason
+import com.vrcn.app.getAppPlatform
+import com.vrcn.app.presentation.designsystem.*
+import com.vrcn.app.presentation.extensions.openUrl
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
@@ -152,7 +153,7 @@ private fun InAppUpdateAction(inAppUpdate: InAppUpdate, onDismissRequest: () -> 
         ) {
             AppText(strings.startupDialogInstall)
         }
-        InAppUpdateState.Failed -> AppButton(onClick = inAppUpdate::download, style = AppButtonStyle.Tinted) {
+        is InAppUpdateState.Failed -> AppButton(onClick = inAppUpdate::download, style = AppButtonStyle.Tinted) {
             AppText(strings.retry)
         }
     }
@@ -180,8 +181,8 @@ private fun InAppUpdateProgress(state: InAppUpdateState, modifier: Modifier = Mo
                 AppProgressBar(progress = { 1f })
                 InAppUpdateCaption(text = strings.startupDialogDownloaded)
             }
-            InAppUpdateState.Failed -> AppText(
-                text = strings.startupDialogDownloadFailed,
+            is InAppUpdateState.Failed -> AppText(
+                text = strings.startupDialogDownloadFailed(state.reason),
                 modifier = Modifier.fillMaxWidth(),
                 color = AppTheme.colors.destructive,
                 textAlign = TextAlign.Center,
@@ -209,7 +210,8 @@ private sealed interface InAppUpdateState {
 
     data class Downloaded(val update: DownloadedAppUpdate) : InAppUpdateState
 
-    data object Failed : InAppUpdateState
+    /** 失败原因分类决定给用户看的提示；完整原因只进日志，不展示。 */
+    data class Failed(val reason: UpdateFailureReason) : InAppUpdateState
 }
 
 /** 在弹窗里下载新版本、打开系统安装器。下载跟着弹窗走：弹窗关闭时 [scope] 取消，下载也随之停止。 */
@@ -233,9 +235,9 @@ private class InAppUpdate(
             }
             state = result.fold(
                 onSuccess = { InAppUpdateState.Downloaded(it) },
-                onFailure = {
-                    logger.error("Failed to download app update: ${it.message.orEmpty()}")
-                    InAppUpdateState.Failed
+                onFailure = { error ->
+                    logger.error("Failed to download app update: ${error.message.orEmpty()}")
+                    InAppUpdateState.Failed(UpdateFailureReason.from(error))
                 },
             )
             result.onSuccess { update ->
@@ -254,7 +256,7 @@ private class InAppUpdate(
     fun install(update: DownloadedAppUpdate) {
         installer.install(update).onFailure {
             logger.error("Failed to open the app installer: ${it.message.orEmpty()}")
-            state = InAppUpdateState.Failed
+            state = InAppUpdateState.Failed(UpdateFailureReason.from(it))
         }
     }
 }

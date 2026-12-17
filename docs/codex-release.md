@@ -9,8 +9,8 @@
 - Bash、`curl`、`jq`、`perl`、`git`、已登录的 Codex CLI 和可执行的 `./gradlew`。
 - Android 产物需要 Android SDK/JDK 以及项目要求的签名配置；未配置签名时，Gradle 会按仓库现有规则构建。
 - iOS IPA 只能在 macOS + Xcode 上生成，脚本使用无签名 archive，再调用 `iosApp/package-ipa.sh` 进行 ad-hoc 打包。
-- Desktop 只生成当前操作系统支持的安装包：macOS 为 DMG，Linux 为 DEB，Windows 为 MSI。Windows 若找到 Inno Setup，还会额外生成 `VRCM-v<version>-setup.exe`。
-- `--publish` 需要 GitHub Token，并拥有仓库 `contents: write` 权限。脚本优先使用 `GH_TOKEN` 或 `GITHUB_TOKEN`；都未设置时自动读取本机 GitHub CLI 或 Git Credential Helper（macOS Keychain 等）的登录凭据。仓库默认是 `vrcm-team/VRCM`，可用 `GITHUB_REPOSITORY` 覆盖。
+- Desktop 只生成当前操作系统支持的安装包：macOS 为 DMG，Linux 为 DEB，Windows 为 MSI。Windows 若找到 Inno Setup，还会额外生成 `VRCN-v<version>-setup.exe`。
+- `--publish` 需要 GitHub Token，并拥有仓库 `contents: write` 权限。脚本优先使用 `GH_TOKEN` 或 `GITHUB_TOKEN`；都未设置时自动读取本机 GitHub CLI 或 Git Credential Helper（macOS Keychain 等）的登录凭据。仓库默认是 `vrcn-team/VRCN`，可用 `GITHUB_REPOSITORY` 覆盖。
 
 ## 使用
 
@@ -52,7 +52,7 @@
 
 - `gradle/libs.versions.toml` 的 `app-version` 和 `app-code`；
 - `composeApp/src/commonMain/kotlin/core/shared/AppConst.kt` 的运行时 `APP_VERSION`（设置页、更新检查和请求 User-Agent 使用）；
-- `installer/VRCM.iss` 的 Inno Setup 版本；
+- `installer/VRCN.iss` 的 Inno Setup 版本；
 - iOS Xcode 工程的 `MARKETING_VERSION`、`CURRENT_PROJECT_VERSION`。
 
 `iosApp/iosApp/Info.plist` 的 `CFBundleShortVersionString`、`CFBundleVersion` 分别引用 `$(MARKETING_VERSION)`、`$(CURRENT_PROJECT_VERSION)`，脚本只校验这一引用关系、不再写入具体版本号。上传 App Store Connect 时同一版本号下的 build 号必须递增，重复上传同一版本请用 `--code` 指定新的 version code。
@@ -77,5 +77,16 @@ gh auth status
 如果存在多个凭据来源，脚本按 `GH_TOKEN`、`GITHUB_TOKEN`、`gh auth token`、Git Credential Helper 的顺序选择凭据。
 
 GitHub API 创建的 tag 默认指向远端 `main`，并沿用仓库历史的无 `v` tag 格式（例如 `1.1.1`）。因此正式发布前应先人工检查并提交、推送版本修改；脚本不会替代这一步，也不会把未提交的本地源码伪装成已发布源码。
+
+## 应用包验收与读回校验
+
+上传前和上传后各有一道闸，防止把坏包或错包发到 Release：
+
+- **上传前**：对每个 APK 产物做本地验收——文件名必须等于 `VRCN-v<版本>.apk`，文件必须以 ZIP 魔数（`PK\x03\x04`）开头，且文件末尾能找到 ZIP 中央目录记录（EOCD）。不是 ZIP 或中央目录缺失时直接拒绝上传。历史上出过把整个上传请求体（multipart 包装）当 APK 发到 Release 的事故，那次线上资产对客户端完全不可用；这道闸把它拦在上传之前。
+- **上传后**：脚本从资产列表取回每个 APK 的下载地址，完整下载并比对大小与 SHA-256，与本地产物不一致即失败，不会因为"上传命令返回成功"就宣布发布完成。
+
+替换已有资产时，脚本仍是"先删同名旧资产、再上传新资产"，删除与上传之间存在短暂窗口：该窗口内 Release 没有这个资产。上传前验收把坏包拦在删除之前，读回校验保证上传后的资产与本地产物一致；若读回校验失败，旧资产已删除，需修复后带 `--allow-existing` 重跑。
+
+**不要**用其他脚本（如历史的手拼 multipart 上传脚本）向 Release 传 APK：GitHub 的资产上传接口接收原始文件字节（`Content-Type: application/octet-stream`），把请求体包装成 multipart 再整体 POST 会把包装层一起当成资产内容发出去，客户端下载到的就不是安装包。发版只走 `scripts/codex-release.sh`。
 
 构建产物和生成文案位于 `composeApp/build/release/<version>/`，属于 Gradle 忽略的构建目录，不应提交到仓库。
