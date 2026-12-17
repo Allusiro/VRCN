@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.supports
+package com.vrcn.app.presentation.supports
 
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.runtime.Composable
@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.Velocity
 
 /**
  * 一维的嵌套滑动连接器
- * @author kamosama
+ * @author VRCN contributors
  */
 private class NestedScrollConnection1D(
     private val orientation: Orientation,
