@@ -2,131 +2,122 @@
 
 # <img src="image/Logo.png" width="50" height="50" alt="VRCN logo"/> VRCN
 
-**语言 / Languages / 言語:**<br>
+**Languages / 语言 / 言語:**<br>
 [English](README.md) · [中文](README_ZH.md) · [日本語](README_JP.md)
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat&labelColor=6e6e73)](https://opensource.org/licenses/MIT)
 [![GitHub release](https://img.shields.io/github/release/Allusiro/VRCN.svg?style=flat&labelColor=6e6e73)](https://github.com/Allusiro/VRCN/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Allusiro/VRCN/total?style=flat&labelColor=6e6e73&color=6451f1)](https://github.com/Allusiro/VRCN/releases/latest)
-[![Android](https://img.shields.io/badge/Android-APK-blue.svg?style=flat&labelColor=6e6e73)](https://github.com/Allusiro/VRCN/releases/latest)
+[![Android](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Allusiro/VRCN/main/badge-data/android-installer-size.json&style=flat)](https://github.com/Allusiro/VRCN/releases/latest)
+[![Windows](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Allusiro/VRCN/main/badge-data/windows-installer-size.json&style=flat)](https://github.com/Allusiro/VRCN/releases/latest)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.20-blue.svg?style=flat&labelColor=6e6e73&logo=kotlin)](https://kotlinlang.org)
-[![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.10.3-blue.svg?style=flat&labelColor=6e6e73)](https://www.jetbrains.com/lp/compose-multiplatform/)
+[![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.10.3-blue?style=flat&labelColor=6e6e73)](https://www.jetbrains.com/lp/compose-multiplatform/)
 
-## 把 VRChat 装进口袋
+## 把 VRChat 社交带到手机上
 
 <div align="center">
-  <img src="docs/介绍页/img/screens/android-home-light.webp" width="300" alt="VRCN 安卓首页，按位置列出好友所在的房间和实例"/>
-  <img src="docs/介绍页/img/screens/android-notifications.webp" width="300" alt="VRCN 通知设置，包含 Boop 提醒、好友请求、群组通知和后台监控开关"/>
+  <img src="image/MultiPlatformPreview.png" width="720" alt="桌面端、Android 和 iPhone 上的 VRCN 首页；桌面窗口是宽屏布局：左侧竖排标签栏，列表和详情左右分栏"/>
 </div>
 
-VRCN 是一款给安卓手机用的 VRChat 伴侣应用。它让你关心的人和地方一触即达：谁在线、在哪个世界、哪个实例还来得及冲进去，画廊和见面名片也随时带在口袋里。
+VRCN 是以社交性和便捷性为核心的跨平台 VRChat 伴侣应用。它不只展示谁在线，还帮助你理解社交圈、回顾和好友一起玩过的经历，并把分享链接、加入房间、戳一戳和线下聚会等操作接到手机上的真实使用场景里。
 
-- **随时知道大家在哪** —— 首页按位置分组好友，值得去的世界永远只有一次滑动之遥。
-- **不错过每一次敲门** —— 后台监控持续记录好友状态、Boop、好友请求和群组事件，应用关着也能收到系统通知。
-- **不用切应用就能操作** —— 直接进实例、自己邀请、发送 Boop、接受请求，手机上一步到位。
-- **随身带着你的内容** —— 上传照片到 VRChat 画廊、把游戏内截图存回手机、把原图分享给任意应用。
-- **线下见面有面子** —— 全屏见面名片，带头像、状态、语言和资料二维码。
-- **应用内直接更新** —— 新版本在应用内下载安装，不用自己到处找 APK。
+> VRCN 与 VRCX 的产品方向不同：VRCX 更重视桌面端的日志与信息管理，VRCN 则把移动社交、便捷互动和随时可用放在首位。
+> Desktop 版本仍会保持基础支持和必要维护，但近期不会作为重点深入开发，也不会追求与 VRCX 相同的桌面功能深度。
 
-[下载最新版本](https://github.com/Allusiro/VRCN/releases/latest) · [全部版本](https://github.com/Allusiro/VRCN/releases) · [隐私政策](privacy-policy.md)
+[下载最新版本](https://github.com/Allusiro/VRCN/releases/latest) · [产品主页](https://github.com/Allusiro/VRCN/?lang=zh) · [查看 1.0.1 release notes
 
 </div>
 
-## 主要功能
+## 核心特色
 
-### 社交关系与共同经历
+### 社交关系与相处数据
 
-- **按位置看好友**：好友按所在位置分组浏览，点开即可进入世界或实例。
-- **好友活动记录**：从个人主页回看上下线、世界切换、状态和简介的每一次变化。
-- **一起玩过多久**：查看上次见面时间、见面次数和累计游玩时长。
-- **共同关系**：不离开主页就能发现共同好友和共同群组。
+- **好友关系网**：根据共同好友关系生成社区视图和“以我为中心”视图，可缩放、查看关联、刷新并复用本地缓存。
+- **好友活动记录**：在资料页回顾上线、下线、世界切换、状态与简介变化。
+- **共同游玩统计**：记录最后见面、见面次数和共同游玩时长，让好友列表不只是一排在线状态。
+- **共同好友与共同群组**：从用户资料继续探索彼此的社交联系。
 
 <div align="center">
-  <img src="docs/介绍页/img/screens/android-network.webp" width="300" alt="VRCN 好友关系图，展示好友之间的连接"/>
+  <img src="image/Feature-Friend-Network.png" width="300" alt="Android 实机的好友关系网“以我为中心”视图，好友均已打码"/>
 </div>
 
-> 活动记录和见面时长只统计 VRCN 在运行期间观察到的数据。开启后台监控后，应用退到后台仍会继续记录。这不是完整的 VRChat 账号历史。
+> 活动与共同游玩数据来自 VRCN 在运行期间观察到的状态；Android 开启后台监测后可在应用退到后台时继续记录。它不是 VRChat 账户的完整历史。
 
-### 手机快捷操作与游戏内互动
+### 移动端便捷跳转与游戏互动
 
-- **剪贴板识别**：复制 VRChat 用户、世界、群组或模型的链接，回到 VRCN 确认后直达。
-- **在 VRCN 里打开 vrchat.com 链接**：安卓 12 及以上，在 VRCN 的应用信息 → **默认打开方式** → **添加链接** 里加入 `vrchat.com` 和 `www.vrchat.com`，之后这些链接会直接由 VRCN 打开。
-- **原生分享**：通过安卓系统分享面板分享公开主页链接。
-- **立刻行动**：查看好友所在实例、自己邀请、发送 Boop、处理好友请求与邀请。
+- **剪贴板识别**：复制 VRChat 用户、世界、群组或模型的官网链接/ID，回到 VRCN 确认后即可直达对应页面。
+- **系统链接打开**：Android 可用 VRCN 打开受支持的 `vrchat.com` 链接。Android 12 及以上需先在 VRCN 的应用信息 →“默认打开”→“添加链接”中勾选 `vrchat.com` 和 `www.vrchat.com`，否则这些链接仍会在浏览器中打开。
+- **一键分享**：在 Android/iOS 使用系统分享资料链接，桌面端可复制官网链接。
+- **快速加入与互动**：查看好友房间、邀请自己加入、向好友发送多种 Boop，并处理好友请求与邀请。
 
-### 手机与 VRChat+ 画廊双向互通
+### 手机相册与 VRChat+ Gallery 双向互通
 
-- **从手机到 VRChat**：挑选手机里的图片，裁剪预览后上传到 VRChat+ 画廊。
-- **从 VRChat 到手机**：把游戏内拍摄并同步到画廊的照片存进系统相册。
-- **原图分享**：打开画廊或 Prints 图片后通过安卓分享面板发送原图，不会再在相册里存一份副本。
-- **手机端相册管理**：浏览、放大、下载、批量删除画廊内容；非 VRChat+ 用户也能查看 Prints。
+- **从手机传进游戏**：直接选择手机相册中的图片上传到 VRChat+ Gallery；Print 上传前可裁剪并预览构图。
+- **从游戏带回手机**：把游戏内拍摄并同步到 Gallery 的照片保存到系统相册，随后可用相册或聊天应用快速分享。
+- **预览页直接分享**：打开 Gallery 或 Print 图片后，可通过 Android/iOS 系统分享面板发送原图；分享不会再写入一份系统相册副本。
+- **移动端照片管理**：浏览、缩放、下载和批量删除 Gallery 内容；非 VRC+ 用户也可查看 Print。
 
 <div align="center">
-  <img src="docs/介绍页/img/screens/android-gallery.webp" width="300" alt="安卓上的 VRChat+ 画廊，含照片分类和上传入口"/>
+  <img src="image/Feature-Gallery-Mobile.png" width="300" alt="展示照片分类与上传入口的 Android 实机 Gallery 画面"/>
 </div>
 
-### 安卓实时提醒
+### Android 实时提醒
 
-- 按常用群组过滤上下线提醒，支持允许/禁止两种模式和逐好友覆盖。
-- 接收 Boop、好友请求、群组事件和 VRChat 服务状态提醒。
-- 保持可选的后台监控，需要时一键跳转到通知或电池管理设置。
-- 在应用内的通知中心统一查看并处理所有事件。
+- 好友上线/下线提醒可按收藏分组设置黑白名单，并对单个好友覆盖规则。
+- 支持 Boop、好友请求、群组公告/活动/管理消息和 VRChat 服务状态提醒。
+- 可选后台监测，并提供通知权限与系统耗电管理入口。
+- 独立通知中心集中查看和处理应用内通知。
 
 <div align="center">
-  <img src="docs/介绍页/img/screens/android-home-dark.webp" width="300" alt="VRCN 深色主题首页"/>
+  <img src="image/Feature-Android-Notifications.png" width="300" alt="Android 通知与后台监测设置实机图"/>
 </div>
 
-### 线下见面名片
+### 线下聚会身份铭牌
 
-- 在首页长按自己的头像，打开为线下见面设计的全屏名片。
-- 可选 Info Bar、Spotlight、Side Tag 三种模板，竖屏与横屏各有独立排版。
-- 背景可用资料主页背景、本地照片或 VRChat 画廊内容，并展示状态、语言、群组身份和资料特效。
-- 最多可加四个二维码（VRChat 资料主页和资料社交链接），并把名片保存到系统相册。
+- 长按首页头像即可进入适合线下聚会举屏展示的全屏身份铭牌。
+- 支持资料栏、聚光和侧签三种模板，以及竖屏/横屏独立布局。
+- 照片可来自资料背景、手机相册或 VRChat Gallery；可展示状态、语言、群组和资料特效。
+- 可加入 VRChat 个人主页与资料社交链接二维码，最多同时展示 4 个，并可保存到系统图库。
 
 <div align="center">
-  <img src="docs/介绍页/img/screens/nameplate-infobar.webp" width="300" alt="Info Bar 模板的全屏见面名片，含照片、名字、语言标识和资料二维码"/>
+  <img src="image/Feature-Meetup-Card.png" width="300" alt="资料栏模板的全屏身份铭牌：照片、名字、语言旗帜和个人主页二维码"/>
 </div>
 
 ## 更多能力
 
-- **资料与内容**：编辑状态、简介、语言、代词和社交链接；浏览创建的世界、模型和收藏的世界。
-- **世界与群组**：搜索世界和群组；查看实例、最近访问的世界、群组公告、成员、画廊和群组实例。
-- **模型管理**：查看模型详情，切换或复制可用模型，编辑自己上传模型的名称、简介和封面。
-- **账号与界面**：多账号、邮箱与 2FA 登录、四种界面语言、主题、共享转场和自适应布局。
-- **等级系统**：用等级和徽章记录应用内进度，给回访玩家更多反馈。
+- **资料与内容**：编辑状态、简介、语言、人称代词和社交链接；查看用户创建的世界、模型与收藏世界。
+- **世界与群组**：搜索世界和群组，查看世界房间、最近访问世界、群组帖子、成员、相册与群组房间。
+- **模型管理**：查看模型详情、切换或复制可用模型，并编辑自己上传模型的名称、简介和封面。
+- **账户与界面**：多账户、邮箱/2FA 登录、多语言、多主题、共享元素动画和宽屏自适应布局。
 
 ## 平台支持
 
-| 平台 | 状态 | 说明 |
+| 平台 | 支持情况 | 说明 |
 | --- | --- | --- |
-| 安卓 | 完整支持 | 原生提醒、后台好友监控、vrchat.com 链接接管。需 Android 7.0（API 24）及以上 |
+| Android | 完整支持 | 包含原生系统提醒、后台好友监测，并可用 VRCN 打开 VRChat 官网链接 |
+| iOS | 支持 | 需要[自签](self-signing.md)；不包含 Android 后台系统提醒 |
+| Desktop | 支持 | Windows、macOS、Linux 原生发行包；系统分享回退为复制链接 |
 
-桌面端和 iOS 版本暂未发布。代码基于 Kotlin Multiplatform 编写，未来有扩展更多平台的空间。
+## 技术架构
 
-## 技术栈
-
-- Kotlin Multiplatform 2.2.20 和 Compose Multiplatform 1.10.3
-- Ktor、kotlinx.serialization、Room、Coil
-- Koin、Lifecycle ViewModel、Navigation 3、Material 3 Adaptive
-- Android minSdk 24、targetSdk 36、compileSdk 36
+- Kotlin Multiplatform 2.2.20 与 Compose Multiplatform 1.10.3
+- Ktor、kotlinx.serialization、Room 与 Coil
+- Koin、Lifecycle ViewModel、Navigation 3 与 Material 3 Adaptive
+- Android minSdk 24、targetSdk 36、compileSdk 36；Java 21
 
 ## 隐私与免责声明
 
-- 好友活动、本地缓存和见面名片配置均保留在你的设备上，详见[隐私政策](privacy-policy.md)。
-- VRCN 与 VRChat Inc. 无隶属关系，不代表其立场或观点。
-- VRCN 不修改游戏客户端。请合理使用，并遵守 [VRChat 服务条款](https://hello.vrchat.com/legal)和适用法律。
-- 作者不对因使用本应用造成的损失负责。
+- 好友活动、缓存和身份铭牌配置保存在本地设备；详见[隐私政策](privacy-policy.md)。
+- VRCN 与 VRChat Inc. 无关联，也不代表 VRChat Inc. 的观点或意见。
+- VRCN 不修改游戏客户端。请合理使用本应用，并遵守 [VRChat 服务条款](https://hello.vrchat.com/legal)及当地法律法规。
+- 应用作者不对使用本应用造成的损害负责。
 
-## 许可证与致谢
+## 许可证与贡献
 
-VRCN 基于 [MIT 许可证](LICENSE)开源。
-
-本项目是 MIT 授权的开源项目 [VRCM](https://github.com/vrcm-team/VRCM)（原作者 KAMOsama）的分支，已针对安卓单平台分发做出改造与品牌重塑。按 MIT 条款要求，原始版权声明保留在 `LICENSE` 中。本分支的改动记录在各版本发布说明里。
-
-欢迎提交问题和功能建议 —— 请在本仓库创建 issue。
+本项目基于 [MIT 许可证](LICENSE)开源。欢迎提交代码、报告问题或提出功能建议。
 
 <div align="center">
 
-[反馈问题](https://github.com/Allusiro/VRCN/issues) · [提出建议](https://github.com/Allusiro/VRCN/discussions)
+[反馈问题](https://github.com/Allusiro/VRCN/issues) · [功能建议](https://github.com/Allusiro/VRCN/discussions)
 
 </div>
