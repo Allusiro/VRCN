@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -7,8 +7,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
 
 @Composable
 fun SearchTextField(

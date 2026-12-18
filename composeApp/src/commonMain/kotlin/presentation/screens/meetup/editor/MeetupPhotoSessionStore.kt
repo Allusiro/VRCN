@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup.editor
+package com.vrcn.app.presentation.screens.meetup.editor
 
 import androidx.compose.ui.graphics.ImageBitmap
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.ImageSize
-import io.github.vrcmteam.vrcm.service.meetup.MeetupPhotoCandidate
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCrop
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupOrientation
+import com.vrcn.app.presentation.screens.gallery.editor.ImageSize
+import com.vrcn.app.service.meetup.MeetupPhotoCandidate
+import com.vrcn.app.storage.meetup.MeetupCrop
+import com.vrcn.app.storage.meetup.MeetupOrientation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

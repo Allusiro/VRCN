@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -9,9 +9,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
 
 @Composable
 fun IconLabelRow(

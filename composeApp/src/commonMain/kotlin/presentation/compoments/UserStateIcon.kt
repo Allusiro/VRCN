@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -27,26 +27,26 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.attributes.IUser
-import io.github.vrcmteam.vrcm.network.api.attributes.LocationType
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
-import io.github.vrcmteam.vrcm.network.api.invite.InviteApi
-import io.github.vrcmteam.vrcm.presentation.animations.NoClip
-import io.github.vrcmteam.vrcm.presentation.animations.TextBoundsTransform
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppActivityIndicator
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppShapes
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.extensions.drawSateCircle
-import io.github.vrcmteam.vrcm.presentation.extensions.enableIf
-import io.github.vrcmteam.vrcm.presentation.navigation.rememberContainerTransformToken
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.presentation.theme.GameColor
-import io.github.vrcmteam.vrcm.service.AuthService
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.attributes.IUser
+import com.vrcn.app.network.api.attributes.LocationType
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.friends.date.FriendData
+import com.vrcn.app.network.api.invite.InviteApi
+import com.vrcn.app.presentation.animations.NoClip
+import com.vrcn.app.presentation.animations.TextBoundsTransform
+import com.vrcn.app.presentation.designsystem.AppActivityIndicator
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppShapes
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.extensions.drawSateCircle
+import com.vrcn.app.presentation.extensions.enableIf
+import com.vrcn.app.presentation.navigation.rememberContainerTransformToken
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.presentation.theme.GameColor
+import com.vrcn.app.service.AuthService
 import kotlin.math.ceil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -358,6 +358,7 @@ fun UserInfoRow(
     sharedUserId: String? = user?.id,
     sharedSuffixKey: String? = null,
     pronouns: String? = null,
+    trailingAfterName: (@Composable () -> Unit)? = null,
 ) {
     val userNameText = @Composable {
         AppText(
@@ -407,6 +408,7 @@ fun UserInfoRow(
             if (isSupporter) {
                 VrcPlusIcon(modifier = Modifier.size(iconSize * 0.8f))
             }
+            trailingAfterName?.invoke()
         },
     ) { measurables, constraints ->
         val childConstraints = constraints.copy(minWidth = 0, minHeight = 0)
@@ -416,6 +418,11 @@ fun UserInfoRow(
         val pronounsMeasurable = if (hasPronouns) measurables[childIndex++] else null
         val supporter = if (isSupporter) {
             measurables[childIndex].measure(childConstraints)
+        } else {
+            null
+        }
+        val trailingMeasurable = if (trailingAfterName != null) {
+            measurables[childIndex + (if (supporter != null) 1 else 0)].measure(childConstraints)
         } else {
             null
         }
@@ -444,11 +451,13 @@ fun UserInfoRow(
         )
 
         val contentWidth = trustRank.width + spacing + userName.width +
+            (trailingMeasurable?.let { spacing + it.width } ?: 0) +
             (pronounsText?.let { spacing + it.width } ?: 0) +
             (supporter?.let { spacing + it.width } ?: 0)
         val contentHeight = maxOf(
             trustRank.height,
             userName.height,
+            trailingMeasurable?.height ?: 0,
             pronounsText?.height ?: 0,
             supporter?.height ?: 0,
         )
@@ -462,6 +471,11 @@ fun UserInfoRow(
             x += trustRank.width + spacing
             userName.placeRelative(x, (contentHeight - userName.height) / 2)
             x += userName.width
+            trailingMeasurable?.let {
+                x += spacing
+                it.placeRelative(x, (contentHeight - it.height) / 2)
+                x += it.width
+            }
             pronounsText?.let {
                 x += spacing
                 it.placeRelative(x, (contentHeight - it.height) / 2)

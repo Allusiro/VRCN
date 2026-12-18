@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.favorites
+package com.vrcn.app.presentation.screens.favorites
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -9,16 +9,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.compoments.ATooltipBox
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppActivityIndicator
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppAlert
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButtonStyle
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIconButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
+import com.vrcn.app.presentation.compoments.ATooltipBox
+import com.vrcn.app.presentation.designsystem.AppActivityIndicator
+import com.vrcn.app.presentation.designsystem.AppAlert
+import com.vrcn.app.presentation.designsystem.AppButton
+import com.vrcn.app.presentation.designsystem.AppButtonStyle
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppIconButton
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.supports.AppIcons
 
 internal data class SelectionRemovalResult(
     val itemId: String,

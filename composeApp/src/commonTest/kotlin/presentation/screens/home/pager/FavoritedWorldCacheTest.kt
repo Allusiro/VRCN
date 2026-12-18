@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.pager
+package com.vrcn.app.presentation.screens.home.pager
 
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteGroupData
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteData
-import io.github.vrcmteam.vrcm.network.api.worlds.data.FavoritedWorld
+import com.vrcn.app.network.api.favorite.data.FavoriteGroupData
+import com.vrcn.app.network.api.favorite.data.FavoriteData
+import com.vrcn.app.network.api.worlds.data.FavoritedWorld
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

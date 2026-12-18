@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope.ResizeMode

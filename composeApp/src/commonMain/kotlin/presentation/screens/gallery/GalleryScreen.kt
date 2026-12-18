@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery
+package com.vrcn.app.presentation.screens.gallery
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,15 +21,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
-import io.github.vrcmteam.vrcm.presentation.navigation.AppRoute
-import io.github.vrcmteam.vrcm.presentation.compoments.animateScrollToTab
+import com.vrcn.app.presentation.designsystem.*
+import com.vrcn.app.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.compoments.animateScrollToTab
 import org.koin.compose.viewmodel.koinViewModel
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.currentOrThrow
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageEditorSessionStore
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
+import com.vrcn.app.presentation.navigation.LocalNavigator
+import com.vrcn.app.presentation.navigation.currentOrThrow
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageEditorSessionStore
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
 import kotlinx.serialization.Serializable
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject

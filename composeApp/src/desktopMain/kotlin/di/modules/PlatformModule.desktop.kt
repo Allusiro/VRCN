@@ -1,20 +1,20 @@
-package io.github.vrcmteam.vrcm.di.modules
+package com.vrcn.app.di.modules
 
 import coil3.PlatformContext
 import com.russhwolf.settings.PropertiesSettings
 import com.russhwolf.settings.Settings
-import io.github.vrcmteam.vrcm.AppPlatform
-import io.github.vrcmteam.vrcm.DesktopAppPlatform
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.DesktopPlatformImageCodec
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PlatformImageCodec
-import io.github.vrcmteam.vrcm.presentation.notifications.FriendOnlineNotifier
-import io.github.vrcmteam.vrcm.presentation.notifications.NoOpFriendOnlineNotifier
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.animation.AnimatedWebpDecoder
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.animation.SkiaAnimatedWebpDecoder
-import io.github.vrcmteam.vrcm.storage.DaoKeys
-import io.github.vrcmteam.vrcm.storage.DesktopSecureStorage
-import io.github.vrcmteam.vrcm.storage.SecureStorage
-import io.github.vrcmteam.vrcm.storage.moveReplacing
+import com.vrcn.app.AppPlatform
+import com.vrcn.app.DesktopAppPlatform
+import com.vrcn.app.presentation.screens.gallery.editor.DesktopPlatformImageCodec
+import com.vrcn.app.presentation.screens.gallery.editor.PlatformImageCodec
+import com.vrcn.app.presentation.notifications.FriendOnlineNotifier
+import com.vrcn.app.presentation.notifications.NoOpFriendOnlineNotifier
+import com.vrcn.app.presentation.screens.meetup.animation.AnimatedWebpDecoder
+import com.vrcn.app.presentation.screens.meetup.animation.SkiaAnimatedWebpDecoder
+import com.vrcn.app.storage.DaoKeys
+import com.vrcn.app.storage.DesktopSecureStorage
+import com.vrcn.app.storage.SecureStorage
+import com.vrcn.app.storage.moveReplacing
 import okio.FileSystem
 import okio.Path
 import okio.Path.Companion.toPath
@@ -37,14 +37,14 @@ internal fun desktopSettingsDirectory(
         osName.startsWith("Windows", ignoreCase = true) -> {
             val applicationData = environment["APPDATA"]
                 ?: "${userHome.trimEnd('/', '\\')}\\AppData\\Roaming"
-            "${applicationData.trimEnd('/', '\\')}\\VRCM"
+            "${applicationData.trimEnd('/', '\\')}\\VRCN"
         }
         osName.startsWith("Mac", ignoreCase = true) ->
-            "${userHome.trimEnd('/', '\\')}/Library/Application Support/VRCM"
+            "${userHome.trimEnd('/', '\\')}/Library/Application Support/VRCN"
         else -> {
             val configHome = environment["XDG_CONFIG_HOME"]
                 ?: "${userHome.trimEnd('/', '\\')}/.config"
-            "${configHome.trimEnd('/', '\\')}/vrcm"
+            "${configHome.trimEnd('/', '\\')}/vrcn"
         }
     }
     return directory.toPath()

@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.presentation.screens.scan
+package com.vrcn.app.presentation.screens.scan
 
 import androidx.compose.ui.graphics.ImageBitmap
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.DecodeRequest
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PlatformImageCodec
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.releasePlatformImageBitmap
+import com.vrcn.app.presentation.screens.gallery.editor.DecodeRequest
+import com.vrcn.app.presentation.screens.gallery.editor.PlatformImageCodec
+import com.vrcn.app.presentation.screens.gallery.editor.releasePlatformImageBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

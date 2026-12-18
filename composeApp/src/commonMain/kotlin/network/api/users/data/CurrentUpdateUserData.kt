@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.network.api.users.data
+package com.vrcn.app.network.api.users.data
 
-import io.github.vrcmteam.vrcm.network.api.attributes.AgeVerificationStatus
-import io.github.vrcmteam.vrcm.network.api.attributes.IUser
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.auth.data.AccountDeletionLog
-import io.github.vrcmteam.vrcm.network.api.auth.data.PastDisplayName
-import io.github.vrcmteam.vrcm.network.api.auth.data.SteamDetails
+import com.vrcn.app.network.api.attributes.AgeVerificationStatus
+import com.vrcn.app.network.api.attributes.IUser
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.auth.data.AccountDeletionLog
+import com.vrcn.app.network.api.auth.data.PastDisplayName
+import com.vrcn.app.network.api.auth.data.SteamDetails
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

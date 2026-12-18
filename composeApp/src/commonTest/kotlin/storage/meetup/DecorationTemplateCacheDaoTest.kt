@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.storage.meetup
+package com.vrcn.app.storage.meetup
 
 import com.russhwolf.settings.MapSettings
-import io.github.vrcmteam.vrcm.storage.DaoKeys
+import com.vrcn.app.storage.DaoKeys
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

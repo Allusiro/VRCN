@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.Image
@@ -16,15 +16,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.animations.IconBoundsTransform
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppCard
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.extensions.enableIf
-import io.github.vrcmteam.vrcm.presentation.extensions.getInsetPadding
-import io.github.vrcmteam.vrcm.presentation.screens.auth.data.AuthUIState
+import com.vrcn.app.presentation.animations.IconBoundsTransform
+import com.vrcn.app.presentation.designsystem.AppCard
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.extensions.enableIf
+import com.vrcn.app.presentation.extensions.getInsetPadding
+import com.vrcn.app.presentation.screens.auth.data.AuthUIState
 import org.jetbrains.compose.resources.painterResource
-import vrcm.composeapp.generated.resources.Res
-import vrcm.composeapp.generated.resources.logo
+import vrcn.composeapp.generated.resources.Res
+import vrcn.composeapp.generated.resources.logo
 
 internal const val AuthHomeSharedSuffixKey = "auth-home"
 

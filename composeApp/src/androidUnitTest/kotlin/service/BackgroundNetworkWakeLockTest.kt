@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
 import org.junit.Test
 import org.junit.runner.RunWith

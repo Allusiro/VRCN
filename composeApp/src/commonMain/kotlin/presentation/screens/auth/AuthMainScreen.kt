@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.auth
+package com.vrcn.app.presentation.screens.auth
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
@@ -11,22 +11,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
-import io.github.vrcmteam.vrcm.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.designsystem.*
+import com.vrcn.app.presentation.navigation.AppRoute
 import org.koin.compose.viewmodel.koinViewModel
-import io.github.vrcmteam.vrcm.presentation.animations.fadeSlideHorizontally
-import io.github.vrcmteam.vrcm.presentation.compoments.ABottomSheet
-import io.github.vrcmteam.vrcm.presentation.compoments.AuthFold
-import io.github.vrcmteam.vrcm.presentation.compoments.TextLabel
-import io.github.vrcmteam.vrcm.presentation.compoments.UserStateIcon
-import io.github.vrcmteam.vrcm.presentation.extensions.currentNavigator
-import io.github.vrcmteam.vrcm.presentation.screens.auth.card.LoginCardInput
-import io.github.vrcmteam.vrcm.presentation.screens.auth.card.VerifyCardInput
-import io.github.vrcmteam.vrcm.presentation.screens.auth.data.AuthCardPage
-import io.github.vrcmteam.vrcm.presentation.screens.auth.data.AuthUIState
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.service.data.AccountDto
+import com.vrcn.app.presentation.animations.fadeSlideHorizontally
+import com.vrcn.app.presentation.compoments.ABottomSheet
+import com.vrcn.app.presentation.compoments.AuthFold
+import com.vrcn.app.presentation.compoments.TextLabel
+import com.vrcn.app.presentation.compoments.UserStateIcon
+import com.vrcn.app.presentation.extensions.currentNavigator
+import com.vrcn.app.presentation.screens.auth.card.LoginCardInput
+import com.vrcn.app.presentation.screens.auth.card.VerifyCardInput
+import com.vrcn.app.presentation.screens.auth.data.AuthCardPage
+import com.vrcn.app.presentation.screens.auth.data.AuthUIState
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.service.data.AccountDto
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 

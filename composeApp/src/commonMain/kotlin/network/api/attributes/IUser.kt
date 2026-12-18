@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.network.api.attributes
+package com.vrcn.app.network.api.attributes
 
 
-import io.github.vrcmteam.vrcm.network.api.files.FileApi
+import com.vrcn.app.network.api.files.FileApi
 import kotlinx.serialization.SerialName
 
 /**

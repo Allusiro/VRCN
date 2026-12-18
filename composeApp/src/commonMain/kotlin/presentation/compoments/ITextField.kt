@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,12 +23,12 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppShapes
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.presentation.supports.PasswordMissEndVisualTransformation
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppShapes
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.presentation.supports.PasswordMissEndVisualTransformation
 
 @Composable
 fun ITextField(

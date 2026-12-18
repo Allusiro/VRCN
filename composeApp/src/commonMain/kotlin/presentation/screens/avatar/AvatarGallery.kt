@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm.presentation.screens.avatar
+package com.vrcn.app.presentation.screens.avatar
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.AuthenticatedAccount
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.files.FileApi
-import io.github.vrcmteam.vrcm.network.api.files.data.FileData
-import io.github.vrcmteam.vrcm.network.api.files.data.FileStatus
-import io.github.vrcmteam.vrcm.network.api.files.data.FileVersion
-import io.github.vrcmteam.vrcm.service.AuthService
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AuthenticatedAccount
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.files.FileApi
+import com.vrcn.app.network.api.files.data.FileData
+import com.vrcn.app.network.api.files.data.FileStatus
+import com.vrcn.app.network.api.files.data.FileVersion
+import com.vrcn.app.service.AuthService
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -164,7 +164,7 @@ internal class NetworkAvatarGalleryUploader(
 
     private fun isCurrentOwner(target: AvatarGalleryTarget): Boolean =
         target.ownerUserId == target.sessionToken.userId &&
-            io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre.isCurrentSession(
+            com.vrcn.app.core.shared.SharedFlowCentre.isCurrentSession(
                 target.sessionToken,
             )
 

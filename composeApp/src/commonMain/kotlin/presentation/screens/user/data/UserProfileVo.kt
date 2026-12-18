@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.presentation.screens.user.data
+package com.vrcn.app.presentation.screens.user.data
 
-import io.github.vrcmteam.vrcm.network.api.attributes.*
-import io.github.vrcmteam.vrcm.network.api.users.data.UserData
+import com.vrcn.app.network.api.attributes.*
+import com.vrcn.app.network.api.users.data.UserData
 import kotlinx.serialization.Serializable
 
 @Serializable

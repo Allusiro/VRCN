@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.network.api.worlds.data
+package com.vrcn.app.network.api.worlds.data
 
-import io.github.vrcmteam.vrcm.network.api.files.data.PlatformType
+import com.vrcn.app.network.api.files.data.PlatformType
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

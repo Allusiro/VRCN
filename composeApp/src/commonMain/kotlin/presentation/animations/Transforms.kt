@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.animations
+package com.vrcn.app.presentation.animations
 
 import androidx.compose.animation.*
 import androidx.compose.animation.SharedTransitionScope.OverlayClip

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.background
@@ -17,27 +17,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.core.extensions.toLocalDateTime
-import io.github.vrcmteam.vrcm.network.api.attributes.IUser
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.attributes.lastSeenAt
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.network.api.avatars.data.playableUnityPackages
-import io.github.vrcmteam.vrcm.network.api.files.data.PlatformType.*
-import io.github.vrcmteam.vrcm.network.api.groups.data.LimitedGroup
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppCheckbox
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppGroupedItem
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppShapes
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.designsystem.appRowDividerInset
-import io.github.vrcmteam.vrcm.presentation.extensions.ignoredFormat
-import io.github.vrcmteam.vrcm.presentation.navigation.rememberContainerTransformToken
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.service.platformPackages
+import com.vrcn.app.core.extensions.toLocalDateTime
+import com.vrcn.app.network.api.attributes.IUser
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.attributes.lastSeenAt
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.network.api.avatars.data.playableUnityPackages
+import com.vrcn.app.network.api.files.data.PlatformType.*
+import com.vrcn.app.network.api.groups.data.LimitedGroup
+import com.vrcn.app.network.api.worlds.data.WorldData
+import com.vrcn.app.presentation.designsystem.AppCheckbox
+import com.vrcn.app.presentation.designsystem.AppGroupedItem
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppShapes
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.designsystem.appRowDividerInset
+import com.vrcn.app.presentation.extensions.ignoredFormat
+import com.vrcn.app.presentation.navigation.rememberContainerTransformToken
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.service.platformPackages
 
 /**
  * 用户列表渲染

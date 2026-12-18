@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.auth.data
+package com.vrcn.app.network.api.auth.data
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -7,15 +7,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.getAppPlatform
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIconButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.extensions.shareUrl
-import io.github.vrcmteam.vrcm.presentation.extensions.supportsSystemShare
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
+import com.vrcn.app.getAppPlatform
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppIconButton
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.extensions.shareUrl
+import com.vrcn.app.presentation.extensions.supportsSystemShare
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
 import kotlinx.coroutines.launch
 
 /** Shares a public VRChat URL, with a clipboard fallback on unsupported platforms. */

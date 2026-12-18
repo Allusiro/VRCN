@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import com.russhwolf.settings.Settings
-import io.github.vrcmteam.vrcm.service.FriendPresenceFilter
-import io.github.vrcmteam.vrcm.storage.data.SettingsData
+import com.vrcn.app.service.FriendPresenceFilter
+import com.vrcn.app.storage.data.SettingsData
 import kotlinx.serialization.json.Json
 
 private val filterJson = Json { ignoreUnknownKeys = true }
@@ -122,5 +122,53 @@ class SettingsDao(
             value?.let {
                 settingsSettings.putLong(DaoKeys.Settings.LAST_CLIPBOARD_CHANGE_TOKEN_KEY, it)
             } ?: settingsSettings.remove(DaoKeys.Settings.LAST_CLIPBOARD_CHANGE_TOKEN_KEY)
+        }
+
+    /** 匿名心跳统计开关（默认开启，用户可在设置页关闭）。 */
+    var heartbeatEnabled: Boolean
+        get() = settingsSettings.getBoolean(DaoKeys.Settings.HEARTBEAT_ENABLED_KEY, true)
+        set(value) = settingsSettings.putBoolean(DaoKeys.Settings.HEARTBEAT_ENABLED_KEY, value)
+
+    /** 上次心跳上报的日期（yyyy-MM-dd），每天每用户最多上报一次。 */
+    var heartbeatLastDay: String?
+        get() = settingsSettings.getStringOrNull(DaoKeys.Settings.HEARTBEAT_LAST_DAY_KEY)
+        set(value) {
+            value?.let {
+                settingsSettings.putString(DaoKeys.Settings.HEARTBEAT_LAST_DAY_KEY, it)
+            } ?: settingsSettings.remove(DaoKeys.Settings.HEARTBEAT_LAST_DAY_KEY)
+        }
+
+    /** 随机匿名 ID，不与任何个人信息关联。 */
+    var heartbeatAnonId: String?
+        get() = settingsSettings.getStringOrNull(DaoKeys.Settings.HEARTBEAT_ANON_ID_KEY)
+        set(value) {
+            value?.let {
+                settingsSettings.putString(DaoKeys.Settings.HEARTBEAT_ANON_ID_KEY, it)
+            } ?: settingsSettings.remove(DaoKeys.Settings.HEARTBEAT_ANON_ID_KEY)
+        }
+
+    // ---- 等级系统（1.1.01）----
+    var levelSystemLevel: Int
+        get() = settingsSettings.getIntOrNull(DaoKeys.Settings.LEVEL_SYSTEM_LEVEL_KEY) ?: 1
+        set(value) = settingsSettings.putInt(DaoKeys.Settings.LEVEL_SYSTEM_LEVEL_KEY, value)
+
+    var levelSystemExp: Long
+        get() = settingsSettings.getLongOrNull(DaoKeys.Settings.LEVEL_SYSTEM_EXP_KEY) ?: 0L
+        set(value) = settingsSettings.putLong(DaoKeys.Settings.LEVEL_SYSTEM_EXP_KEY, value)
+
+    var levelSystemVCoins: Int
+        get() = settingsSettings.getIntOrNull(DaoKeys.Settings.LEVEL_SYSTEM_V_COINS_KEY) ?: 0
+        set(value) = settingsSettings.putInt(DaoKeys.Settings.LEVEL_SYSTEM_V_COINS_KEY, value)
+
+    var levelSystemSignInStreak: Int
+        get() = settingsSettings.getIntOrNull(DaoKeys.Settings.LEVEL_SYSTEM_SIGN_IN_STREAK_KEY) ?: 0
+        set(value) = settingsSettings.putInt(DaoKeys.Settings.LEVEL_SYSTEM_SIGN_IN_STREAK_KEY, value)
+
+    var levelSystemLastSignInDate: String?
+        get() = settingsSettings.getStringOrNull(DaoKeys.Settings.LEVEL_SYSTEM_LAST_SIGN_IN_DATE_KEY)
+        set(value) {
+            value?.let {
+                settingsSettings.putString(DaoKeys.Settings.LEVEL_SYSTEM_LAST_SIGN_IN_DATE_KEY, it)
+            } ?: settingsSettings.remove(DaoKeys.Settings.LEVEL_SYSTEM_LAST_SIGN_IN_DATE_KEY)
         }
 }

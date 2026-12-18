@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.service.data
+package com.vrcn.app.service.data
 
-import io.github.vrcmteam.vrcm.network.api.feedback.data.ReportConfigData
+import com.vrcn.app.network.api.feedback.data.ReportConfigData
 
 /** 可举报的内容类型，[apiValue] 对应 `/config` 中 reportOptions 的键与举报请求的 type。 */
 enum class ContentReportType(val apiValue: String) {

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.scan
+package com.vrcn.app.presentation.screens.scan
 
 import androidx.compose.ui.graphics.ImageBitmap
 

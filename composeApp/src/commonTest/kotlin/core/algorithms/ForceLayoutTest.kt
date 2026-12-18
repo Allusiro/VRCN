@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.core.algorithms
+package com.vrcn.app.core.algorithms
 
 import kotlin.math.abs
 import kotlin.math.sqrt

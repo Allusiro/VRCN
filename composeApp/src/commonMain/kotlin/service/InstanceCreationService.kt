@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.instances.InstancesApi
-import io.github.vrcmteam.vrcm.network.api.instances.data.InstanceCreationOptions
-import io.github.vrcmteam.vrcm.network.api.instances.data.InstanceData
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.instances.InstancesApi
+import com.vrcn.app.network.api.instances.data.InstanceCreationOptions
+import com.vrcn.app.network.api.instances.data.InstanceData
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 

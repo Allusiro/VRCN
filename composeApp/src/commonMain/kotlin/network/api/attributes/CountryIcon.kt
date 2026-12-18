@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.attributes
+package com.vrcn.app.network.api.attributes
 
 enum class CountryIcon(val iconUrl: String) {
     Us("https://assets.vrchat.com/www/images/Region_US.png"),

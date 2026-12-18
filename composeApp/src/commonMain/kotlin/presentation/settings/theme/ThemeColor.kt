@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.presentation.settings.theme
+package com.vrcn.app.presentation.settings.theme
 
-import io.github.vrcmteam.vrcm.presentation.designsystem.AccentSpec
-import io.github.vrcmteam.vrcm.presentation.designsystem.Accents
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppColors
+import com.vrcn.app.presentation.designsystem.AccentSpec
+import com.vrcn.app.presentation.designsystem.Accents
+import com.vrcn.app.presentation.designsystem.AppColors
 
 /**
  * 设置里可选的主题色。[name] 是持久化在设置里的标识，[accent] 是它在设计系统里对应的强调色；

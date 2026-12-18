@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery
+package com.vrcn.app.presentation.screens.gallery
 
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
+import com.vrcn.app.network.supports.VRCApiException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery.editor
+package com.vrcn.app.presentation.screens.gallery.editor
 
 object DecodeSizePlanner {
     fun plan(source: ImageSize, request: DecodeRequest): ImageSize {

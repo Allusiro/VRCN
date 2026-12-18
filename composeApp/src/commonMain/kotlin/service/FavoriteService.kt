@@ -1,14 +1,14 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteGroupVisibility
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteType
-import io.github.vrcmteam.vrcm.network.api.favorite.FavoriteApi
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteData
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteGroupData
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteLimits
-import io.github.vrcmteam.vrcm.storage.FavoriteLocalDao
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.attributes.FavoriteGroupVisibility
+import com.vrcn.app.network.api.attributes.FavoriteType
+import com.vrcn.app.network.api.favorite.FavoriteApi
+import com.vrcn.app.network.api.favorite.data.FavoriteData
+import com.vrcn.app.network.api.favorite.data.FavoriteGroupData
+import com.vrcn.app.network.api.favorite.data.FavoriteLimits
+import com.vrcn.app.storage.FavoriteLocalDao
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

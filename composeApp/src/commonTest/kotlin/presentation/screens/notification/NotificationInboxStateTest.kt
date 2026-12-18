@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm.presentation.screens.notification
+package com.vrcn.app.presentation.screens.notification
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.AccountWebSocketEvent
-import io.github.vrcmteam.vrcm.network.websocket.data.WebSocketEvent
-import io.github.vrcmteam.vrcm.network.websocket.data.type.NotificationEvents
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.NotificationInboxState
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.NotificationItemData
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.NotificationSource
-import io.github.vrcmteam.vrcm.service.BoopResult
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AccountWebSocketEvent
+import com.vrcn.app.network.websocket.data.WebSocketEvent
+import com.vrcn.app.network.websocket.data.type.NotificationEvents
+import com.vrcn.app.presentation.screens.home.data.NotificationInboxState
+import com.vrcn.app.presentation.screens.home.data.NotificationItemData
+import com.vrcn.app.presentation.screens.home.data.NotificationSource
+import com.vrcn.app.service.BoopResult
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

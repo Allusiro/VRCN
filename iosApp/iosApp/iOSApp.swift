@@ -24,14 +24,14 @@ final class ScanAppDelegate: NSObject, UIApplicationDelegate {
 
 final class ScanSceneDelegate: NSObject, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
-        if options.shortcutItem?.type == "io.github.vrcmteam.vrcm.scan" {
+        if options.shortcutItem?.type == "io.github.vrcnteam.vrcn.scan" {
             MainViewControllerKt.RequestQrScanner()
         }
     }
 
     func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem,
                      completionHandler: @escaping (Bool) -> Void) {
-        let handled = shortcutItem.type == "io.github.vrcmteam.vrcm.scan"
+        let handled = shortcutItem.type == "io.github.vrcnteam.vrcn.scan"
         if handled { MainViewControllerKt.RequestQrScanner() }
         completionHandler(handled)
     }

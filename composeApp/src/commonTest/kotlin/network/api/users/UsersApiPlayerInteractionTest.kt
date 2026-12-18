@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.network.api.users
+package com.vrcn.app.network.api.users
 
-import io.github.vrcmteam.vrcm.network.api.users.data.PlayerInteractionModerationData
-import io.github.vrcmteam.vrcm.network.api.users.data.PlayerInteractionOverride
-import io.github.vrcmteam.vrcm.network.api.users.data.resolvePlayerInteractionSnapshot
+import com.vrcn.app.network.api.users.data.PlayerInteractionModerationData
+import com.vrcn.app.network.api.users.data.PlayerInteractionOverride
+import com.vrcn.app.network.api.users.data.resolvePlayerInteractionSnapshot
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.core.extensions
+package com.vrcn.app.core.extensions
 
 import kotlinx.coroutines.flow.FlowCollector
 

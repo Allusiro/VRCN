@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup
+package com.vrcn.app.presentation.screens.meetup
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -22,13 +22,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.alexzhirkevich.qrose.rememberQrCodePainter
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppShapes
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSurface
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.presentation.supports.WebIcons
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupQrLinkType
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppShapes
+import com.vrcn.app.presentation.designsystem.AppSurface
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.presentation.supports.WebIcons
+import com.vrcn.app.storage.meetup.MeetupQrLinkType
 import io.ktor.http.URLBuilder
 
 /** 身份卡上一个二维码槽位的内容来源。 */
@@ -50,7 +50,7 @@ internal fun meetupCardProfileUrl(
     }
     return when (linkType) {
         MeetupQrLinkType.VrchatWeb -> "https://vrchat.com/home/user/$userId"
-        MeetupQrLinkType.VrcmDeepLink -> "https://vrchat.com/home/user/$userId"
+        MeetupQrLinkType.VrcnDeepLink -> "https://vrchat.com/home/user/$userId"
     }
 }
 
@@ -88,7 +88,7 @@ internal fun meetupCardLinkLabel(url: String): String =
 private fun MeetupQrTarget.shortLabel(): String = when (this) {
     is MeetupQrTarget.Builtin -> when (type) {
         MeetupQrLinkType.VrchatWeb -> strings.meetupCardQrLabelVrchat
-        MeetupQrLinkType.VrcmDeepLink -> strings.meetupCardQrLabelVrchat
+        MeetupQrLinkType.VrcnDeepLink -> strings.meetupCardQrLabelVrchat
     }
     is MeetupQrTarget.ProfileLink -> meetupCardLinkLabel(url)
 }
@@ -100,7 +100,7 @@ private fun MeetupQrTarget.shortLabel(): String = when (this) {
 private fun MeetupQrTarget.badgeIcon(): ImageVector = when (this) {
     is MeetupQrTarget.Builtin -> when (type) {
         MeetupQrLinkType.VrchatWeb -> AppIcons.AccountCircle
-        MeetupQrLinkType.VrcmDeepLink -> AppIcons.AccountCircle
+        MeetupQrLinkType.VrcnDeepLink -> AppIcons.AccountCircle
     }
     is MeetupQrTarget.ProfileLink -> WebIcons.selectIcon(url) ?: AppIcons.Link
 }

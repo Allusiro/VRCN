@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.presentation.screens.notification
+package com.vrcn.app.presentation.screens.notification
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.NotificationInboxState
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.NotificationItemData
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.NotificationSource
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.identity
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GallerySelection
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.presentation.screens.home.data.NotificationInboxState
+import com.vrcn.app.presentation.screens.home.data.NotificationItemData
+import com.vrcn.app.presentation.screens.home.data.NotificationSource
+import com.vrcn.app.presentation.screens.home.data.identity
+import com.vrcn.app.presentation.screens.gallery.GallerySelection
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob

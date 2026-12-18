@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery.editor
+package com.vrcn.app.presentation.screens.gallery.editor
 
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Canvas
@@ -10,9 +10,9 @@ import androidx.compose.ui.graphics.PixelMap
 import androidx.compose.ui.graphics.colorspace.ColorSpace
 import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.compose.ui.graphics.toPixelMap
-import io.github.vrcmteam.vrcm.network.api.files.data.FileTagType
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryTarget
+import com.vrcn.app.network.api.files.data.FileTagType
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.presentation.screens.avatar.AvatarGalleryTarget
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test

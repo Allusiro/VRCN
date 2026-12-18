@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.github
+package com.vrcn.app.network.api.github
 
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.toKString

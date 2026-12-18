@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
 import com.russhwolf.settings.MapSettings
-import io.github.vrcmteam.vrcm.network.api.favorite.FavoriteApi
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteData
-import io.github.vrcmteam.vrcm.storage.FavoriteLocalDao
+import com.vrcn.app.network.api.favorite.FavoriteApi
+import com.vrcn.app.network.api.favorite.data.FavoriteData
+import com.vrcn.app.storage.FavoriteLocalDao
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond

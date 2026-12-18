@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.data
+package com.vrcn.app.presentation.screens.home.data
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async

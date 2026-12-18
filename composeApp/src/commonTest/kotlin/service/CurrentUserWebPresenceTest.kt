@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.network.api.auth.data.Presence
+import com.vrcn.app.network.api.auth.data.Presence
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

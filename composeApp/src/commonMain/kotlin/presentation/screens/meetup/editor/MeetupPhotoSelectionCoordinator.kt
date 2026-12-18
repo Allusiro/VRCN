@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup.editor
+package com.vrcn.app.presentation.screens.meetup.editor
 
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GallerySelectionSessionStore
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageLimits
-import io.github.vrcmteam.vrcm.service.meetup.MeetupRemoteBytesLoader
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardAssetStore
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardConfig
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupPhotoSource
+import com.vrcn.app.presentation.screens.gallery.GallerySelectionSessionStore
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageLimits
+import com.vrcn.app.service.meetup.MeetupRemoteBytesLoader
+import com.vrcn.app.storage.meetup.MeetupCardAssetStore
+import com.vrcn.app.storage.meetup.MeetupCardConfig
+import com.vrcn.app.storage.meetup.MeetupPhotoSource
 import kotlinx.coroutines.CancellationException
 
 /**

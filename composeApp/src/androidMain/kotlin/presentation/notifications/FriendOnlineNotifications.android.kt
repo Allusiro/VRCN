@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.notifications
+package com.vrcn.app.presentation.notifications
 
 import android.Manifest
 import android.app.Notification
@@ -21,13 +21,13 @@ import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.size.Scale
 import coil3.toBitmap
-import io.github.vrcmteam.vrcm.MainActivity
-import io.github.vrcmteam.vrcm.R
-import io.github.vrcmteam.vrcm.ACTION_OPEN_NOTIFICATION_TARGET
-import io.github.vrcmteam.vrcm.EXTRA_NOTIFICATION_DESTINATION
-import io.github.vrcmteam.vrcm.EXTRA_NOTIFICATION_TARGET_ID
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
-import io.github.vrcmteam.vrcm.service.NotificationLaunchDestination
+import com.vrcn.app.MainActivity
+import com.vrcn.app.R
+import com.vrcn.app.ACTION_OPEN_NOTIFICATION_TARGET
+import com.vrcn.app.EXTRA_NOTIFICATION_DESTINATION
+import com.vrcn.app.EXTRA_NOTIFICATION_TARGET_ID
+import com.vrcn.app.network.api.friends.date.FriendData
+import com.vrcn.app.service.NotificationLaunchDestination
 import java.util.Date
 import java.util.concurrent.ConcurrentHashMap
 
@@ -196,7 +196,7 @@ class AndroidFriendOnlineNotifier(
             .allowHardware(false)
             .target(
                 onError = {
-                    Log.w("VRCMNotification", "Unable to load notification avatar: $imageUrl")
+                    Log.w("VRCNNotification", "Unable to load notification avatar: $imageUrl")
                     latestAvatarRequests.remove(id, requestToken)
                 },
                 onSuccess = { image ->

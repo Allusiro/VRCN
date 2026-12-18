@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.extensions
+package com.vrcn.app.presentation.extensions
 
 import android.app.Activity
 import android.content.ClipboardManager
@@ -7,8 +7,8 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import io.github.vrcmteam.vrcm.AndroidAppPlatform
-import io.github.vrcmteam.vrcm.AppPlatform
+import com.vrcn.app.AndroidAppPlatform
+import com.vrcn.app.AppPlatform
 
 actual fun AppPlatform.openUrl(url: String) {
     with(this as AndroidAppPlatform) {

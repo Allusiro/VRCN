@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.compoments
+package com.vrcn.app.presentation.screens.home.compoments
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -8,14 +8,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppActivityIndicator
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppAlert
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButtonRole
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButtonStyle
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
+import com.vrcn.app.presentation.designsystem.AppActivityIndicator
+import com.vrcn.app.presentation.designsystem.AppAlert
+import com.vrcn.app.presentation.designsystem.AppButton
+import com.vrcn.app.presentation.designsystem.AppButtonRole
+import com.vrcn.app.presentation.designsystem.AppButtonStyle
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.settings.locale.strings
 
 @Composable
 fun FavoriteGroupClearDialog(

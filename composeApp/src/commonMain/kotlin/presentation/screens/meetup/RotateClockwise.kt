@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup
+package com.vrcn.app.presentation.screens.meetup
 
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate

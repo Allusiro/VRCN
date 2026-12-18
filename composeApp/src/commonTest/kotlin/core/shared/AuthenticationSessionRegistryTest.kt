@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.core.shared
+package com.vrcn.app.core.shared
 
-import io.github.vrcmteam.vrcm.service.data.AccountDto
+import com.vrcn.app.service.data.AccountDto
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

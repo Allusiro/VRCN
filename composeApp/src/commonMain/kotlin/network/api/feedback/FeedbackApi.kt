@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.network.api.feedback
+package com.vrcn.app.network.api.feedback
 
-import io.github.vrcmteam.vrcm.network.api.attributes.CONFIG_API_PREFIX
-import io.github.vrcmteam.vrcm.network.api.attributes.MODERATION_REPORTS_API_PREFIX
-import io.github.vrcmteam.vrcm.network.api.feedback.data.ModerationReportRequest
-import io.github.vrcmteam.vrcm.network.api.feedback.data.ReportConfigData
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.network.api.attributes.CONFIG_API_PREFIX
+import com.vrcn.app.network.api.attributes.MODERATION_REPORTS_API_PREFIX
+import com.vrcn.app.network.api.feedback.data.ModerationReportRequest
+import com.vrcn.app.network.api.feedback.data.ReportConfigData
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.post

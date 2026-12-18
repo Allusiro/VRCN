@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.presentation.screens.inventory
+package com.vrcn.app.presentation.screens.inventory
 
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
+import com.vrcn.app.network.supports.VRCApiException
 import io.ktor.http.HttpStatusCode
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized

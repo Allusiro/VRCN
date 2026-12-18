@@ -1,25 +1,25 @@
-package io.github.vrcmteam.vrcm.presentation.screens.group
+package com.vrcn.app.presentation.screens.group
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.GroupRepresentationState
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.attributes.IUser
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
-import io.github.vrcmteam.vrcm.network.api.groups.GroupsApi
-import io.github.vrcmteam.vrcm.network.api.groups.data.GroupData
-import io.github.vrcmteam.vrcm.network.api.groups.data.GroupGalleryImage
-import io.github.vrcmteam.vrcm.network.api.groups.data.GroupMember
-import io.github.vrcmteam.vrcm.network.api.groups.data.GroupPost
-import io.github.vrcmteam.vrcm.network.api.instances.data.InstanceData
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.network.api.users.data.UserData
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
-import io.github.vrcmteam.vrcm.presentation.screens.group.data.GroupProfileVo
-import io.github.vrcmteam.vrcm.service.AuthService
-import io.github.vrcmteam.vrcm.storage.GroupProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.data.GroupProfileCache
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.GroupRepresentationState
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.attributes.IUser
+import com.vrcn.app.network.api.friends.date.FriendData
+import com.vrcn.app.network.api.groups.GroupsApi
+import com.vrcn.app.network.api.groups.data.GroupData
+import com.vrcn.app.network.api.groups.data.GroupGalleryImage
+import com.vrcn.app.network.api.groups.data.GroupMember
+import com.vrcn.app.network.api.groups.data.GroupPost
+import com.vrcn.app.network.api.instances.data.InstanceData
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.network.api.users.data.UserData
+import com.vrcn.app.presentation.compoments.ToastText
+import com.vrcn.app.presentation.screens.group.data.GroupProfileVo
+import com.vrcn.app.service.AuthService
+import com.vrcn.app.storage.GroupProfileCacheStore
+import com.vrcn.app.storage.data.GroupProfileCache
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -707,7 +707,7 @@ class GroupProfileScreenModel(
         }
     }
 
-    private suspend fun loadGalleryImages(groupId: String, galleries: List<io.github.vrcmteam.vrcm.network.api.groups.data.Gallery>) {
+    private suspend fun loadGalleryImages(groupId: String, galleries: List<com.vrcn.app.network.api.groups.data.Gallery>) {
         if (galleries.isEmpty()) return
         val imagesMap = mutableMapOf<String, List<GroupGalleryImage>>()
         galleries.forEach { gallery ->

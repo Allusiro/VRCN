@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.storage.meetup
+package com.vrcn.app.storage.meetup
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

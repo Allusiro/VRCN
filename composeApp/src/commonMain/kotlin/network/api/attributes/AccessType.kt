@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.attributes
+package com.vrcn.app.network.api.attributes
 
 enum class AccessType(val value: String, val displayName: String) {
     Public("public", "Public"),

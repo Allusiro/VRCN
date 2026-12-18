@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.service.meetup
+package com.vrcn.app.service.meetup
 
 import kotlin.test.Test
 import kotlin.test.assertFalse

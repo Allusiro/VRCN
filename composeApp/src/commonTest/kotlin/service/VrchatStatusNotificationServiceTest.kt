@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

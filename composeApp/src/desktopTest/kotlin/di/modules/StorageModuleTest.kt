@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.di.modules
+package com.vrcn.app.di.modules
 
 import com.russhwolf.settings.MapSettings
 import com.russhwolf.settings.Settings
-import io.github.vrcmteam.vrcm.AppPlatform
-import io.github.vrcmteam.vrcm.DesktopAppPlatform
-import io.github.vrcmteam.vrcm.storage.AccountCacheManager
-import io.github.vrcmteam.vrcm.storage.FriendActivityCacheStore
+import com.vrcn.app.AppPlatform
+import com.vrcn.app.DesktopAppPlatform
+import com.vrcn.app.storage.AccountCacheManager
+import com.vrcn.app.storage.FriendActivityCacheStore
 import org.koin.core.logger.EmptyLogger
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module

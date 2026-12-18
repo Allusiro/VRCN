@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.settings.locale
+package com.vrcn.app.presentation.settings.locale
 
 
 internal object LocaleStringsEn : LocaleStrings()

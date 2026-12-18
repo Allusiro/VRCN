@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import android.content.Intent
 import android.content.pm.ActivityInfo
@@ -9,10 +9,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import io.github.vrcmteam.vrcm.service.OfficialLinkInbox
-import io.github.vrcmteam.vrcm.service.NotificationLaunchDestination
-import io.github.vrcmteam.vrcm.service.NotificationLaunchInbox
-import io.github.vrcmteam.vrcm.service.ScanLaunchInbox
+import com.vrcn.app.service.OfficialLinkInbox
+import com.vrcn.app.service.NotificationLaunchDestination
+import com.vrcn.app.service.NotificationLaunchInbox
+import com.vrcn.app.service.ScanLaunchInbox
 
 class MainActivity : ComponentActivity() {
     private val officialLinkInbox = OfficialLinkInbox()

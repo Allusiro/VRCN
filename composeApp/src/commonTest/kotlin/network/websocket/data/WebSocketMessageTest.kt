@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.websocket.data
+package com.vrcn.app.network.websocket.data
 
 import kotlinx.serialization.json.Json
 import kotlin.test.Test

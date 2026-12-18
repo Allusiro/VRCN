@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.extensions
+package com.vrcn.app.presentation.extensions
 
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.tween

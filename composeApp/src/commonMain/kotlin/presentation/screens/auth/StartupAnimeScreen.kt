@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.auth
+package com.vrcn.app.presentation.screens.auth
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -7,14 +7,14 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.*
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.getAppPlatform
-import io.github.vrcmteam.vrcm.presentation.navigation.AppRoute
+import com.vrcn.app.getAppPlatform
+import com.vrcn.app.presentation.navigation.AppRoute
 import org.koin.compose.viewmodel.koinViewModel
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.currentOrThrow
-import io.github.vrcmteam.vrcm.presentation.compoments.AuthFold
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.service.VersionService
+import com.vrcn.app.presentation.navigation.LocalNavigator
+import com.vrcn.app.presentation.navigation.currentOrThrow
+import com.vrcn.app.presentation.compoments.AuthFold
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.service.VersionService
 import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 import org.koin.compose.koinInject

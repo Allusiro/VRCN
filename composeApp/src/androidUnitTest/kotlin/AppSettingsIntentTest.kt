@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import android.app.Application
 import android.provider.Settings

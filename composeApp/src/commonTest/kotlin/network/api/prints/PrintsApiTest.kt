@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.prints
+package com.vrcn.app.network.api.prints
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine

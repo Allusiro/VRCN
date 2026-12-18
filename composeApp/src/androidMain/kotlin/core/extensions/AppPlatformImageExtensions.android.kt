@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.core.extensions
+package com.vrcn.app.core.extensions
 
 import android.content.ContentValues
 import android.content.Intent
@@ -7,8 +7,8 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
-import io.github.vrcmteam.vrcm.AndroidAppPlatform
-import io.github.vrcmteam.vrcm.AppPlatform
+import com.vrcn.app.AndroidAppPlatform
+import com.vrcn.app.AppPlatform
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
@@ -173,7 +173,7 @@ private fun AndroidAppPlatform.saveImageWithMediaStore(inputStream: InputStream,
     val contentValues = ContentValues().apply {
         put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
         put(MediaStore.MediaColumns.MIME_TYPE, mimeTypeFor(fileName))
-        put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + File.separator + "VRCM")
+        put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + File.separator + "VRCN")
     }
 
     val uri = context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues)
@@ -187,7 +187,7 @@ private fun AndroidAppPlatform.saveImageWithMediaStore(inputStream: InputStream,
 }
 
 private fun AndroidAppPlatform.saveImageLegacy(inputStream: InputStream, fileName: String): Boolean {
-    val directory = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "VRCM")
+    val directory = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "VRCN")
     if (!directory.exists()) {
         directory.mkdirs()
     }

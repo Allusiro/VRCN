@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.core.extensions
+package com.vrcn.app.core.extensions
 
-import io.github.vrcmteam.vrcm.AppPlatform
+import com.vrcn.app.AppPlatform
 
 /**
  * 保存图片到系统相册

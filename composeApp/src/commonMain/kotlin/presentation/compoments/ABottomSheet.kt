@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSheet
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSheetState
-import io.github.vrcmteam.vrcm.presentation.designsystem.rememberAppSheetState
+import com.vrcn.app.presentation.designsystem.AppSheet
+import com.vrcn.app.presentation.designsystem.AppSheetState
+import com.vrcn.app.presentation.designsystem.rememberAppSheetState
 
 @Composable
 fun ABottomSheet(

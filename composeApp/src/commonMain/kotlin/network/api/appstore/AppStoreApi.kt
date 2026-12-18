@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.network.api.appstore
+package com.vrcn.app.network.api.appstore
 
-import io.github.vrcmteam.vrcm.network.api.appstore.data.AppStoreLookupData
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.network.api.appstore.data.AppStoreLookupData
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*

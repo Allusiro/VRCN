@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home
+package com.vrcn.app.presentation.screens.home
 
 import androidx.compose.animation.core.snap
 import androidx.compose.runtime.MonotonicFrameClock

@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.SQLiteDriver
 import androidx.sqlite.execSQL
-import io.github.vrcmteam.vrcm.service.FriendActivityEventType
+import com.vrcn.app.service.FriendActivityEventType
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import okio.Buffer
@@ -25,8 +25,8 @@ internal class StatisticsArchive(private val driver: SQLiteDriver) {
             db.execSQL("PRAGMA journal_mode = DELETE")
             db.execSQL("BEGIN")
             try {
-                db.execSQL("CREATE TABLE vrcm_statistics (owner_user_id TEXT PRIMARY KEY, version INTEGER, payload TEXT)")
-                db.insert("vrcm_statistics", listOf("owner_user_id", "version", "payload"),
+                db.execSQL("CREATE TABLE vrcn_statistics (owner_user_id TEXT PRIMARY KEY, version INTEGER, payload TEXT)")
+                db.insert("vrcn_statistics", listOf("owner_user_id", "version", "payload"),
                     listOf(snapshot.ownerUserId, "1", json.encodeToString(snapshot)))
                 val rows = rowsForExport(snapshot)
                 TABLES.forEach { table ->
@@ -54,8 +54,8 @@ internal class StatisticsArchive(private val driver: SQLiteDriver) {
                     while (query.step()) add(query.getText(0))
                 }
             }
-            val native = if ("vrcm_statistics" in names) {
-                db.prepare("SELECT version, length(CAST(payload AS BLOB)) FROM vrcm_statistics WHERE owner_user_id = ?").use { query ->
+            val native = if ("vrcn_statistics" in names) {
+                db.prepare("SELECT version, length(CAST(payload AS BLOB)) FROM vrcn_statistics WHERE owner_user_id = ?").use { query ->
                     query.bindText(1, ownerUserId)
                     if (!query.step()) null else {
                         if (query.getLong(0) != 1L) fail(StatisticsTransferFailure.UnsupportedVersion)
@@ -98,7 +98,7 @@ internal class StatisticsArchive(private val driver: SQLiteDriver) {
     private fun SQLiteConnection.readNativePayload(ownerUserId: String, byteCount: Long): String {
         val payload = Buffer()
         // Android 的 CursorWindow 容纳不了完整的大快照；按字节读取，合并后再解码 UTF-8。
-        prepare("SELECT substr(CAST(payload AS BLOB), ?, ?) FROM vrcm_statistics WHERE owner_user_id = ?").use { query ->
+        prepare("SELECT substr(CAST(payload AS BLOB), ?, ?) FROM vrcn_statistics WHERE owner_user_id = ?").use { query ->
             var offset = 0L
             while (offset < byteCount) {
                 query.bindLong(1, offset + 1L)

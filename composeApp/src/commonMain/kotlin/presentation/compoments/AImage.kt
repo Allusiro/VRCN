@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Image
@@ -25,7 +25,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import coil3.size.Precision
 import coil3.size.Size
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.designsystem.AppTheme
 import org.koin.compose.koinInject
 
 internal fun createAImageRequest(

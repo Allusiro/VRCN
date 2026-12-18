@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
@@ -32,11 +32,11 @@ import androidx.compose.ui.unit.dp
 import coil3.PlatformContext
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
-import io.github.vrcmteam.vrcm.presentation.extensions.enableIf
-import io.github.vrcmteam.vrcm.presentation.extensions.getInsetPadding
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.presentation.supports.thresholdNestedScrollConnection
+import com.vrcn.app.presentation.designsystem.*
+import com.vrcn.app.presentation.extensions.enableIf
+import com.vrcn.app.presentation.extensions.getInsetPadding
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.presentation.supports.thresholdNestedScrollConnection
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch

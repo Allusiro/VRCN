@@ -28,6 +28,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "VRCM"
+rootProject.name = "VRCN"
 include(":composeApp")
 include(":iosApp")

@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.storage.data
+package com.vrcn.app.storage.data
 
-import io.github.vrcmteam.vrcm.service.FriendPresenceFilter
+import com.vrcn.app.service.FriendPresenceFilter
 import kotlinx.serialization.Serializable
 
 @Serializable

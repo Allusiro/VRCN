@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.presentation.screens.world
+package com.vrcn.app.presentation.screens.world
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.network.api.files.FileApi
-import io.github.vrcmteam.vrcm.network.api.files.data.FileTagType
-import io.github.vrcmteam.vrcm.network.api.worlds.WorldsApi
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldUpdateData
-import io.github.vrcmteam.vrcm.service.AuthService
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.network.api.files.FileApi
+import com.vrcn.app.network.api.files.data.FileTagType
+import com.vrcn.app.network.api.worlds.WorldsApi
+import com.vrcn.app.network.api.worlds.data.WorldData
+import com.vrcn.app.network.api.worlds.data.WorldUpdateData
+import com.vrcn.app.service.AuthService
 import kotlinx.coroutines.CancellationException
 
 internal object WorldImageLimits {

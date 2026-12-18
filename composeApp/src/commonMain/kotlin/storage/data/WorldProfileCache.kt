@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.storage.data
+package com.vrcn.app.storage.data
 
-import io.github.vrcmteam.vrcm.network.api.files.data.PlatformFileSize
-import io.github.vrcmteam.vrcm.network.api.files.data.PlatformType
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
+import com.vrcn.app.network.api.files.data.PlatformFileSize
+import com.vrcn.app.network.api.files.data.PlatformType
+import com.vrcn.app.network.api.worlds.data.WorldData
 import kotlinx.serialization.Serializable
 
 @Serializable

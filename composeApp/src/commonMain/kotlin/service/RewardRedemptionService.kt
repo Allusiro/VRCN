@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.network.api.inventory.InventoryApi
-import io.github.vrcmteam.vrcm.network.api.inventory.data.RewardRedemptionResult
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.network.api.inventory.InventoryApi
+import com.vrcn.app.network.api.inventory.data.RewardRedemptionResult
 
 internal data class AuthenticatedRewardRedemptionResponse(
     val result: Result<List<RewardRedemptionResult>>,

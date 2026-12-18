@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.network.api.prints
+package com.vrcn.app.network.api.prints
 
-import io.github.vrcmteam.vrcm.network.api.attributes.PRINTS_API_PREFIX
-import io.github.vrcmteam.vrcm.network.api.prints.data.PrintData
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.network.api.attributes.PRINTS_API_PREFIX
+import com.vrcn.app.network.api.prints.data.PrintData
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.client.request.forms.*

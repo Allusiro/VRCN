@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import androidx.room.Room
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
-import io.github.vrcmteam.vrcm.service.FriendActivityEventType
+import com.vrcn.app.service.FriendActivityEventType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -13,11 +13,11 @@ import kotlin.io.path.absolutePathString
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class VrcmDatabaseMigrationTest {
+class VrcnDatabaseMigrationTest {
     @Test
     fun migrationFrom4To5PreservesEventsAndReplacesTimelineIndexes() = runTest {
-        val directory = Files.createTempDirectory("vrcm-migration-")
-        val databaseFile = directory.resolve("vrcm.db")
+        val directory = Files.createTempDirectory("vrcn-migration-")
+        val databaseFile = directory.resolve("vrcn.db")
         val expectedEvent = FriendActivityEventEntity(
             id = 7L,
             ownerUserId = "usr_owner",
@@ -36,7 +36,7 @@ class VrcmDatabaseMigrationTest {
         try {
             createVersion4Database(databaseFile.absolutePathString(), expectedEvent)
 
-            val database = Room.databaseBuilder<VrcmDatabase>(name = databaseFile.absolutePathString())
+            val database = Room.databaseBuilder<VrcnDatabase>(name = databaseFile.absolutePathString())
                 .setDriver(BundledSQLiteDriver())
                 .setQueryCoroutineContext(Dispatchers.IO)
                 .build()

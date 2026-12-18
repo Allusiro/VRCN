@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.storage.data
+package com.vrcn.app.storage.data
 
 import kotlinx.serialization.Serializable
 

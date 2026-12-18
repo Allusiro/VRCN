@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.scan
+package com.vrcn.app.presentation.screens.scan
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -15,7 +15,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
-import io.github.vrcmteam.vrcm.presentation.extensions.findActivity
+import com.vrcn.app.presentation.extensions.findActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner

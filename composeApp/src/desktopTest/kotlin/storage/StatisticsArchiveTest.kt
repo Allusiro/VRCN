@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import androidx.room.Room
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
-import io.github.vrcmteam.vrcm.service.FriendActivityAccessType
-import io.github.vrcmteam.vrcm.service.FriendActivityBatch
-import io.github.vrcmteam.vrcm.service.FriendActivityEventType
-import io.github.vrcmteam.vrcm.service.FriendMeetingChange
+import com.vrcn.app.service.FriendActivityAccessType
+import com.vrcn.app.service.FriendActivityBatch
+import com.vrcn.app.service.FriendActivityEventType
+import com.vrcn.app.service.FriendMeetingChange
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
 import java.nio.file.Files
@@ -127,7 +127,7 @@ class StatisticsArchiveTest {
                 archive.write(path, snapshot())
                 assertEquals(StatisticsTransferFailure.WrongAccount,
                     assertFailsWith<StatisticsTransferException> { archive.read(path, "usr_other") }.failure)
-                driver.open(path).use { it.execSQL("UPDATE vrcm_statistics SET version = 999") }
+                driver.open(path).use { it.execSQL("UPDATE vrcn_statistics SET version = 999") }
                 assertEquals(StatisticsTransferFailure.UnsupportedVersion,
                     assertFailsWith<StatisticsTransferException> { archive.read(path, OWNER) }.failure)
             }
@@ -228,8 +228,8 @@ class StatisticsArchiveTest {
         withFile { input ->
             createVrcxDatabase(input)
             driver.open(input).use { db ->
-                db.execSQL("CREATE TABLE vrcm_statistics (owner_user_id TEXT PRIMARY KEY, version INTEGER, payload TEXT)")
-                db.execSQL("INSERT INTO vrcm_statistics VALUES ('usr_other', 999, '{}')")
+                db.execSQL("CREATE TABLE vrcn_statistics (owner_user_id TEXT PRIMARY KEY, version INTEGER, payload TEXT)")
+                db.execSQL("INSERT INTO vrcn_statistics VALUES ('usr_other', 999, '{}')")
             }
             assertEquals(1_800_000L, archive.read(input, OWNER).summaries.single().togetherDurationMillis)
         }
@@ -313,14 +313,14 @@ class StatisticsArchiveTest {
         }
     }
 
-    private suspend fun withDatabase(block: suspend (VrcmDatabase) -> Unit) {
-        val database = Room.inMemoryDatabaseBuilder<VrcmDatabase>().setDriver(driver)
+    private suspend fun withDatabase(block: suspend (VrcnDatabase) -> Unit) {
+        val database = Room.inMemoryDatabaseBuilder<VrcnDatabase>().setDriver(driver)
             .setQueryCoroutineContext(Dispatchers.IO).build()
         try { block(database) } finally { database.close() }
     }
 
     private inline fun withFile(block: (String) -> Unit) {
-        val directory = Files.createTempDirectory("vrcm-statistics-test-")
+        val directory = Files.createTempDirectory("vrcn-statistics-test-")
         try { block(directory.resolve("statistics.sqlite3").toString()) }
         finally { directory.toFile().deleteRecursively() }
     }

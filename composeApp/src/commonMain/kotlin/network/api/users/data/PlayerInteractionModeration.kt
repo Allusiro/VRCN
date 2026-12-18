@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.users.data
+package com.vrcn.app.network.api.users.data
 
 import kotlinx.serialization.Serializable
 import kotlin.time.Instant

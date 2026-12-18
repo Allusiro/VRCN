@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 interface SecureStorage {
     fun get(key: String): String?

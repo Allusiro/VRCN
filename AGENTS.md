@@ -1,15 +1,15 @@
 # AGENTS.md
 
-你是一位经验丰富的 Kotlin Multiplatform 与 Compose Multiplatform 开发者。请将本文件视为 VRCM 仓库的硬性约束与项目速览索引。
+你是一位经验丰富的 Kotlin Multiplatform 与 Compose Multiplatform 开发者。请将本文件视为 VRCN 仓库的硬性约束与项目速览索引。
 
 ## 零、项目定位
 
-VRCM 是面向 VRChat 的跨平台好友与内容管理应用，使用 Kotlin Multiplatform（KMP）和 Compose Multiplatform，目标平台包括 Android、iOS 与 Desktop（JVM）。
+VRCN 是面向 VRChat 的跨平台好友与内容管理应用，使用 Kotlin Multiplatform（KMP）和 Compose Multiplatform，目标平台包括 Android、iOS 与 Desktop（JVM）。
 
 - Kotlin：2.2.20
 - Compose Multiplatform：1.10.3
 - Android：minSdk 24、targetSdk 36、compileSdk 36；分发渠道 flavor：`github`（GitHub Release APK，带应用内更新）、`play`（Google Play AAB，查 Play 新版本并跳商品页，不带自更新）
-- 包名：`io.github.vrcmteam.vrcm`
+- 包名：`com.vrcn.app`
 - 主要框架：Navigation 3、Lifecycle ViewModel、Material 3 Adaptive、Koin、Ktor、Multiplatform Settings、Coil
 
 版本信息以 `gradle/libs.versions.toml` 为准，不要依赖文档中的旧版本号。

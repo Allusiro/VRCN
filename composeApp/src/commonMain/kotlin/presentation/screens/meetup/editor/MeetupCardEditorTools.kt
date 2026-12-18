@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup.editor
+package com.vrcn.app.presentation.screens.meetup.editor
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -32,37 +32,37 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppDivider
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppFilterChip
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSegment
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSegmentedRow
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppShapes
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSlider
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSurface
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTab
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTabRow
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTextField
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppToggle
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.MeetupCardUiState
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.MeetupEditorError
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.meetupCardLinkLabel
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.presentation.supports.WebIcons
-import io.github.vrcmteam.vrcm.service.meetup.MeetupPhotoTarget
-import io.github.vrcmteam.vrcm.storage.meetup.MEETUP_QR_MAX_CODES
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardTemplate
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupGroupDisplayStyle
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupOrientation
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupQrLinkType
-import io.github.vrcmteam.vrcm.storage.meetup.editableMeetupQrLinkTypes
-import io.github.vrcmteam.vrcm.storage.meetup.resolvedQrLinkTypes
-import io.github.vrcmteam.vrcm.storage.meetup.resolvedQrProfileLinks
-import io.github.vrcmteam.vrcm.storage.meetup.resolvedGroupDisplayStyle
-import io.github.vrcmteam.vrcm.storage.meetup.templateFor
+import com.vrcn.app.presentation.designsystem.AppDivider
+import com.vrcn.app.presentation.designsystem.AppFilterChip
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppSegment
+import com.vrcn.app.presentation.designsystem.AppSegmentedRow
+import com.vrcn.app.presentation.designsystem.AppShapes
+import com.vrcn.app.presentation.designsystem.AppSlider
+import com.vrcn.app.presentation.designsystem.AppSurface
+import com.vrcn.app.presentation.designsystem.AppTab
+import com.vrcn.app.presentation.designsystem.AppTabRow
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTextField
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.designsystem.AppToggle
+import com.vrcn.app.presentation.screens.meetup.MeetupCardUiState
+import com.vrcn.app.presentation.screens.meetup.MeetupEditorError
+import com.vrcn.app.presentation.screens.meetup.meetupCardLinkLabel
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.presentation.supports.WebIcons
+import com.vrcn.app.service.meetup.MeetupPhotoTarget
+import com.vrcn.app.storage.meetup.MEETUP_QR_MAX_CODES
+import com.vrcn.app.storage.meetup.MeetupCardTemplate
+import com.vrcn.app.storage.meetup.MeetupGroupDisplayStyle
+import com.vrcn.app.storage.meetup.MeetupOrientation
+import com.vrcn.app.storage.meetup.MeetupQrLinkType
+import com.vrcn.app.storage.meetup.editableMeetupQrLinkTypes
+import com.vrcn.app.storage.meetup.resolvedQrLinkTypes
+import com.vrcn.app.storage.meetup.resolvedQrProfileLinks
+import com.vrcn.app.storage.meetup.resolvedGroupDisplayStyle
+import com.vrcn.app.storage.meetup.templateFor
 
 /** 编辑器工具区回调集合；均为幂等操作，由 ViewModel 决定持久化时机。 */
 internal class MeetupEditorActions(
@@ -410,7 +410,7 @@ private fun ContentTools(state: MeetupCardUiState, actions: MeetupEditorActions)
                             AppText(
                                 text = when (linkType) {
                                     MeetupQrLinkType.VrchatWeb -> strings.meetupCardQrLinkVrchat
-                                    MeetupQrLinkType.VrcmDeepLink -> strings.meetupCardQrLinkVrchat
+                                    MeetupQrLinkType.VrcnDeepLink -> strings.meetupCardQrLinkVrchat
                                 },
                             )
                         },

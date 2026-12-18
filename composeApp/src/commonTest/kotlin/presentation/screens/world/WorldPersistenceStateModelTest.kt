@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.presentation.screens.world
+package com.vrcn.app.presentation.screens.world
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.AuthenticatedAccount
-import io.github.vrcmteam.vrcm.service.SessionBoundResponse
-import io.github.vrcmteam.vrcm.service.data.AccountDto
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AuthenticatedAccount
+import com.vrcn.app.service.SessionBoundResponse
+import com.vrcn.app.service.data.AccountDto
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow

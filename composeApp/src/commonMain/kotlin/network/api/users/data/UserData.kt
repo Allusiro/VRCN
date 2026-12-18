@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.network.api.users.data
+package com.vrcn.app.network.api.users.data
 
-import io.github.vrcmteam.vrcm.network.api.attributes.*
-import io.github.vrcmteam.vrcm.network.api.auth.data.CurrentUserData
-import io.github.vrcmteam.vrcm.network.api.profile.data.ProfileAppearanceData
+import com.vrcn.app.network.api.attributes.*
+import com.vrcn.app.network.api.auth.data.CurrentUserData
+import com.vrcn.app.network.api.profile.data.ProfileAppearanceData
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

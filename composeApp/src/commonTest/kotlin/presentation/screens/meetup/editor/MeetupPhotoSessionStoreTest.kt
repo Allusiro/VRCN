@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup.editor
+package com.vrcn.app.presentation.screens.meetup.editor
 
 import androidx.compose.ui.graphics.ImageBitmap
-import io.github.vrcmteam.vrcm.service.meetup.MeetupPhotoCandidate
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCrop
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupOrientation
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupPhotoSource
+import com.vrcn.app.service.meetup.MeetupPhotoCandidate
+import com.vrcn.app.storage.meetup.MeetupCrop
+import com.vrcn.app.storage.meetup.MeetupOrientation
+import com.vrcn.app.storage.meetup.MeetupPhotoSource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

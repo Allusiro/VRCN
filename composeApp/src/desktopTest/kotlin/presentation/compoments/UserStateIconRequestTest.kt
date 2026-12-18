@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
@@ -11,7 +11,7 @@ import coil3.intercept.Interceptor
 import coil3.memory.MemoryCache
 import coil3.request.ErrorResult
 import coil3.request.ImageRequest
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.designsystem.AppTheme
 import org.koin.compose.KoinApplication
 import org.koin.dsl.module
 import java.util.concurrent.CopyOnWriteArrayList

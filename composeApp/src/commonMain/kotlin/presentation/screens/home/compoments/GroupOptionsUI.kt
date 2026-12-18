@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.compoments
+package com.vrcn.app.presentation.screens.home.compoments
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,13 +11,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteType
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteData
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteGroupData
-import io.github.vrcmteam.vrcm.presentation.compoments.ATooltipBox
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.service.FavoriteService
+import com.vrcn.app.network.api.attributes.FavoriteType
+import com.vrcn.app.network.api.favorite.data.FavoriteData
+import com.vrcn.app.network.api.favorite.data.FavoriteGroupData
+import com.vrcn.app.presentation.compoments.ATooltipBox
+import com.vrcn.app.presentation.designsystem.*
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.service.FavoriteService
 import org.koin.compose.koinInject
 
 /**

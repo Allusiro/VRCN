@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.network.api.attributes
+package com.vrcn.app.network.api.attributes
 
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
+import com.vrcn.app.network.supports.VRCApiException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

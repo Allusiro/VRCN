@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import android.Manifest
 import android.content.Context
@@ -8,7 +8,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
-import io.github.vrcmteam.vrcm.service.FriendActivityForegroundService
+import com.vrcn.app.service.FriendActivityForegroundService
 import org.koin.core.logger.Logger
 
 class AndroidAppPlatform(val context: Context, private val logger: Logger) : AppPlatform {

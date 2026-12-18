@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.notification.data
+package com.vrcn.app.network.api.notification.data
 
 import kotlinx.serialization.Serializable
 

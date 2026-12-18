@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.presentation.screens.user
+package com.vrcn.app.presentation.screens.user
 
 import androidx.compose.runtime.mutableStateMapOf
-import io.github.vrcmteam.vrcm.network.api.attributes.LocationType
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.FriendLocation
+import com.vrcn.app.network.api.attributes.LocationType
+import com.vrcn.app.presentation.screens.home.data.FriendLocation
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collect
@@ -65,7 +65,7 @@ class UserProfileFriendLocationTest {
     )
 
     private fun mutableStateOfFriend() = androidx.compose.runtime.mutableStateOf(
-        io.github.vrcmteam.vrcm.network.api.friends.date.FriendData(
+        com.vrcn.app.network.api.friends.date.FriendData(
             bio = null,
             currentAvatarImageUrl = "",
             currentAvatarThumbnailImageUrl = "",
@@ -79,7 +79,7 @@ class UserProfileFriendLocationTest {
             lastPlatform = "standalonewindows",
             location = LocationType.Instance.value,
             profilePicOverride = "",
-            status = io.github.vrcmteam.vrcm.network.api.attributes.UserStatus.Active,
+            status = com.vrcn.app.network.api.attributes.UserStatus.Active,
             statusDescription = "",
             userIcon = "",
             pronouns = null,

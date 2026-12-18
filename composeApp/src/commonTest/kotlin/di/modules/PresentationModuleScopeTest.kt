@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.di.modules
+package com.vrcn.app.di.modules
 
-import io.github.vrcmteam.vrcm.presentation.settings.SettingsModel
+import com.vrcn.app.presentation.settings.SettingsModel
 import org.koin.core.annotation.KoinInternalApi
 import org.koin.core.definition.Kind
 import kotlin.test.Test

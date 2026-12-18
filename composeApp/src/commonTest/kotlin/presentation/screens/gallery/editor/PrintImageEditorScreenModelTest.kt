@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery.editor
+package com.vrcn.app.presentation.screens.gallery.editor
 
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageBitmapConfig
@@ -6,12 +6,12 @@ import androidx.compose.ui.graphics.colorspace.ColorSpace
 import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelStore
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.network.api.files.data.FileTagType
-import io.github.vrcmteam.vrcm.network.api.prints.data.PrintData
-import io.github.vrcmteam.vrcm.service.PrintUploader
-import io.github.vrcmteam.vrcm.service.PrintUploadFailure
-import io.github.vrcmteam.vrcm.testing.MainDispatcherTest
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.network.api.files.data.FileTagType
+import com.vrcn.app.network.api.prints.data.PrintData
+import com.vrcn.app.service.PrintUploader
+import com.vrcn.app.service.PrintUploadFailure
+import com.vrcn.app.testing.MainDispatcherTest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher

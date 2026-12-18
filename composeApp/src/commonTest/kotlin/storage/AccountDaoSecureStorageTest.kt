@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import com.russhwolf.settings.MapSettings
-import io.github.vrcmteam.vrcm.service.data.AccountDto
-import io.github.vrcmteam.vrcm.storage.DaoKeys.Account.AUTH_KEY
-import io.github.vrcmteam.vrcm.storage.DaoKeys.Account.PASSWORD_KEY
-import io.github.vrcmteam.vrcm.storage.DaoKeys.Account.TWO_FACTOR_AUTH_KEY
+import com.vrcn.app.service.data.AccountDto
+import com.vrcn.app.storage.DaoKeys.Account.AUTH_KEY
+import com.vrcn.app.storage.DaoKeys.Account.PASSWORD_KEY
+import com.vrcn.app.storage.DaoKeys.Account.TWO_FACTOR_AUTH_KEY
 import io.ktor.util.encodeBase64
 import kotlin.test.Test
 import kotlin.test.assertEquals

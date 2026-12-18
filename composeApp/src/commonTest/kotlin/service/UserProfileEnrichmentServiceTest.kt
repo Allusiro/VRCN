@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.network.api.attributes.AgeVerificationStatus
-import io.github.vrcmteam.vrcm.network.api.attributes.FriendRequestStatus
-import io.github.vrcmteam.vrcm.network.api.attributes.UserState
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.users.data.UserData
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.network.api.attributes.AgeVerificationStatus
+import com.vrcn.app.network.api.attributes.FriendRequestStatus
+import com.vrcn.app.network.api.attributes.UserState
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.users.data.UserData
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async

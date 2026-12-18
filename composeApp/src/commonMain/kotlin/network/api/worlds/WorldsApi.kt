@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm.network.api.worlds
+package com.vrcn.app.network.api.worlds
 
-import io.github.vrcmteam.vrcm.core.extensions.fetchDataList
-import io.github.vrcmteam.vrcm.network.api.attributes.WORLDS_API_PREFIX
-import io.github.vrcmteam.vrcm.network.api.instances.data.InstanceData
-import io.github.vrcmteam.vrcm.network.api.worlds.data.FavoritedWorld
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldPublishStatus
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldUpdateData
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.core.extensions.fetchDataList
+import com.vrcn.app.network.api.attributes.WORLDS_API_PREFIX
+import com.vrcn.app.network.api.instances.data.InstanceData
+import com.vrcn.app.network.api.worlds.data.FavoritedWorld
+import com.vrcn.app.network.api.worlds.data.WorldData
+import com.vrcn.app.network.api.worlds.data.WorldPublishStatus
+import com.vrcn.app.network.api.worlds.data.WorldUpdateData
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.http.*

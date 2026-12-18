@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
-import io.github.vrcmteam.vrcm.service.OfficialLinkRequest
-import io.github.vrcmteam.vrcm.service.OfficialLinkTarget
-import io.github.vrcmteam.vrcm.service.parseOfficialId
-import io.github.vrcmteam.vrcm.service.parseOfficialLink
+import com.vrcn.app.service.OfficialLinkRequest
+import com.vrcn.app.service.OfficialLinkTarget
+import com.vrcn.app.service.parseOfficialId
+import com.vrcn.app.service.parseOfficialLink
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job

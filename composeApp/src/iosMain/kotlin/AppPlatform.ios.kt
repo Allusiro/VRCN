@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 import platform.Foundation.NSBundle
 import platform.Foundation.NSLocale
 import platform.Foundation.NSLocaleCountryCode
@@ -10,10 +10,10 @@ class IosAppPlatform: AppPlatform {
     override val version: String = UIDevice.currentDevice.systemVersion
     override val type: AppPlatformType = AppPlatformType.Ios
 
-    // 分发渠道由构建设置 VRCM_DISTRIBUTION_CHANNEL 写入 Info.plist：只有 GitHub Release 的 IPA 是 "GitHub"，
+    // 分发渠道由构建设置 VRCN_DISTRIBUTION_CHANNEL 写入 Info.plist：只有 GitHub Release 的 IPA 是 "GitHub"，
     // App Store / TestFlight 版按商店规则来。
     private val isGitHubRelease =
-        NSBundle.mainBundle.objectForInfoDictionaryKey("VRCMDistributionChannel") as? String == "GitHub"
+        NSBundle.mainBundle.objectForInfoDictionaryKey("VRCNDistributionChannel") as? String == "GitHub"
 
     // GitHub 版查询 GitHub 新版本；商店版查询商店上架版本，更新只能跳转 App Store，不能引导用户去商店外安装。
     override val updateSource: AppUpdateSource?

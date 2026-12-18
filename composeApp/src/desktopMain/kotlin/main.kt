@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -28,16 +28,16 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
-import io.github.vrcmteam.vrcm.core.shared.AppConst.APP_NAME
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.di.commonModules
-import io.github.vrcmteam.vrcm.di.modules.platformModule
-import io.github.vrcmteam.vrcm.presentation.compoments.DesktopWindowTitleBar
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
+import com.vrcn.app.core.shared.AppConst.APP_NAME
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.di.commonModules
+import com.vrcn.app.di.modules.platformModule
+import com.vrcn.app.presentation.compoments.DesktopWindowTitleBar
+import com.vrcn.app.presentation.designsystem.AppText
 import org.jetbrains.compose.resources.painterResource
 import org.koin.core.context.startKoin
-import vrcm.composeapp.generated.resources.Res
-import vrcm.composeapp.generated.resources.logo
+import vrcn.composeapp.generated.resources.Res
+import vrcn.composeapp.generated.resources.logo
 import java.awt.Dimension
 
 fun main() = run {

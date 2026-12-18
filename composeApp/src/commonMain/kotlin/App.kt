@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
@@ -22,54 +22,54 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.scene.Scene
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.presentation.animations.AuthAnimeToHomeTransition
-import io.github.vrcmteam.vrcm.presentation.animations.HomeToAuthAnimeTransition
-import io.github.vrcmteam.vrcm.presentation.animations.fadeScreenTransition
-import io.github.vrcmteam.vrcm.presentation.animations.slideScreenTransition
-import io.github.vrcmteam.vrcm.presentation.animations.SlideOrientation
-import io.github.vrcmteam.vrcm.presentation.compoments.SharedTransitionDialog
-import io.github.vrcmteam.vrcm.presentation.compoments.SharedTransitionScreen
-import io.github.vrcmteam.vrcm.presentation.compoments.SnackBarToastBox
-import io.github.vrcmteam.vrcm.presentation.compoments.OfficialLinkPrompt
-import io.github.vrcmteam.vrcm.presentation.compoments.NotificationLaunchHandler
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppOverlayHost
-import io.github.vrcmteam.vrcm.presentation.designsystem.LocalAppOverlayBackHandler
-import io.github.vrcmteam.vrcm.presentation.extensions.isTransitioning
-import io.github.vrcmteam.vrcm.presentation.extensions.isTransitioningFromTo
-import io.github.vrcmteam.vrcm.presentation.extensions.isTransitioningOn
-import io.github.vrcmteam.vrcm.presentation.navigation.BackNavigationPolicy
-import io.github.vrcmteam.vrcm.presentation.navigation.AppNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.AppRoute
-import io.github.vrcmteam.vrcm.presentation.navigation.HandleBackNavigation
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalBackNavigationPolicy
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.rememberAppNavigator
-import io.github.vrcmteam.vrcm.presentation.adaptive.LocalAppContentSize
-import io.github.vrcmteam.vrcm.presentation.adaptive.LocalAppWindowWidthClass
-import io.github.vrcmteam.vrcm.presentation.adaptive.appWindowWidthClass
-import io.github.vrcmteam.vrcm.presentation.screens.auth.AuthAnimeScreen
-import io.github.vrcmteam.vrcm.presentation.screens.auth.StartupAnimeScreen
-import io.github.vrcmteam.vrcm.presentation.screens.auth.VersionDialog
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GalleryScreen
-import io.github.vrcmteam.vrcm.presentation.screens.group.GroupProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.home.HomeScreen
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.MeetupCardDisplayRoute
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.MeetupCardEditorRoute
-import io.github.vrcmteam.vrcm.presentation.screens.user.UserProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.home.pager.FriendLocationPagerModel
-import io.github.vrcmteam.vrcm.presentation.settings.LocalSettingsState
-import io.github.vrcmteam.vrcm.presentation.settings.SettingsProvider
-import io.github.vrcmteam.vrcm.network.websocket.WebSocketApi
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.user.CardListDetailScreen
-import io.github.vrcmteam.vrcm.presentation.screens.user.MutualFriendsScreen
-import io.github.vrcmteam.vrcm.service.FriendActivityService
-import io.github.vrcmteam.vrcm.presentation.screens.scan.ScanLaunchHandler
-import io.github.vrcmteam.vrcm.service.ScanLaunchInbox
-import io.github.vrcmteam.vrcm.service.OfficialLinkInbox
-import io.github.vrcmteam.vrcm.service.NotificationLaunchInbox
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.presentation.animations.AuthAnimeToHomeTransition
+import com.vrcn.app.presentation.animations.HomeToAuthAnimeTransition
+import com.vrcn.app.presentation.animations.fadeScreenTransition
+import com.vrcn.app.presentation.animations.slideScreenTransition
+import com.vrcn.app.presentation.animations.SlideOrientation
+import com.vrcn.app.presentation.compoments.SharedTransitionDialog
+import com.vrcn.app.presentation.compoments.SharedTransitionScreen
+import com.vrcn.app.presentation.compoments.SnackBarToastBox
+import com.vrcn.app.presentation.compoments.OfficialLinkPrompt
+import com.vrcn.app.presentation.compoments.NotificationLaunchHandler
+import com.vrcn.app.presentation.designsystem.AppOverlayHost
+import com.vrcn.app.presentation.designsystem.LocalAppOverlayBackHandler
+import com.vrcn.app.presentation.extensions.isTransitioning
+import com.vrcn.app.presentation.extensions.isTransitioningFromTo
+import com.vrcn.app.presentation.extensions.isTransitioningOn
+import com.vrcn.app.presentation.navigation.BackNavigationPolicy
+import com.vrcn.app.presentation.navigation.AppNavigator
+import com.vrcn.app.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.navigation.HandleBackNavigation
+import com.vrcn.app.presentation.navigation.LocalBackNavigationPolicy
+import com.vrcn.app.presentation.navigation.LocalNavigator
+import com.vrcn.app.presentation.navigation.rememberAppNavigator
+import com.vrcn.app.presentation.adaptive.LocalAppContentSize
+import com.vrcn.app.presentation.adaptive.LocalAppWindowWidthClass
+import com.vrcn.app.presentation.adaptive.appWindowWidthClass
+import com.vrcn.app.presentation.screens.auth.AuthAnimeScreen
+import com.vrcn.app.presentation.screens.auth.StartupAnimeScreen
+import com.vrcn.app.presentation.screens.auth.VersionDialog
+import com.vrcn.app.presentation.screens.gallery.GalleryScreen
+import com.vrcn.app.presentation.screens.group.GroupProfileScreen
+import com.vrcn.app.presentation.screens.home.HomeScreen
+import com.vrcn.app.presentation.screens.meetup.MeetupCardDisplayRoute
+import com.vrcn.app.presentation.screens.meetup.MeetupCardEditorRoute
+import com.vrcn.app.presentation.screens.user.UserProfileScreen
+import com.vrcn.app.presentation.screens.world.WorldProfileScreen
+import com.vrcn.app.presentation.screens.home.pager.FriendLocationPagerModel
+import com.vrcn.app.presentation.settings.LocalSettingsState
+import com.vrcn.app.presentation.settings.SettingsProvider
+import com.vrcn.app.network.websocket.WebSocketApi
+import com.vrcn.app.presentation.screens.avatar.AvatarProfileScreen
+import com.vrcn.app.presentation.screens.user.CardListDetailScreen
+import com.vrcn.app.presentation.screens.user.MutualFriendsScreen
+import com.vrcn.app.service.FriendActivityService
+import com.vrcn.app.presentation.screens.scan.ScanLaunchHandler
+import com.vrcn.app.service.ScanLaunchInbox
+import com.vrcn.app.service.OfficialLinkInbox
+import com.vrcn.app.service.NotificationLaunchInbox
 import org.koin.compose.KoinContext
 import org.koin.compose.koinInject
 
@@ -99,6 +99,10 @@ fun App(
             val backgroundMonitoringEnabled = rememberUpdatedState(
                 LocalSettingsState.current.value.backgroundFriendMonitoringEnabled
             )
+            val heartbeatService = koinInject<com.vrcn.app.service.HeartbeatService>()
+            LaunchedEffect(Unit) {
+                heartbeatService.pingOnce()
+            }
             LaunchedEffect(friendActivityService) {
                 friendActivityService.onAppResumed()
             }

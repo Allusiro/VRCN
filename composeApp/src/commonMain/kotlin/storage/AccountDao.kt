@@ -1,14 +1,14 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import com.russhwolf.settings.Settings
 import com.russhwolf.settings.set
-import io.github.vrcmteam.vrcm.service.data.AccountDto
-import io.github.vrcmteam.vrcm.storage.DaoKeys.Account.AUTH_KEY
-import io.github.vrcmteam.vrcm.storage.DaoKeys.Account.ICON_URL_KEY
-import io.github.vrcmteam.vrcm.storage.DaoKeys.Account.PASSWORD_KEY
-import io.github.vrcmteam.vrcm.storage.DaoKeys.Account.TWO_FACTOR_AUTH_KEY
-import io.github.vrcmteam.vrcm.storage.DaoKeys.Account.USERNAME_KEY
-import io.github.vrcmteam.vrcm.storage.DaoKeys.CURRENT_KEY
+import com.vrcn.app.service.data.AccountDto
+import com.vrcn.app.storage.DaoKeys.Account.AUTH_KEY
+import com.vrcn.app.storage.DaoKeys.Account.ICON_URL_KEY
+import com.vrcn.app.storage.DaoKeys.Account.PASSWORD_KEY
+import com.vrcn.app.storage.DaoKeys.Account.TWO_FACTOR_AUTH_KEY
+import com.vrcn.app.storage.DaoKeys.Account.USERNAME_KEY
+import com.vrcn.app.storage.DaoKeys.CURRENT_KEY
 import io.ktor.util.*
 import okio.ByteString.Companion.decodeBase64
 

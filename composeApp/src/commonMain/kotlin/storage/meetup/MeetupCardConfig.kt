@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.storage.meetup
+package com.vrcn.app.storage.meetup
 
 import kotlinx.serialization.Serializable
 
@@ -50,11 +50,11 @@ enum class MeetupOrientation {
     Landscape,
 }
 
-/** 二维码链接类型；旧的 VRCM 直达值只用于读取已有配置。 */
+/** 二维码链接类型；旧的 VRCN 直达值只用于读取已有配置。 */
 @Serializable
 enum class MeetupQrLinkType {
     VrchatWeb,
-    VrcmDeepLink,
+    VrcnDeepLink,
 }
 
 /** 编辑器允许新增的二维码类型，不包含仅用于反序列化的兼容值。 */
@@ -202,7 +202,7 @@ fun MeetupCardConfig.resolvedQrLinkTypes(): List<MeetupQrLinkType> {
         .map { type ->
             when (type) {
                 MeetupQrLinkType.VrchatWeb,
-                MeetupQrLinkType.VrcmDeepLink,
+                MeetupQrLinkType.VrcnDeepLink,
                 -> MeetupQrLinkType.VrchatWeb
             }
         }

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,7 +37,7 @@ class StatisticsArchiveAndroidTest {
             val archive = StatisticsArchive(driver)
             archive.write(file.absolutePath, original)
             driver.open(file.absolutePath).use { db ->
-                db.prepare("SELECT length(CAST(payload AS BLOB)) FROM vrcm_statistics").use { query ->
+                db.prepare("SELECT length(CAST(payload AS BLOB)) FROM vrcn_statistics").use { query ->
                     assertTrue(query.step())
                     assertTrue(query.getLong(0) > 2 * 1024 * 1024)
                 }

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
@@ -15,7 +15,7 @@ class AndroidSecureStorage(
     name: String,
 ) : SecureStorage {
     private val preferences = context.getSharedPreferences("$name.secure", Context.MODE_PRIVATE)
-    private val keyAlias = "io.github.vrcmteam.vrcm.$name"
+    private val keyAlias = "com.vrcn.app.$name"
 
     override fun get(key: String): String? = preferences.getString(key, null)?.let(::decrypt)
 

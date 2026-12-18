@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup.animation
+package com.vrcn.app.presentation.screens.meetup.animation
 
 import androidx.compose.foundation.Image
 import androidx.compose.runtime.Composable
@@ -19,9 +19,9 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import coil3.ImageLoader
 import coil3.compose.AsyncImage
-import io.github.vrcmteam.vrcm.service.meetup.DecorationRenderMode
-import io.github.vrcmteam.vrcm.service.meetup.ResolvedDecoration
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardAssetStore
+import com.vrcn.app.service.meetup.DecorationRenderMode
+import com.vrcn.app.service.meetup.ResolvedDecoration
+import com.vrcn.app.storage.meetup.MeetupCardAssetStore
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.CancellationException

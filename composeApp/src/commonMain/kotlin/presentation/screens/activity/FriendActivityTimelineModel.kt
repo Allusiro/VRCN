@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.presentation.screens.activity
+package com.vrcn.app.presentation.screens.activity
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.service.FriendActivityEvent
-import io.github.vrcmteam.vrcm.service.FriendActivityEventType
-import io.github.vrcmteam.vrcm.service.FriendActivityService
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.service.FriendActivityEvent
+import com.vrcn.app.service.FriendActivityEventType
+import com.vrcn.app.service.FriendActivityService
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow

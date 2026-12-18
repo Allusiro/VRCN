@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.service.data
+package com.vrcn.app.service.data
 
 
 data class AccountDto(

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.service.data
+package com.vrcn.app.service.data
 
 data class VersionDto(
     /** 新版本的标识，"不再提示此版本"按它记：GitHub / App Store 是版本号，Google Play 是 versionCode。 */

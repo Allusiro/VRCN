@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.attributes
+package com.vrcn.app.network.api.attributes
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

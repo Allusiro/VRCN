@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.world.data
+package com.vrcn.app.presentation.screens.world.data
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize

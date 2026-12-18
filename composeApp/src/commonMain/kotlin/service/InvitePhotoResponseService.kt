@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.network.api.files.FileApi
-import io.github.vrcmteam.vrcm.network.api.invite.InviteApi
-import io.github.vrcmteam.vrcm.service.meetup.MeetupRemoteBytesLoader
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.network.api.files.FileApi
+import com.vrcn.app.network.api.invite.InviteApi
+import com.vrcn.app.service.meetup.MeetupRemoteBytesLoader
 
 internal sealed interface InvitePhotoSessionResult<out T> {
     data class Completed<T>(

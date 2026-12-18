@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.attributes.VRChatResponse
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.network.api.users.isBoopCooldown
-import io.github.vrcmteam.vrcm.network.api.users.isBoopDisabled
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.attributes.VRChatResponse
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.network.api.users.isBoopCooldown
+import com.vrcn.app.network.api.users.isBoopDisabled
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 

@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.network.api.economy
+package com.vrcn.app.network.api.economy
 
-import io.github.vrcmteam.vrcm.network.api.economy.data.CreditsBalanceData
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.network.api.economy.data.CreditsBalanceData
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 

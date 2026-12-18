@@ -1,38 +1,38 @@
-package io.github.vrcmteam.vrcm.presentation.screens.world
+package com.vrcn.app.presentation.screens.world
 
 import androidx.lifecycle.ViewModelStore
 import com.russhwolf.settings.MapSettings
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.di.supports.PersistentCookiesStorage
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteType
-import io.github.vrcmteam.vrcm.network.api.auth.AuthApi
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteData
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteGroupData
-import io.github.vrcmteam.vrcm.network.api.files.FileApi
-import io.github.vrcmteam.vrcm.network.api.files.data.PlatformType
-import io.github.vrcmteam.vrcm.network.api.groups.GroupsApi
-import io.github.vrcmteam.vrcm.network.api.instances.InstancesApi
-import io.github.vrcmteam.vrcm.network.api.invite.InviteApi
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.network.api.worlds.WorldsApi
-import io.github.vrcmteam.vrcm.presentation.favorites.FavoriteEntrySource
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.WorldProfileVo
-import io.github.vrcmteam.vrcm.service.AuthService
-import io.github.vrcmteam.vrcm.service.HomeWorldService
-import io.github.vrcmteam.vrcm.service.InstanceCreationService
-import io.github.vrcmteam.vrcm.service.NetworkInstanceCreationRequest
-import io.github.vrcmteam.vrcm.service.WorldPlatformService
-import io.github.vrcmteam.vrcm.service.data.AccountDto
-import io.github.vrcmteam.vrcm.storage.AccountCacheManager
-import io.github.vrcmteam.vrcm.storage.AccountDao
-import io.github.vrcmteam.vrcm.storage.InMemoryFriendListCacheStore
-import io.github.vrcmteam.vrcm.storage.InMemorySecureStorage
-import io.github.vrcmteam.vrcm.storage.InMemoryUserProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.WorldProfileCacheStore
-import io.github.vrcmteam.vrcm.storage.data.WorldProfileCache
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardAssetStore
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardConfigDao
-import io.github.vrcmteam.vrcm.testing.MainDispatcherTest
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.di.supports.PersistentCookiesStorage
+import com.vrcn.app.network.api.attributes.FavoriteType
+import com.vrcn.app.network.api.auth.AuthApi
+import com.vrcn.app.network.api.favorite.data.FavoriteData
+import com.vrcn.app.network.api.favorite.data.FavoriteGroupData
+import com.vrcn.app.network.api.files.FileApi
+import com.vrcn.app.network.api.files.data.PlatformType
+import com.vrcn.app.network.api.groups.GroupsApi
+import com.vrcn.app.network.api.instances.InstancesApi
+import com.vrcn.app.network.api.invite.InviteApi
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.network.api.worlds.WorldsApi
+import com.vrcn.app.presentation.favorites.FavoriteEntrySource
+import com.vrcn.app.presentation.screens.world.data.WorldProfileVo
+import com.vrcn.app.service.AuthService
+import com.vrcn.app.service.HomeWorldService
+import com.vrcn.app.service.InstanceCreationService
+import com.vrcn.app.service.NetworkInstanceCreationRequest
+import com.vrcn.app.service.WorldPlatformService
+import com.vrcn.app.service.data.AccountDto
+import com.vrcn.app.storage.AccountCacheManager
+import com.vrcn.app.storage.AccountDao
+import com.vrcn.app.storage.InMemoryFriendListCacheStore
+import com.vrcn.app.storage.InMemorySecureStorage
+import com.vrcn.app.storage.InMemoryUserProfileCacheStore
+import com.vrcn.app.storage.WorldProfileCacheStore
+import com.vrcn.app.storage.data.WorldProfileCache
+import com.vrcn.app.storage.meetup.MeetupCardAssetStore
+import com.vrcn.app.storage.meetup.MeetupCardConfigDao
+import com.vrcn.app.testing.MainDispatcherTest
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope
@@ -313,7 +313,7 @@ class WorldPlatformFileSizesTest : MainDispatcherTest() {
             accountCacheManager = AccountCacheManager(
                 friendListCacheStore = InMemoryFriendListCacheStore(),
                 userProfileCacheStore = InMemoryUserProfileCacheStore(),
-                friendActivityStore = io.github.vrcmteam.vrcm.storage.NoOpFriendActivityCacheStore,
+                friendActivityStore = com.vrcn.app.storage.NoOpFriendActivityCacheStore,
                 meetupCardConfigDao = MeetupCardConfigDao(MapSettings()),
                 meetupCardAssetStore = MeetupCardAssetStore(
                     FakeFileSystem(),

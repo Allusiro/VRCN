@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.di.supports
+package com.vrcn.app.di.supports
 
 import io.ktor.client.plugins.cookies.*
-import io.github.vrcmteam.vrcm.network.api.attributes.VRC_API_HOST
+import com.vrcn.app.network.api.attributes.VRC_API_HOST
 import io.ktor.http.*
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized

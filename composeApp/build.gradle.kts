@@ -148,7 +148,7 @@ android {
             (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName = newApkName
         }
     }
-    namespace = "io.github.vrcmteam.vrcm"
+    namespace = "com.vrcn.app"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     testOptions {
@@ -247,14 +247,14 @@ dependencies {
 
 compose.desktop {
     application {
-        mainClass = "io.github.vrcmteam.vrcm.MainKt"
+        mainClass = "com.vrcn.app.MainKt"
         buildTypes.release.proguard {
             isEnabled.set(false)
         }
 
         nativeDistributions {
             targetFormats(TargetFormat.Exe, TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            // The Windows DSL has no packageName override, so the global name produces VRCM.exe.
+            // The Windows DSL has no packageName override, so the global name produces VRCN.exe.
             // Keep the existing package identifier explicit for macOS and Linux below.
             packageName = libs.versions.app.name.get()
             packageVersion = libs.versions.app.version.get()
@@ -267,10 +267,10 @@ compose.desktop {
                 packageName = libs.versions.app.packageName.get()
             }
             description = "VRChat friend and content manager"
-            vendor = "VRCM Team"
+            vendor = "VRCN Team"
             windows {
-                iconFile.set(project.file("src/desktopMain/resources/VRCM.ico"))
-                menuGroup = "VRCM"
+                iconFile.set(project.file("src/desktopMain/resources/VRCN.ico"))
+                menuGroup = "VRCN"
                 upgradeUuid = "aebfb803-0655-4c7e-8c79-f29e14618397"
             }
         }

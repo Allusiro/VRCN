@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home
+package com.vrcn.app.presentation.screens.home
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.Stable
@@ -7,18 +7,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.auth.data.CurrentUserData
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.network.api.users.data.UpdateUserInfoData
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
-import io.github.vrcmteam.vrcm.presentation.extensions.onApiFailure
-import io.github.vrcmteam.vrcm.presentation.navigation.AppRoute
-import io.github.vrcmteam.vrcm.presentation.screens.favorites.FavoritesTab
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.startRoute
-import io.github.vrcmteam.vrcm.service.AuthService
-import io.github.vrcmteam.vrcm.service.meetup.MeetupCardRepository
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.auth.data.CurrentUserData
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.network.api.users.data.UpdateUserInfoData
+import com.vrcn.app.presentation.compoments.ToastText
+import com.vrcn.app.presentation.extensions.onApiFailure
+import com.vrcn.app.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.screens.favorites.FavoritesTab
+import com.vrcn.app.presentation.screens.meetup.startRoute
+import com.vrcn.app.service.AuthService
+import com.vrcn.app.service.meetup.MeetupCardRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.distinctUntilChanged

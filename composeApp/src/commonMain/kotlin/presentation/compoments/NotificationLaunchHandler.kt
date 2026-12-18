@@ -1,16 +1,16 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import io.github.vrcmteam.vrcm.presentation.navigation.AppNavigator
-import io.github.vrcmteam.vrcm.presentation.screens.home.HomeScreen
-import io.github.vrcmteam.vrcm.presentation.screens.notification.NotificationScreen
-import io.github.vrcmteam.vrcm.presentation.screens.user.UserProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.user.data.UserProfileVo
-import io.github.vrcmteam.vrcm.service.NotificationLaunchDestination
-import io.github.vrcmteam.vrcm.service.NotificationLaunchInbox
+import com.vrcn.app.presentation.navigation.AppNavigator
+import com.vrcn.app.presentation.screens.home.HomeScreen
+import com.vrcn.app.presentation.screens.notification.NotificationScreen
+import com.vrcn.app.presentation.screens.user.UserProfileScreen
+import com.vrcn.app.presentation.screens.user.data.UserProfileVo
+import com.vrcn.app.service.NotificationLaunchDestination
+import com.vrcn.app.service.NotificationLaunchInbox
 
 @Composable
 internal fun NotificationLaunchHandler(

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.LinearEasing
@@ -14,16 +14,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.designsystem.LocalAppColors
-import io.github.vrcmteam.vrcm.presentation.designsystem.LocalContentColor
-import io.github.vrcmteam.vrcm.presentation.designsystem.LocalPopupBackdrop
-import io.github.vrcmteam.vrcm.presentation.designsystem.glassBackdropSource
-import io.github.vrcmteam.vrcm.presentation.designsystem.rememberGlassBackdrop
-import io.github.vrcmteam.vrcm.presentation.extensions.enableIf
-import io.github.vrcmteam.vrcm.presentation.extensions.getInsetPadding
-import io.github.vrcmteam.vrcm.presentation.extensions.simpleClickable
-import io.github.vrcmteam.vrcm.presentation.navigation.HandleBackNavigation
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.designsystem.LocalAppColors
+import com.vrcn.app.presentation.designsystem.LocalContentColor
+import com.vrcn.app.presentation.designsystem.LocalPopupBackdrop
+import com.vrcn.app.presentation.designsystem.glassBackdropSource
+import com.vrcn.app.presentation.designsystem.rememberGlassBackdrop
+import com.vrcn.app.presentation.extensions.enableIf
+import com.vrcn.app.presentation.extensions.getInsetPadding
+import com.vrcn.app.presentation.extensions.simpleClickable
+import com.vrcn.app.presentation.navigation.HandleBackNavigation
 
 // 为了解决安卓序列化问题, 不能写成rememberSaveable
 private val DialogContentMap = mutableMapOf<String, MutableState<SharedDialog?>>()

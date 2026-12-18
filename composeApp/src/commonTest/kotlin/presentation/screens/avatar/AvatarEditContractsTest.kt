@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.presentation.screens.avatar
+package com.vrcn.app.presentation.screens.avatar
 
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarUpdateData
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarStyle
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.data.AvatarProfileVo
+import com.vrcn.app.network.api.avatars.data.AvatarUpdateData
+import com.vrcn.app.network.api.avatars.data.AvatarStyle
+import com.vrcn.app.presentation.screens.avatar.data.AvatarProfileVo
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs

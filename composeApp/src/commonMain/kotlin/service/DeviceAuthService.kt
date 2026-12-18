@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.network.api.auth.AuthApi
-import io.github.vrcmteam.vrcm.network.api.auth.data.DeviceAuthInfoData
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.network.api.auth.AuthApi
+import com.vrcn.app.network.api.auth.data.DeviceAuthInfoData
 import io.ktor.http.URLProtocol
 import io.ktor.http.Url
 

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.attributes
+package com.vrcn.app.network.api.attributes
 
 /**
  * 世界实例访问类型持有属性的抽象

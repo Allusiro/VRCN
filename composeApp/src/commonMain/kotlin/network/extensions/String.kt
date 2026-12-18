@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.extensions
+package com.vrcn.app.network.extensions
 
 fun String.urlEncode(): String = buildString {
     this@urlEncode.forEach { char ->

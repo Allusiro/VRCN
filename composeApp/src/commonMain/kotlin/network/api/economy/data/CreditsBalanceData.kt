@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.economy.data
+package com.vrcn.app.network.api.economy.data
 
 import kotlinx.serialization.Serializable
 

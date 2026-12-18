@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.presentation.screens.settings
+package com.vrcn.app.presentation.screens.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.AuthenticatedAccount
-import io.github.vrcmteam.vrcm.network.api.inventory.data.RewardRedemption
-import io.github.vrcmteam.vrcm.service.AuthenticatedRewardRedemptionResponse
-import io.github.vrcmteam.vrcm.service.RewardCodeRedeemer
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AuthenticatedAccount
+import com.vrcn.app.network.api.inventory.data.RewardRedemption
+import com.vrcn.app.service.AuthenticatedRewardRedemptionResponse
+import com.vrcn.app.service.RewardCodeRedeemer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job

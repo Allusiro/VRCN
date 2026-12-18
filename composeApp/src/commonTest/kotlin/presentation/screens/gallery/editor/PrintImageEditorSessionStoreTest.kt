@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery.editor
+package com.vrcn.app.presentation.screens.gallery.editor
 
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageBitmapConfig
 import androidx.compose.ui.graphics.colorspace.ColorSpace
 import androidx.compose.ui.graphics.colorspace.ColorSpaces
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.network.api.files.data.FileTagType
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldImageUpdate
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.network.api.files.data.FileTagType
+import com.vrcn.app.network.api.worlds.data.WorldData
+import com.vrcn.app.presentation.screens.world.WorldImageUpdate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
@@ -92,7 +92,7 @@ class PrintImageEditorSessionStoreTest {
     @Test
     fun worldCoverCompletionIsConsumedOnlyByTheMatchingWorld() {
         val store = PrintImageEditorSessionStore()
-        val token = io.github.vrcmteam.vrcm.core.shared.AccountSessionToken("usr_owner", 1)
+        val token = com.vrcn.app.core.shared.AccountSessionToken("usr_owner", 1)
         val target = ImageEditorTarget.WorldCover("wrld_test", token)
         val id = store.create(
             source = SelectedImage("source.jpg", byteArrayOf(1)),

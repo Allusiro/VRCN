@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
-import io.github.vrcmteam.vrcm.network.api.attributes.CookieNames
+import com.vrcn.app.network.api.attributes.CookieNames
 
 object DaoKeys{
 
-    const val PREFIX = "vrcm"
+    const val PREFIX = "vrcn"
 
     /**
      * 是否是当前的
@@ -77,6 +77,14 @@ object DaoKeys{
         const val BACKGROUND_FRIEND_MONITORING_ENABLED_KEY = "${PREFIX}.backgroundFriendMonitoringEnabled"
         const val CLIPBOARD_READING_ENABLED_KEY = "${PREFIX}.clipboardReadingEnabled"
         const val LAST_CLIPBOARD_CHANGE_TOKEN_KEY = "${PREFIX}.lastClipboardChangeToken"
+        const val HEARTBEAT_ENABLED_KEY = "${PREFIX}.heartbeatEnabled"
+        const val HEARTBEAT_LAST_DAY_KEY = "${PREFIX}.heartbeatLastDay"
+        const val HEARTBEAT_ANON_ID_KEY = "${PREFIX}.heartbeatAnonId"
+        const val LEVEL_SYSTEM_LEVEL_KEY = "${PREFIX}.levelSystem.level"
+        const val LEVEL_SYSTEM_EXP_KEY = "${PREFIX}.levelSystem.exp"
+        const val LEVEL_SYSTEM_V_COINS_KEY = "${PREFIX}.levelSystem.vCoins"
+        const val LEVEL_SYSTEM_SIGN_IN_STREAK_KEY = "${PREFIX}.levelSystem.signInStreak"
+        const val LEVEL_SYSTEM_LAST_SIGN_IN_DATE_KEY = "${PREFIX}.levelSystem.lastSignInDate"
 
     }
 

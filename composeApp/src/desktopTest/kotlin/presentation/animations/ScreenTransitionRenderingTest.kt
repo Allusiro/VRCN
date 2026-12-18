@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.animations
+package com.vrcn.app.presentation.animations
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.BoundsTransform
@@ -25,7 +25,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.compoments.sharedBoundsBy
+import com.vrcn.app.presentation.compoments.sharedBoundsBy
 import kotlin.test.Test
 import kotlin.test.assertTrue
 

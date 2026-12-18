@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.presentation.extensions
+package com.vrcn.app.presentation.extensions
 
 import android.app.Application
 import android.content.Intent
-import io.github.vrcmteam.vrcm.AndroidAppPlatform
+import com.vrcn.app.AndroidAppPlatform
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.koin.core.logger.EmptyLogger

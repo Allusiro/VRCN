@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home
+package com.vrcn.app.presentation.screens.home
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -11,7 +11,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.extensions.simpleCombinedClickable
+import com.vrcn.app.presentation.extensions.simpleCombinedClickable
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

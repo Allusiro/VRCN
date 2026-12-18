@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.navigation
+package com.vrcn.app.presentation.navigation
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

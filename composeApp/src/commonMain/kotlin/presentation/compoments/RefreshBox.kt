@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
@@ -9,10 +9,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppPullToRefreshBox
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppPullToRefreshState
-import io.github.vrcmteam.vrcm.presentation.designsystem.rememberAppPullToRefreshState
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.presentation.designsystem.AppPullToRefreshBox
+import com.vrcn.app.presentation.designsystem.AppPullToRefreshState
+import com.vrcn.app.presentation.designsystem.rememberAppPullToRefreshState
 import kotlinx.coroutines.launch
 
 /**

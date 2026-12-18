@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.network.api.instances
+package com.vrcn.app.network.api.instances
 
 
-import io.github.vrcmteam.vrcm.network.api.attributes.INSTANCES_API_SUFFIX
-import io.github.vrcmteam.vrcm.network.api.instances.data.InstanceCreationOptions
-import io.github.vrcmteam.vrcm.network.api.instances.data.InstanceCloseResponse
-import io.github.vrcmteam.vrcm.network.api.instances.data.InstanceData
-import io.github.vrcmteam.vrcm.network.api.instances.data.toCreateInstanceRequest
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.network.api.attributes.INSTANCES_API_SUFFIX
+import com.vrcn.app.network.api.instances.data.InstanceCreationOptions
+import com.vrcn.app.network.api.instances.data.InstanceCloseResponse
+import com.vrcn.app.network.api.instances.data.InstanceData
+import com.vrcn.app.network.api.instances.data.toCreateInstanceRequest
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.http.*

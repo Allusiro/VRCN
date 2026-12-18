@@ -1,21 +1,21 @@
-package io.github.vrcmteam.vrcm.di.modules
+package com.vrcn.app.di.modules
 
-import io.github.vrcmteam.vrcm.service.*
-import io.github.vrcmteam.vrcm.network.api.invite.InviteApi
-import io.github.vrcmteam.vrcm.network.websocket.WebSocketSessionRecovery
-import io.github.vrcmteam.vrcm.service.meetup.DecorationResolver
-import io.github.vrcmteam.vrcm.service.meetup.DecorationTemplateSource
-import io.github.vrcmteam.vrcm.service.meetup.DefaultMeetupCardRemoteDataSource
-import io.github.vrcmteam.vrcm.service.meetup.DefaultMeetupCardRepository
-import io.github.vrcmteam.vrcm.service.meetup.HttpMeetupRemoteBytesLoader
-import io.github.vrcmteam.vrcm.service.meetup.InventoryDecorationTemplateSource
-import io.github.vrcmteam.vrcm.service.meetup.MeetupCardRemoteDataSource
-import io.github.vrcmteam.vrcm.service.meetup.MeetupCardRepository
-import io.github.vrcmteam.vrcm.service.meetup.MeetupCurrentUserSnapshotProvider
-import io.github.vrcmteam.vrcm.service.meetup.MeetupRemoteBytesLoader
-import io.github.vrcmteam.vrcm.network.api.profile.ProfileAppearanceApi
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardAssetStore
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupProfileSnapshot
+import com.vrcn.app.service.*
+import com.vrcn.app.network.api.invite.InviteApi
+import com.vrcn.app.network.websocket.WebSocketSessionRecovery
+import com.vrcn.app.service.meetup.DecorationResolver
+import com.vrcn.app.service.meetup.DecorationTemplateSource
+import com.vrcn.app.service.meetup.DefaultMeetupCardRemoteDataSource
+import com.vrcn.app.service.meetup.DefaultMeetupCardRepository
+import com.vrcn.app.service.meetup.HttpMeetupRemoteBytesLoader
+import com.vrcn.app.service.meetup.InventoryDecorationTemplateSource
+import com.vrcn.app.service.meetup.MeetupCardRemoteDataSource
+import com.vrcn.app.service.meetup.MeetupCardRepository
+import com.vrcn.app.service.meetup.MeetupCurrentUserSnapshotProvider
+import com.vrcn.app.service.meetup.MeetupRemoteBytesLoader
+import com.vrcn.app.network.api.profile.ProfileAppearanceApi
+import com.vrcn.app.storage.meetup.MeetupCardAssetStore
+import com.vrcn.app.storage.meetup.MeetupProfileSnapshot
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -25,8 +25,8 @@ import org.koin.core.module.dsl.onClose
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
-import io.github.vrcmteam.vrcm.presentation.screens.scan.DefaultQrImageDecoder
-import io.github.vrcmteam.vrcm.presentation.screens.scan.QrImageDecoder
+import com.vrcn.app.presentation.screens.scan.DefaultQrImageDecoder
+import com.vrcn.app.presentation.screens.scan.QrImageDecoder
 
 val serviceModule: Module = module {
     singleOf(::DefaultQrImageDecoder) bind QrImageDecoder::class
@@ -38,6 +38,8 @@ val serviceModule: Module = module {
     singleOf(::FavoriteService)
     singleOf(::FriendService)
     singleOf(::FriendActivityService)
+    singleOf(::HeartbeatService)
+    singleOf(::LevelSystem)
     singleOf(::StatisticsTransferService)
     singleOf(::FriendOnlineNotificationService)
     singleOf(::VrchatStatusNotificationService)

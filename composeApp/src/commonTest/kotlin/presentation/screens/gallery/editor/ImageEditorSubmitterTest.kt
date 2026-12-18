@@ -1,27 +1,27 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery.editor
+package com.vrcn.app.presentation.screens.gallery.editor
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarUpdateData
-import io.github.vrcmteam.vrcm.network.api.files.data.FileData
-import io.github.vrcmteam.vrcm.network.api.files.data.FileTagType
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarCoverFile
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarCoverUpdateFailure
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarEditor
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryPendingRefresh
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryTarget
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryUpdate
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryUploader
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarMetadataUpdateResponse
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarStylesResponse
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarPublicationResponse
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GalleryDataSource
-import io.github.vrcmteam.vrcm.presentation.screens.world.SessionBoundValue
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldImageEditor
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldImageFile
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldImageUpdate
-import io.github.vrcmteam.vrcm.service.PrintUploader
-import io.github.vrcmteam.vrcm.network.api.prints.data.PrintData
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.network.api.avatars.data.AvatarUpdateData
+import com.vrcn.app.network.api.files.data.FileData
+import com.vrcn.app.network.api.files.data.FileTagType
+import com.vrcn.app.presentation.screens.avatar.AvatarCoverFile
+import com.vrcn.app.presentation.screens.avatar.AvatarCoverUpdateFailure
+import com.vrcn.app.presentation.screens.avatar.AvatarEditor
+import com.vrcn.app.presentation.screens.avatar.AvatarGalleryPendingRefresh
+import com.vrcn.app.presentation.screens.avatar.AvatarGalleryTarget
+import com.vrcn.app.presentation.screens.avatar.AvatarGalleryUpdate
+import com.vrcn.app.presentation.screens.avatar.AvatarGalleryUploader
+import com.vrcn.app.presentation.screens.avatar.AvatarMetadataUpdateResponse
+import com.vrcn.app.presentation.screens.avatar.AvatarStylesResponse
+import com.vrcn.app.presentation.screens.avatar.AvatarPublicationResponse
+import com.vrcn.app.presentation.screens.gallery.GalleryDataSource
+import com.vrcn.app.presentation.screens.world.SessionBoundValue
+import com.vrcn.app.presentation.screens.world.WorldImageEditor
+import com.vrcn.app.presentation.screens.world.WorldImageFile
+import com.vrcn.app.presentation.screens.world.WorldImageUpdate
+import com.vrcn.app.service.PrintUploader
+import com.vrcn.app.network.api.prints.data.PrintData
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
@@ -211,11 +211,11 @@ class ImageEditorSubmitterTest {
         val target = ImageEditorTarget.AvatarGallery(targetValue)
         val first = submitter.submit(target, byteArrayOf(1), "gallery.png", {})
         val failure = first.exceptionOrNull()
-        assertIs<io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryUploadFailure.Refresh>(failure)
+        assertIs<com.vrcn.app.presentation.screens.avatar.AvatarGalleryUploadFailure.Refresh>(failure)
 
         val stillPending = submitter.retry(target, byteArrayOf(1), "gallery.png", failure, {})
         val retryFailure = stillPending.exceptionOrNull()
-        assertIs<io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryUploadFailure.Refresh>(
+        assertIs<com.vrcn.app.presentation.screens.avatar.AvatarGalleryUploadFailure.Refresh>(
             retryFailure,
         )
         assertEquals(1, uploader.uploadCount)
@@ -380,7 +380,7 @@ private class RecordingAvatarGalleryUploader(
         onRefreshing()
         return if (refreshFailure) {
             Result.failure(
-                io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryUploadFailure.Refresh(
+                com.vrcn.app.presentation.screens.avatar.AvatarGalleryUploadFailure.Refresh(
                     pending,
                     IllegalStateException("refresh"),
                 )
@@ -398,7 +398,7 @@ private class RecordingAvatarGalleryUploader(
         onRefreshing()
         return if (refreshFailure) {
             Result.failure(
-                io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryUploadFailure.Refresh(
+                com.vrcn.app.presentation.screens.avatar.AvatarGalleryUploadFailure.Refresh(
                     pending,
                     IllegalStateException("still refreshing"),
                 )

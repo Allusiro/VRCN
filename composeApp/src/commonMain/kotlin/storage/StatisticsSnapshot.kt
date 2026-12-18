@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import kotlinx.serialization.Serializable
 
-/** 保留 VRCX 的原始统计列，未在 VRCM 展示的字段也能再次导出。 */
+/** 保留 VRCX 的原始统计列，未在 VRCN 展示的字段也能再次导出。 */
 @Entity(
     tableName = "imported_statistics_rows",
     primaryKeys = ["ownerUserId", "tableName", "payload"],

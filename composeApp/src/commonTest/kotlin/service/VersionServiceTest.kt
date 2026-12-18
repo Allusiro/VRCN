@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
 import com.russhwolf.settings.MapSettings
-import io.github.vrcmteam.vrcm.AppUpdateSource
-import io.github.vrcmteam.vrcm.di.modules.createNetworkJson
-import io.github.vrcmteam.vrcm.network.api.appstore.AppStoreApi
-import io.github.vrcmteam.vrcm.network.api.github.GitHubApi
-import io.github.vrcmteam.vrcm.storage.SettingsDao
+import com.vrcn.app.AppUpdateSource
+import com.vrcn.app.di.modules.createNetworkJson
+import com.vrcn.app.network.api.appstore.AppStoreApi
+import com.vrcn.app.network.api.github.GitHubApi
+import com.vrcn.app.storage.SettingsDao
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope
@@ -51,7 +51,7 @@ class VersionServiceTest {
             }
         }
         val service = versionService(client)
-        val source = AppUpdateSource.AppStore(bundleId = "io.github.vrcmteam.vrcm", region = "JP")
+        val source = AppUpdateSource.AppStore(bundleId = "com.vrcn.app", region = "JP")
 
         val newer = service.checkVersion(source, checkRemember = false).getOrThrow()
         assertTrue(newer.hasNewVersion)
@@ -77,7 +77,7 @@ class VersionServiceTest {
         }
 
         val result = versionService(client).checkVersion(
-            AppUpdateSource.AppStore(bundleId = "io.github.vrcmteam.vrcm", region = "JP"),
+            AppUpdateSource.AppStore(bundleId = "com.vrcn.app", region = "JP"),
             checkRemember = false,
         )
 
@@ -93,13 +93,13 @@ class VersionServiceTest {
             engine { addHandler { error("Google Play checks must not use the HTTP client") } }
         }
         val service = versionService(client)
-        val source = AppUpdateSource.GooglePlay(packageName = "io.github.vrcmteam.vrcm") {
+        val source = AppUpdateSource.GooglePlay(packageName = "com.vrcn.app") {
             Result.success(availableVersionCode)
         }
 
         val update = service.checkVersion(source, checkRemember = true).getOrThrow()
         assertTrue(update.hasNewVersion)
-        assertEquals("https://play.google.com/store/apps/details?id=io.github.vrcmteam.vrcm", update.htmlUrl)
+        assertEquals("https://play.google.com/store/apps/details?id=com.vrcn.app", update.htmlUrl)
         // Play 不提供版本名，弹窗不能把 versionCode 当成版本号显示
         assertNull(update.versionName)
 

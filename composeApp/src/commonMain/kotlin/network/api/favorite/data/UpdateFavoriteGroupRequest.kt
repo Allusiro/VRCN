@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.network.api.favorite.data
+package com.vrcn.app.network.api.favorite.data
 
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteGroupVisibility
+import com.vrcn.app.network.api.attributes.FavoriteGroupVisibility
 import kotlinx.serialization.Serializable
 
 /** Editable metadata sent for an official favorite group. */

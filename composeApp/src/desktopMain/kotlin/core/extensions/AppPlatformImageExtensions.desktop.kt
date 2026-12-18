@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.core.extensions
+package com.vrcn.app.core.extensions
 
-import io.github.vrcmteam.vrcm.AppPlatform
-import io.github.vrcmteam.vrcm.DesktopAppPlatform
+import com.vrcn.app.AppPlatform
+import com.vrcn.app.DesktopAppPlatform
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
@@ -23,13 +23,13 @@ actual suspend fun AppPlatform.saveImageToGallery(imageUrl: String, fileName: St
 
         // 获取用户图片目录
         val picturesDir = platform.getPicturesDirectory()
-        val vrcmDir = File(picturesDir, "VRCM")
-        if (!vrcmDir.exists()) {
-            vrcmDir.mkdirs()
+        val vrcnDir = File(picturesDir, "VRCN")
+        if (!vrcnDir.exists()) {
+            vrcnDir.mkdirs()
         }
 
         // 创建文件
-        val file = File(vrcmDir, fileName)
+        val file = File(vrcnDir, fileName)
 
         // 保存图片
         response.bodyAsChannel().toInputStream().use { input ->
@@ -51,11 +51,11 @@ actual suspend fun AppPlatform.saveImageBytesToGallery(bytes: ByteArray, fileNam
     withContext(Dispatchers.IO) {
         try {
             val platform = this@saveImageBytesToGallery as DesktopAppPlatform
-            val vrcmDir = File(platform.getPicturesDirectory(), "VRCM")
-            if (!vrcmDir.exists()) {
-                vrcmDir.mkdirs()
+            val vrcnDir = File(platform.getPicturesDirectory(), "VRCN")
+            if (!vrcnDir.exists()) {
+                vrcnDir.mkdirs()
             }
-            File(vrcmDir, fileName).writeBytes(bytes)
+            File(vrcnDir, fileName).writeBytes(bytes)
             true
         } catch (e: Exception) {
             e.printStackTrace()

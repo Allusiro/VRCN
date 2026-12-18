@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.group
+package com.vrcn.app.presentation.screens.group
 
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test

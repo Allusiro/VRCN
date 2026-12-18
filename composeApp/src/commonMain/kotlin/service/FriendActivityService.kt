@@ -1,14 +1,14 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.AuthenticatedAccount
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
-import io.github.vrcmteam.vrcm.network.api.worlds.WorldsApi
-import io.github.vrcmteam.vrcm.storage.FriendActivityEventEntity
-import io.github.vrcmteam.vrcm.storage.FriendActivitySummaryEntity
-import io.github.vrcmteam.vrcm.storage.RoomFriendActivityStore
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AuthenticatedAccount
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.friends.date.FriendData
+import com.vrcn.app.network.api.worlds.WorldsApi
+import com.vrcn.app.storage.FriendActivityEventEntity
+import com.vrcn.app.storage.FriendActivitySummaryEntity
+import com.vrcn.app.storage.RoomFriendActivityStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

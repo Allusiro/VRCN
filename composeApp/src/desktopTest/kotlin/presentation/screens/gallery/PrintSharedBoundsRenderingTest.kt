@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery
+package com.vrcn.app.presentation.screens.gallery
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -34,11 +34,11 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.compoments.LocalSharedTransitionDialogScope
-import io.github.vrcmteam.vrcm.presentation.compoments.SharedDialog
-import io.github.vrcmteam.vrcm.presentation.compoments.sharedDialogContentTransform
-import io.github.vrcmteam.vrcm.presentation.compoments.sharedDialogTransitionKey
-import io.github.vrcmteam.vrcm.presentation.compoments.sharedDialogTransitionProgress
+import com.vrcn.app.presentation.compoments.LocalSharedTransitionDialogScope
+import com.vrcn.app.presentation.compoments.SharedDialog
+import com.vrcn.app.presentation.compoments.sharedDialogContentTransform
+import com.vrcn.app.presentation.compoments.sharedDialogTransitionKey
+import com.vrcn.app.presentation.compoments.sharedDialogTransitionProgress
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

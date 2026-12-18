@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.core.extensions
+package com.vrcn.app.core.extensions
 
 /**
  * 删除与给定条件匹配的第一个元素.

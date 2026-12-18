@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.network.websocket.data.WebSocketEvent
+import com.vrcn.app.network.websocket.data.WebSocketEvent
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test

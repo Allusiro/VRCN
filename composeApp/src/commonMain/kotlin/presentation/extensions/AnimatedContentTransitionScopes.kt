@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.presentation.extensions
+package com.vrcn.app.presentation.extensions
 
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.navigation3.scene.Scene
-import io.github.vrcmteam.vrcm.presentation.navigation.AppRoute
-import io.github.vrcmteam.vrcm.presentation.compoments.route
+import com.vrcn.app.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.compoments.route
 
 // Any->A || A->Any
 internal inline fun <reified T : AppRoute> AnimatedContentTransitionScope<Scene<AppRoute>>.isTransitioning() =

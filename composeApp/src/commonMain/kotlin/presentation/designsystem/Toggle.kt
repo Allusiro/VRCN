@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.designsystem
+package com.vrcn.app.presentation.designsystem
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState

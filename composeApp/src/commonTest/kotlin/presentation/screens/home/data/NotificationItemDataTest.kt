@@ -1,9 +1,9 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.data
+package com.vrcn.app.presentation.screens.home.data
 
-import io.github.vrcmteam.vrcm.network.api.attributes.NotificationType
-import io.github.vrcmteam.vrcm.network.api.notification.data.NotificationData
-import io.github.vrcmteam.vrcm.network.api.notification.data.NotificationDataV2
-import io.github.vrcmteam.vrcm.network.api.notification.data.ResponseData
+import com.vrcn.app.network.api.attributes.NotificationType
+import com.vrcn.app.network.api.notification.data.NotificationData
+import com.vrcn.app.network.api.notification.data.NotificationDataV2
+import com.vrcn.app.network.api.notification.data.ResponseData
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -19,8 +19,8 @@ class NotificationItemDataTest {
                 createdAt = "2026-08-30T00:00:00Z",
                 data = NotificationData.Data(
                     announcementTitle = "Weekly meetup",
-                    groupName = "VRCM Club",
-                    groupId = "grp_vrcm",
+                    groupName = "VRCN Club",
+                    groupId = "grp_vrcn",
                 ),
                 expiresAt = "2026-09-30T00:00:00Z",
                 expiryAfterSeen = null,
@@ -50,8 +50,8 @@ class NotificationItemDataTest {
 
         assertEquals(false, item.seen)
         assertEquals(true, item.canDelete)
-        assertEquals("grp_vrcm", item.groupId)
-        assertEquals("VRCM Club", item.groupName)
+        assertEquals("grp_vrcn", item.groupId)
+        assertEquals("VRCN Club", item.groupName)
         assertEquals("Weekly meetup", item.announcementTitle)
         assertEquals("pipeline_event", item.relatedNotificationId)
         assertEquals(NotificationSource.PIPELINE, item.source)

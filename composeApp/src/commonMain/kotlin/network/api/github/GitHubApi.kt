@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.network.api.github
+package com.vrcn.app.network.api.github
 
-import io.github.vrcmteam.vrcm.network.api.github.data.ReleaseData
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.network.api.github.data.ReleaseData
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.http.*

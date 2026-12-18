@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -6,9 +6,9 @@ import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runComposeUiTest
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.network.api.groups.data.LimitedGroup
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.network.api.groups.data.LimitedGroup
+import com.vrcn.app.network.api.worlds.data.WorldData
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

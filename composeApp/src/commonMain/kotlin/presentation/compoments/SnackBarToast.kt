@@ -1,20 +1,20 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.supports.ApiNotice
-import io.github.vrcmteam.vrcm.network.supports.ApiNoticeCenter
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppBanner
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppBannerData
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppBannerHost
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppBannerHostState
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.settings.locale.LocaleStrings
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.supports.ApiNotice
+import com.vrcn.app.network.supports.ApiNoticeCenter
+import com.vrcn.app.presentation.designsystem.AppBanner
+import com.vrcn.app.presentation.designsystem.AppBannerData
+import com.vrcn.app.presentation.designsystem.AppBannerHost
+import com.vrcn.app.presentation.designsystem.AppBannerHostState
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.settings.locale.LocaleStrings
+import com.vrcn.app.presentation.settings.locale.strings
 import org.koin.compose.koinInject
 
 internal fun ApiNotice.localizedMessage(locale: LocaleStrings): String = when (this) {

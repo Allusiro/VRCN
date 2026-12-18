@@ -2,7 +2,7 @@ import org.gradle.api.tasks.Exec
 
 val xcodeProject = layout.projectDirectory.file("iosApp.xcodeproj")
 val xcodeScheme = "iosApp"
-val ipaName = "VRCM"
+val ipaName = "VRCN"
 val packageIpaScript = layout.projectDirectory.file("package-ipa.sh")
 
 fun registerArchiveTask(
@@ -30,7 +30,7 @@ fun registerArchiveTask(
         "CODE_SIGNING_ALLOWED=NO",
         "CODE_SIGNING_REQUIRED=NO",
         // 这里产出的是 GitHub Release / 自签用的 IPA，保留应用内 GitHub 更新检查
-        "VRCM_DISTRIBUTION_CHANNEL=GitHub",
+        "VRCN_DISTRIBUTION_CHANNEL=GitHub",
     )
 }
 

@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteType
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteData
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteGroupData
+import com.vrcn.app.network.api.attributes.FavoriteType
+import com.vrcn.app.network.api.favorite.data.FavoriteData
+import com.vrcn.app.network.api.favorite.data.FavoriteGroupData
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

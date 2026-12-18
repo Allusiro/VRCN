@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.scan
+package com.vrcn.app.presentation.screens.scan
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,9 +14,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.compoments.AImage
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
+import com.vrcn.app.presentation.compoments.AImage
+import com.vrcn.app.presentation.designsystem.*
+import com.vrcn.app.presentation.settings.locale.strings
 
 /** Fits both image and markers through the same transform, including letterboxing and rotation. */
 @Composable

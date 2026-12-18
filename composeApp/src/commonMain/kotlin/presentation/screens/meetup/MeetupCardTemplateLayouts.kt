@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup
+package com.vrcn.app.presentation.screens.meetup
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -53,26 +53,26 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.ImageLoader
 import coil3.compose.AsyncImage
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppShapes
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSurface
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.animation.DecorationVisual
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.animation.DecorationVisualImage
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.presentation.designsystem.AppShapes
+import com.vrcn.app.presentation.designsystem.AppSurface
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.screens.meetup.animation.DecorationVisual
+import com.vrcn.app.presentation.screens.meetup.animation.DecorationVisualImage
 import org.koin.compose.koinInject
-import io.github.vrcmteam.vrcm.presentation.supports.LanguageIcons
-import io.github.vrcmteam.vrcm.presentation.theme.GameColor
-import io.github.vrcmteam.vrcm.service.meetup.DecorationSlot
-import io.github.vrcmteam.vrcm.service.meetup.ResolvedDecoration
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardTemplate
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupGroupDisplayStyle
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupGroupSnapshot
-import io.github.vrcmteam.vrcm.storage.meetup.resolvedGroupDisplayStyle
-import io.github.vrcmteam.vrcm.storage.meetup.resolvedQrLinkTypes
-import io.github.vrcmteam.vrcm.storage.meetup.resolvedQrProfileLinks
-import io.github.vrcmteam.vrcm.storage.meetup.templateFor
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupOrientation
+import com.vrcn.app.presentation.supports.LanguageIcons
+import com.vrcn.app.presentation.theme.GameColor
+import com.vrcn.app.service.meetup.DecorationSlot
+import com.vrcn.app.service.meetup.ResolvedDecoration
+import com.vrcn.app.storage.meetup.MeetupCardTemplate
+import com.vrcn.app.storage.meetup.MeetupGroupDisplayStyle
+import com.vrcn.app.storage.meetup.MeetupGroupSnapshot
+import com.vrcn.app.storage.meetup.resolvedGroupDisplayStyle
+import com.vrcn.app.storage.meetup.resolvedQrLinkTypes
+import com.vrcn.app.storage.meetup.resolvedQrProfileLinks
+import com.vrcn.app.storage.meetup.templateFor
+import com.vrcn.app.storage.meetup.MeetupOrientation
 
 /** 供布局回归测试定位关键槽位；模板改版时这些名字必须跟着语义走。 */
 internal object MeetupCardTestTags {

@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.network.websocket
+package com.vrcn.app.network.websocket
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AccountSessionToken
 
 /** Restores or invalidates an account after realtime authentication rejects its session. */
 fun interface WebSocketSessionRecovery {

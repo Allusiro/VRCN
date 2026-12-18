@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.presentation.extensions
+package com.vrcn.app.presentation.extensions
 
-import io.github.vrcmteam.vrcm.AppPlatform
+import com.vrcn.app.AppPlatform
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.Foundation.NSURL
 import platform.UIKit.UIApplication

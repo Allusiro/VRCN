@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.network.api.invite
+package com.vrcn.app.network.api.invite
 
-import io.github.vrcmteam.vrcm.network.api.invite.data.InviteMessageType
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
+import com.vrcn.app.network.api.invite.data.InviteMessageType
+import com.vrcn.app.network.supports.VRCApiException
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond

@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.presentation.screens.avatar
+package com.vrcn.app.presentation.screens.avatar
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.AuthenticatedAccount
-import io.github.vrcmteam.vrcm.network.api.files.data.FileData
-import io.github.vrcmteam.vrcm.network.api.files.data.FileStatus
-import io.github.vrcmteam.vrcm.network.api.files.data.FileVersion
-import io.github.vrcmteam.vrcm.service.data.AccountDto
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AuthenticatedAccount
+import com.vrcn.app.network.api.files.data.FileData
+import com.vrcn.app.network.api.files.data.FileStatus
+import com.vrcn.app.network.api.files.data.FileVersion
+import com.vrcn.app.service.data.AccountDto
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

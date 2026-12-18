@@ -3,12 +3,12 @@
 <plist version="1.0">
 <dict>
 	<key>NSCameraUsageDescription</key>
-	<string>VRCM uses the camera to scan VRChat login and content QR codes.</string>
+	<string>VRCN uses the camera to scan VRChat login and content QR codes.</string>
 	<key>UIApplicationShortcutItems</key>
 	<array>
 		<dict>
 			<key>UIApplicationShortcutItemType</key>
-			<string>io.github.vrcmteam.vrcm.scan</string>
+			<string>io.github.vrcnteam.vrcn.scan</string>
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>scan_qr_code</string>
 			<key>UIApplicationShortcutItemIconSymbolName</key>
@@ -16,7 +16,7 @@
 		</dict>
 	</array>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>VRCM adds the images you choose to save, such as VRChat Gallery photos, Prints and your Nameplate, to your photo library.</string>
+	<string>VRCN adds the images you choose to save, such as VRChat Gallery photos, Prints and your Nameplate, to your photo library.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
@@ -70,7 +70,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>VRCMDistributionChannel</key>
-	<string>$(VRCM_DISTRIBUTION_CHANNEL)</string>
+	<key>VRCNDistributionChannel</key>
+	<string>$(VRCN_DISTRIBUTION_CHANNEL)</string>
 </dict>
 </plist>

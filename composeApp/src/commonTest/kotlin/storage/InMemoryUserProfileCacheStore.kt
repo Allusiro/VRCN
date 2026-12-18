@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.storage.data.FavoriteListCache
-import io.github.vrcmteam.vrcm.storage.data.FavoritedWorldGroup
-import io.github.vrcmteam.vrcm.storage.data.FriendListCache
-import io.github.vrcmteam.vrcm.storage.data.UserProfileCache
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.storage.data.FavoriteListCache
+import com.vrcn.app.storage.data.FavoritedWorldGroup
+import com.vrcn.app.storage.data.FriendListCache
+import com.vrcn.app.storage.data.UserProfileCache
 
 /** 内存版资料缓存，供不关心持久化细节的测试使用。 */
 class InMemoryUserProfileCacheStore : UserProfileCacheStore {

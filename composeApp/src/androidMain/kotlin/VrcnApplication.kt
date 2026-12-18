@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm
+package com.vrcn.app
 
 import android.app.Application
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.di.commonModules
-import io.github.vrcmteam.vrcm.di.modules.platformModule
-import io.github.vrcmteam.vrcm.presentation.settings.SettingsModel
-import io.github.vrcmteam.vrcm.service.FriendOnlineNotificationService
-import io.github.vrcmteam.vrcm.service.VrchatStatusNotificationService
-import io.github.vrcmteam.vrcm.storage.SettingsDao
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.di.commonModules
+import com.vrcn.app.di.modules.platformModule
+import com.vrcn.app.presentation.settings.SettingsModel
+import com.vrcn.app.service.FriendOnlineNotificationService
+import com.vrcn.app.service.VrchatStatusNotificationService
+import com.vrcn.app.storage.SettingsDao
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -20,14 +20,14 @@ import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
 import org.koin.core.logger.Logger
 
-class VRCMApplication : Application() {
+class VRCNApplication : Application() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     override fun onCreate() {
         super.onCreate()
         val app = startKoin {
             androidLogger()
-            androidContext(this@VRCMApplication)
+            androidContext(this@VRCNApplication)
             modules(commonModules + platformModule)
         }
         val koin = app.koin

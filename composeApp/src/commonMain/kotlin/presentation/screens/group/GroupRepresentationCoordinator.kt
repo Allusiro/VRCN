@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.presentation.screens.group
+package com.vrcn.app.presentation.screens.group
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.groups.GroupsApi
-import io.github.vrcmteam.vrcm.network.api.groups.data.GroupData
-import io.github.vrcmteam.vrcm.presentation.screens.group.data.GroupProfileVo
-import io.github.vrcmteam.vrcm.service.AuthService
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.groups.GroupsApi
+import com.vrcn.app.network.api.groups.data.GroupData
+import com.vrcn.app.presentation.screens.group.data.GroupProfileVo
+import com.vrcn.app.service.AuthService
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 

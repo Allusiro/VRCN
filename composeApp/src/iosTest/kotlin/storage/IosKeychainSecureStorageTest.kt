@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.storage
+package com.vrcn.app.storage
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -8,14 +8,14 @@ import kotlin.test.assertNull
 class IosKeychainSecureStorageTest {
     @Test
     fun missingKeyReturnsNull() {
-        val storage = IosKeychainSecureStorage("vrcm-keychain-test")
+        val storage = IosKeychainSecureStorage("vrcn-keychain-test")
 
         assertNull(storage.get("missing"))
     }
 
     @Test
     fun valueCanBeStoredReadAndUpdated() {
-        val storage = IosKeychainSecureStorage("vrcm-keychain-round-trip-test")
+        val storage = IosKeychainSecureStorage("vrcn-keychain-round-trip-test")
 
         if (!storage.putWhenKeychainAvailable("account", "initial secret")) return
         try {
@@ -30,7 +30,7 @@ class IosKeychainSecureStorageTest {
 
     @Test
     fun valueCanBeRemoved() {
-        val storage = IosKeychainSecureStorage("vrcm-keychain-remove-test")
+        val storage = IosKeychainSecureStorage("vrcn-keychain-remove-test")
 
         if (!storage.putWhenKeychainAvailable("account", "secret")) return
         try {
@@ -46,8 +46,8 @@ class IosKeychainSecureStorageTest {
 
     @Test
     fun serviceValuesCanBeCleared() {
-        val storage = IosKeychainSecureStorage("vrcm-keychain-clear-test")
-        val otherStorage = IosKeychainSecureStorage("vrcm-keychain-clear-other-test")
+        val storage = IosKeychainSecureStorage("vrcn-keychain-clear-test")
+        val otherStorage = IosKeychainSecureStorage("vrcn-keychain-clear-other-test")
 
         if (!storage.putWhenKeychainAvailable("first", "one")) return
         try {
@@ -67,7 +67,7 @@ class IosKeychainSecureStorageTest {
 
     @Test
     fun keysContainingNullAreRejected() {
-        val storage = IosKeychainSecureStorage("vrcm-keychain-null-test")
+        val storage = IosKeychainSecureStorage("vrcn-keychain-null-test")
 
         assertFailsWith<IllegalArgumentException> {
             storage.get("account\u0000other")

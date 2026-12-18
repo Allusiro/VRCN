@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.presentation.screens.gallery
+package com.vrcn.app.presentation.screens.gallery
 
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.SelectedImage
+import com.vrcn.app.presentation.screens.gallery.editor.SelectedImage
 import kotlinx.coroutines.CancellationException
 
 internal suspend fun readSelectedImage(

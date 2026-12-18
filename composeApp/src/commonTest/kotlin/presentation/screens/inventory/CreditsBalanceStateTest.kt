@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.presentation.screens.inventory
+package com.vrcn.app.presentation.screens.inventory
 
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
+import com.vrcn.app.network.supports.VRCApiException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

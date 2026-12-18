@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.animation.*
 import androidx.compose.foundation.background
@@ -16,25 +16,25 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.network.api.attributes.BlueprintType
-import io.github.vrcmteam.vrcm.network.api.attributes.IUser
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppActivityIndicator
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppShapes
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSurface
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.extensions.currentNavigator
-import io.github.vrcmteam.vrcm.presentation.extensions.enableIf
-import io.github.vrcmteam.vrcm.presentation.navigation.rememberContainerTransformToken
-import io.github.vrcmteam.vrcm.presentation.screens.group.GroupProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.group.data.GroupProfileVo
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.FriendLocation
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.HomeInstanceVo
-import io.github.vrcmteam.vrcm.presentation.screens.user.UserProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.user.data.UserProfileVo
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
+import com.vrcn.app.network.api.attributes.BlueprintType
+import com.vrcn.app.network.api.attributes.IUser
+import com.vrcn.app.network.api.friends.date.FriendData
+import com.vrcn.app.presentation.designsystem.AppActivityIndicator
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppShapes
+import com.vrcn.app.presentation.designsystem.AppSurface
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.extensions.currentNavigator
+import com.vrcn.app.presentation.extensions.enableIf
+import com.vrcn.app.presentation.navigation.rememberContainerTransformToken
+import com.vrcn.app.presentation.screens.group.GroupProfileScreen
+import com.vrcn.app.presentation.screens.group.data.GroupProfileVo
+import com.vrcn.app.presentation.screens.home.data.FriendLocation
+import com.vrcn.app.presentation.screens.home.data.HomeInstanceVo
+import com.vrcn.app.presentation.screens.user.UserProfileScreen
+import com.vrcn.app.presentation.screens.user.data.UserProfileVo
+import com.vrcn.app.presentation.settings.locale.strings
 import androidx.compose.ui.graphics.Color
 
 @OptIn(ExperimentalSharedTransitionApi::class)

@@ -1,6 +1,6 @@
 # GitHub 自动发布
 
-`.github/workflows/release.yml` 沿用仓库历史版本的 tag 和附件命名，参考 VRCMC 的签名、DeepSeek 公告和草稿发布流程。它替代了会临时生成调试签名的旧 Android Release 工作流；普通 PR 的 Android/iOS CI 保持独立。
+`.github/workflows/release.yml` 沿用仓库历史版本的 tag 和附件命名，参考 VRCNC 的签名、DeepSeek 公告和草稿发布流程。它替代了会临时生成调试签名的旧 Android Release 工作流；普通 PR 的 Android/iOS CI 保持独立。
 
 ## 发布入口
 
@@ -8,7 +8,7 @@
 
 - `gradle/libs.versions.toml`：`app-version`、`app-code`。
 - `AppConst.kt`：`APP_VERSION`。
-- `installer/VRCM.iss`：`AppVersion`。
+- `installer/VRCN.iss`：`AppVersion`。
 - Xcode 工程的所有 `MARKETING_VERSION`、`CURRENT_PROJECT_VERSION`。
 - `Info.plist` 的两个版本字段继续引用 Xcode 设置。
 
@@ -41,7 +41,7 @@ git push origin 1.2.0
 
 | Secret | 用途 |
 | --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | 正式 `vrcm-release.jks` 的 Base64 |
+| `ANDROID_KEYSTORE_BASE64` | 正式 `vrcn-release.jks` 的 Base64 |
 | `ANDROID_STORE_PASSWORD` | 正式签名库密码 |
 | `ANDROID_KEY_ALIAS` | 正式私钥别名 |
 | `ANDROID_KEY_PASSWORD` | 正式私钥密码 |
@@ -63,10 +63,10 @@ git push origin 1.2.0
 
 | Runner | 验证与打包 | 附件 |
 | --- | --- | --- |
-| Ubuntu | GitHub 渠道 Android 单元测试、正式签名 APK、APK 证书核验 | `VRCM-v<版本>.apk` |
-| Windows | Desktop 测试、release app-image、既有 Inno Setup 安装器 | `VRCM-v<版本>-setup.exe` |
-| macOS ARM | Compose release DMG | `VRCM-v<版本>.dmg` |
-| macOS Intel（14 GB 内存） | Xcode 无签名 archive、既有 ad-hoc IPA 脚本 | `VRCM-v<版本>.ipa` |
+| Ubuntu | GitHub 渠道 Android 单元测试、正式签名 APK、APK 证书核验 | `VRCN-v<版本>.apk` |
+| Windows | Desktop 测试、release app-image、既有 Inno Setup 安装器 | `VRCN-v<版本>-setup.exe` |
+| macOS ARM | Compose release DMG | `VRCN-v<版本>.dmg` |
+| macOS Intel（14 GB 内存） | Xcode 无签名 archive、既有 ad-hoc IPA 脚本 | `VRCN-v<版本>.ipa` |
 
 iOS Release 的 Kotlin/Native 链接在 Gradle 进程内执行，使用 8 GB 堆，因此与仅有 7 GB 内存的 ARM runner 分开。先独立执行 `linkReleaseFrameworkIosArm64`，直接输出编译日志并在 Xcode 启动前释放该次 Gradle 进程的内存；Xcode 的嵌入任务通过 Gradle 的增量检查复用同一份 Framework。`platform=apple` 同时构建 DMG 和 IPA，分别上传 `release-packages-macos`、`release-packages-ios`。Intel 只是 iOS 构建宿主，`iphoneos` 产物仍面向 iPhone ARM64；DMG 继续使用 ARM runner。
 
@@ -80,7 +80,7 @@ Android 仅发布 `github` flavor，不上传 Google Play AAB。macOS 安装包�
 
 优先使用 tag 中的 `.github/release-notes/<tag>.md` 手写公告。没有手写公告时，使用前一个已发布、可追溯到本次源码的正式版本、真实提交差异和上一版公告，调用 DeepSeek 生成简体中文与英文的“新增 / 优化 / 修复”段落。
 
-正文固定沿用历史 `1.1.3`、`1.1.4` 的版式，手写公告也必须通过同一格式校验：先是 `## 新增`、`## 优化`、`## 修复`，接着一行 `****************`，再是 `## New Features`、`## Optimizations`、`## Bug Fixes`，末尾为 `详情 / Details: <https://github.com/vrcm-team/VRCM/tree/main/docs/releases/<版本>.md>`。分类内使用单行 `- ` 列表，中英文条目逐项对应。
+正文固定沿用历史 `1.1.3`、`1.1.4` 的版式，手写公告也必须通过同一格式校验：先是 `## 新增`、`## 优化`、`## 修复`，接着一行 `****************`，再是 `## New Features`、`## Optimizations`、`## Bug Fixes`，末尾为 `详情 / Details: <https://github.com/Allusiro/VRCN/tree/main/docs/releases/<版本>.md>`。分类内使用单行 `- ` 列表，中英文条目逐项对应。
 
 公告不增加下载、校验和或完整变更区块；安装包和 `SHA256SUMS` 只作为 Release 附件。详情文档缺失或为空会在构建前失败，避免发布失效链接。CD 不依赖本地 Codex 登录。
 

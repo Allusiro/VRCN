@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.core.extensions
+package com.vrcn.app.core.extensions
 
-import io.github.vrcmteam.vrcm.AppPlatform
+import com.vrcn.app.AppPlatform
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned

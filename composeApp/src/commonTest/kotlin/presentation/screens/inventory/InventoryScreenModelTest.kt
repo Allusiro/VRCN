@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.presentation.screens.inventory
+package com.vrcn.app.presentation.screens.inventory
 
 import androidx.lifecycle.ViewModelStore
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.network.api.inventory.InventoryItemType
-import io.github.vrcmteam.vrcm.network.api.inventory.InventorySortOrder
-import io.github.vrcmteam.vrcm.network.api.inventory.data.InventoryData
-import io.github.vrcmteam.vrcm.network.api.inventory.data.InventoryItemData
-import io.github.vrcmteam.vrcm.testing.MainDispatcherTest
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.network.api.inventory.InventoryItemType
+import com.vrcn.app.network.api.inventory.InventorySortOrder
+import com.vrcn.app.network.api.inventory.data.InventoryData
+import com.vrcn.app.network.api.inventory.data.InventoryItemData
+import com.vrcn.app.testing.MainDispatcherTest
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable

@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.presentation.settings.locale
+package com.vrcn.app.presentation.settings.locale
 
-import io.github.vrcmteam.vrcm.presentation.screens.home.compoments.formatFavoriteGroupClearMessage
+import com.vrcn.app.presentation.screens.home.compoments.formatFavoriteGroupClearMessage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

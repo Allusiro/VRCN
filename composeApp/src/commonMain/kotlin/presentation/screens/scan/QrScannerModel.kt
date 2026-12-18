@@ -1,14 +1,14 @@
-package io.github.vrcmteam.vrcm.presentation.screens.scan
+package com.vrcn.app.presentation.screens.scan
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.AuthenticatedAccount
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
-import io.github.vrcmteam.vrcm.network.api.auth.data.DeviceAuthInfoData
-import io.github.vrcmteam.vrcm.service.DeviceAuthGateway
-import io.github.vrcmteam.vrcm.service.parseDeviceAuthCode
-import io.github.vrcmteam.vrcm.service.parseOfficialLink
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AuthenticatedAccount
+import com.vrcn.app.network.supports.VRCApiException
+import com.vrcn.app.network.api.auth.data.DeviceAuthInfoData
+import com.vrcn.app.service.DeviceAuthGateway
+import com.vrcn.app.service.parseDeviceAuthCode
+import com.vrcn.app.service.parseOfficialLink
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.StateFlow

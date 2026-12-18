@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.network.api.playermoderation
+package com.vrcn.app.network.api.playermoderation
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.network.api.attributes.AUTH_API_PREFIX
-import io.github.vrcmteam.vrcm.network.api.attributes.USER_API_PREFIX
-import io.github.vrcmteam.vrcm.network.api.playermoderation.data.PlayerModerationData
-import io.github.vrcmteam.vrcm.network.api.playermoderation.data.PlayerModerationType
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.network.api.attributes.AUTH_API_PREFIX
+import com.vrcn.app.network.api.attributes.USER_API_PREFIX
+import com.vrcn.app.network.api.playermoderation.data.PlayerModerationData
+import com.vrcn.app.network.api.playermoderation.data.PlayerModerationType
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter

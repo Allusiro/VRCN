@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.auth
+package com.vrcn.app.presentation.screens.auth
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -11,14 +11,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppActivityIndicator
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.designsystem.AppActivityIndicator
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.navigation.AppRoute
 import org.koin.compose.viewmodel.koinViewModel
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.currentOrThrow
-import io.github.vrcmteam.vrcm.presentation.compoments.AuthFold
-import io.github.vrcmteam.vrcm.presentation.screens.home.HomeScreen
+import com.vrcn.app.presentation.navigation.LocalNavigator
+import com.vrcn.app.presentation.navigation.currentOrThrow
+import com.vrcn.app.presentation.compoments.AuthFold
+import com.vrcn.app.presentation.screens.home.HomeScreen
 import kotlinx.serialization.Serializable
 
 @Serializable

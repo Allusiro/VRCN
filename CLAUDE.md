@@ -4,11 +4,11 @@
 
 ## 项目概述
 
-VRCM 是使用 Kotlin Multiplatform 与 Compose Multiplatform 开发的 VRChat 好友及内容管理应用，支持 Android、iOS 与 Desktop（JVM）。
+VRCN 是使用 Kotlin Multiplatform 与 Compose Multiplatform 开发的 VRChat 好友及内容管理应用，支持 Android、iOS 与 Desktop（JVM）。
 
 - Kotlin：2.2.20
 - Compose Multiplatform：1.10.3
-- 包名：`io.github.vrcmteam.vrcm`
+- 包名：`com.vrcn.app`
 - Android：minSdk 24、targetSdk 36、compileSdk 36；分发渠道 flavor：`github`（GitHub Release APK，带应用内更新）、`play`（Google Play AAB，查 Play 新版本并跳商品页，不带自更新）
 - 主要技术：Navigation 3、Lifecycle ViewModel、Material 3 Adaptive、Koin、Ktor、Multiplatform Settings、Coil、Kotlin Coroutines
 

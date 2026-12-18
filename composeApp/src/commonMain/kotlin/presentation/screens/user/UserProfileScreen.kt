@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.user
+package com.vrcn.app.presentation.screens.user
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.Animatable
@@ -23,53 +23,54 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.designsystem.*
-import io.github.vrcmteam.vrcm.presentation.navigation.AppDetailRoute
+import com.vrcn.app.presentation.designsystem.*
+import com.vrcn.app.presentation.navigation.AppDetailRoute
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.currentOrThrow
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.getAppPlatform
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteType
-import io.github.vrcmteam.vrcm.network.api.users.data.PlayerInteractionOverride
-import io.github.vrcmteam.vrcm.network.api.attributes.FriendRequestStatus.*
-import io.github.vrcmteam.vrcm.network.api.files.resolveOriginalImageUrl
-import io.github.vrcmteam.vrcm.presentation.compoments.*
-import io.github.vrcmteam.vrcm.presentation.compoments.isHiddenWorld
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
-import io.github.vrcmteam.vrcm.presentation.extensions.currentNavigator
-import io.github.vrcmteam.vrcm.presentation.extensions.enableIf
-import io.github.vrcmteam.vrcm.presentation.extensions.openUrl
-import io.github.vrcmteam.vrcm.presentation.screens.auth.AuthAnimeScreen
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GalleryScreen
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GalleryPickerScreen
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.FriendLocation
-import io.github.vrcmteam.vrcm.presentation.screens.group.GroupProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.group.data.GroupProfileVo
-import io.github.vrcmteam.vrcm.presentation.screens.user.data.UserProfileVo
-import io.github.vrcmteam.vrcm.presentation.screens.world.RecentWorldsScreen
-import io.github.vrcmteam.vrcm.presentation.screens.world.WorldProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.world.components.FavoriteGroupBottomSheet
-import io.github.vrcmteam.vrcm.presentation.screens.world.data.WorldProfileVo
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.presentation.supports.LanguageIcons
-import io.github.vrcmteam.vrcm.presentation.supports.WebIcons
-import io.github.vrcmteam.vrcm.presentation.supports.rememberConsumeRemainingUpwardScrollConnection
-import io.github.vrcmteam.vrcm.network.api.users.data.LimitedUserGroup
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
-import io.github.vrcmteam.vrcm.presentation.extensions.getInsetPadding
-import io.github.vrcmteam.vrcm.network.api.worlds.data.FavoritedWorld
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarProfileScreen
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.currentSessionDeletedAvatarIds
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.data.AvatarProfileVo
-import io.github.vrcmteam.vrcm.service.BoopResult
-import io.github.vrcmteam.vrcm.service.data.ContentReportType
-import io.github.vrcmteam.vrcm.service.data.ReportTarget
-import io.github.vrcmteam.vrcm.service.InviteMessageAction
-import io.github.vrcmteam.vrcm.service.FriendActivityEvent
-import io.github.vrcmteam.vrcm.service.FriendActivityEventType
+import com.vrcn.app.presentation.navigation.LocalNavigator
+import com.vrcn.app.presentation.navigation.currentOrThrow
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.getAppPlatform
+import com.vrcn.app.network.api.attributes.FavoriteType
+import com.vrcn.app.network.api.users.data.PlayerInteractionOverride
+import com.vrcn.app.network.api.attributes.FriendRequestStatus.*
+import com.vrcn.app.network.api.files.resolveOriginalImageUrl
+import com.vrcn.app.presentation.compoments.*
+import com.vrcn.app.presentation.compoments.isHiddenWorld
+import com.vrcn.app.presentation.compoments.ToastText
+import com.vrcn.app.presentation.extensions.currentNavigator
+import com.vrcn.app.presentation.extensions.enableIf
+import com.vrcn.app.presentation.extensions.openUrl
+import com.vrcn.app.presentation.screens.auth.AuthAnimeScreen
+import com.vrcn.app.presentation.screens.gallery.GalleryScreen
+import com.vrcn.app.presentation.screens.gallery.GalleryPickerScreen
+import com.vrcn.app.presentation.screens.home.data.FriendLocation
+import com.vrcn.app.presentation.screens.group.GroupProfileScreen
+import com.vrcn.app.presentation.screens.group.data.GroupProfileVo
+import com.vrcn.app.presentation.screens.user.data.UserProfileVo
+import com.vrcn.app.presentation.screens.world.RecentWorldsScreen
+import com.vrcn.app.presentation.screens.world.WorldProfileScreen
+import com.vrcn.app.presentation.screens.world.components.FavoriteGroupBottomSheet
+import com.vrcn.app.presentation.screens.world.data.WorldProfileVo
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.presentation.supports.LanguageIcons
+import com.vrcn.app.presentation.supports.WebIcons
+import com.vrcn.app.presentation.supports.rememberConsumeRemainingUpwardScrollConnection
+import com.vrcn.app.network.api.users.data.LimitedUserGroup
+import com.vrcn.app.network.api.worlds.data.WorldData
+import com.vrcn.app.presentation.extensions.getInsetPadding
+import com.vrcn.app.network.api.worlds.data.FavoritedWorld
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.presentation.screens.avatar.AvatarProfileScreen
+import com.vrcn.app.presentation.screens.avatar.currentSessionDeletedAvatarIds
+import com.vrcn.app.presentation.screens.avatar.data.AvatarProfileVo
+import com.vrcn.app.service.BoopResult
+import com.vrcn.app.service.data.ContentReportType
+import com.vrcn.app.service.data.ReportTarget
+import com.vrcn.app.service.InviteMessageAction
+import com.vrcn.app.service.FriendActivityEvent
+import com.vrcn.app.service.FriendActivityEventType
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -1079,8 +1080,8 @@ private fun ColumnScope.ProfileContent(
     createdWorlds: List<WorldData>,
     createdAvatars: List<AvatarData>,
     favoritedWorlds: List<Pair<String, List<FavoritedWorld>>>,
-    friendActivitySummary: io.github.vrcmteam.vrcm.service.FriendActivitySummary?,
-    friendActivityEvents: List<io.github.vrcmteam.vrcm.service.FriendActivityEvent>,
+    friendActivitySummary: com.vrcn.app.service.FriendActivitySummary?,
+    friendActivityEvents: List<com.vrcn.app.service.FriendActivityEvent>,
     contentMinHeight: Dp,
     animateGroupEntrance: Boolean,
     onLoadWorlds: () -> Unit,
@@ -2028,16 +2029,31 @@ private fun UserProfileIdentity(
     userProfileVO: UserProfileVo,
     sharedUserId: String,
 ) {
+    val scope = rememberCoroutineScope()
+    val levelSystem = koinInject<com.vrcn.app.service.LevelSystem>()
+    var level by remember { mutableIntStateOf(levelSystem.level) }
+    var exp by remember { mutableLongStateOf(levelSystem.exp) }
+    var vCoins by remember { mutableIntStateOf(levelSystem.vCoins) }
+    var streak by remember { mutableIntStateOf(levelSystem.signInStreak) }
+    val todaySigned = remember(levelSystem.lastSignInDate) {
+        levelSystem.lastSignInDate == levelSystem.today()
+    }
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
+        if (userProfileVO.isSelf) {
+            VCoinsText(vCoins)
+        }
         UserInfoRow(
             user = userProfileVO,
             canCopy = true,
             sharedUserId = sharedUserId,
             pronouns = userProfileVO.pronouns,
+            trailingAfterName = if (userProfileVO.isSelf) {
+            { LevelBadge(level) }
+        } else null,
         )
         UserStatusRow(
             canCopy = true,
@@ -2045,6 +2061,31 @@ private fun UserProfileIdentity(
             sharedUserId = sharedUserId,
         )
         LangAndLinkRow(userProfileVO)
+        if (userProfileVO.isSelf) {
+            SignInSection(
+                streak = streak,
+                canSignIn = !todaySigned,
+                onSignIn = {
+                    scope.launch {
+                        val result = levelSystem.signInToday()
+                        if (result != null) {
+                            level = levelSystem.level
+                            exp = levelSystem.exp
+                            vCoins = levelSystem.vCoins
+                            streak = result.newStreak
+                            SharedFlowCentre.toastText.emit(
+                                ToastText.Success("签到成功：+${result.rewardExp}经验 +${result.rewardCoins}V币"),
+                            )
+                        }
+                    }
+                },
+            )
+            LevelProgressRow(
+                level = level,
+                exp = exp,
+                expToNext = levelSystem.expToNext(level),
+            )
+        }
     }
 }
 

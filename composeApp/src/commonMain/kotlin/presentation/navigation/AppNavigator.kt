@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.navigation
+package com.vrcn.app.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ProvidableCompositionLocal
@@ -40,7 +40,7 @@ val AppRoute.pane: AppRoutePane
         else -> AppRoutePane.FullWindow
     }
 
-private const val AppListDetailSceneKey = "vrcm:list-detail"
+private const val AppListDetailSceneKey = "vrcn:list-detail"
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 internal fun AppRoute.adaptivePaneMetadata(

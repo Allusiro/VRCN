@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.network.api.prints.PrintsApi
-import io.github.vrcmteam.vrcm.network.api.prints.data.PrintData
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
+import com.vrcn.app.network.api.prints.PrintsApi
+import com.vrcn.app.network.api.prints.data.PrintData
+import com.vrcn.app.network.supports.VRCApiException
 import kotlinx.coroutines.CancellationException
 import kotlinx.io.IOException
 

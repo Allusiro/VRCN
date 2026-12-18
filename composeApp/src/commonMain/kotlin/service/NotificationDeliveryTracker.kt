@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
 /**
  * Tracks the notification event represented by legacy and V2 Pipeline payloads.

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
@@ -10,9 +10,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.network.api.attributes.RegionType
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.supports.RegionIcons
+import com.vrcn.app.network.api.attributes.RegionType
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.supports.RegionIcons
 import org.jetbrains.compose.resources.painterResource
 
 @Composable

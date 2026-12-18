@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.presentation.settings
+package com.vrcn.app.presentation.settings
 
-import io.github.vrcmteam.vrcm.presentation.settings.data.SettingsVo
-import io.github.vrcmteam.vrcm.presentation.settings.locale.LanguageTag
-import io.github.vrcmteam.vrcm.presentation.settings.theme.ThemeColor
-import io.github.vrcmteam.vrcm.storage.SettingsDao
-import io.github.vrcmteam.vrcm.storage.data.SettingsData
+import com.vrcn.app.presentation.settings.data.SettingsVo
+import com.vrcn.app.presentation.settings.locale.LanguageTag
+import com.vrcn.app.presentation.settings.theme.ThemeColor
+import com.vrcn.app.storage.SettingsDao
+import com.vrcn.app.storage.data.SettingsData
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

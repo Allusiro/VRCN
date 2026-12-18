@@ -1,20 +1,20 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.pager
+package com.vrcn.app.presentation.screens.home.pager
 
 import androidx.compose.runtime.*
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.attributes.BlueprintType
-import io.github.vrcmteam.vrcm.network.api.attributes.LocationType
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
-import io.github.vrcmteam.vrcm.network.api.groups.GroupsApi
-import io.github.vrcmteam.vrcm.network.api.instances.InstancesApi
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
-import io.github.vrcmteam.vrcm.presentation.extensions.onApiFailure
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.FriendLocation
-import io.github.vrcmteam.vrcm.presentation.screens.home.data.HomeInstanceVo
-import io.github.vrcmteam.vrcm.service.AuthService
-import io.github.vrcmteam.vrcm.service.FriendService
-import io.github.vrcmteam.vrcm.service.FriendPresence
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.attributes.BlueprintType
+import com.vrcn.app.network.api.attributes.LocationType
+import com.vrcn.app.network.api.friends.date.FriendData
+import com.vrcn.app.network.api.groups.GroupsApi
+import com.vrcn.app.network.api.instances.InstancesApi
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.presentation.compoments.ToastText
+import com.vrcn.app.presentation.extensions.onApiFailure
+import com.vrcn.app.presentation.screens.home.data.FriendLocation
+import com.vrcn.app.presentation.screens.home.data.HomeInstanceVo
+import com.vrcn.app.service.AuthService
+import com.vrcn.app.service.FriendService
+import com.vrcn.app.service.FriendPresence
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -404,7 +404,7 @@ private fun syncFriends(location: FriendLocation, group: FriendLocationGroup) {
     location.travelingIds.value = group.travelingIds
 }
 
-private fun io.github.vrcmteam.vrcm.network.api.auth.data.CurrentUserData.toFriendData(
+private fun com.vrcn.app.network.api.auth.data.CurrentUserData.toFriendData(
     presence: FriendPresence,
     effectiveLocation: String,
 ) = FriendData(

@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.files.FileApi
-import io.github.vrcmteam.vrcm.network.api.files.data.PlatformFileSize
-import io.github.vrcmteam.vrcm.network.api.files.data.PlatformType
-import io.github.vrcmteam.vrcm.network.api.worlds.data.UnityPackage
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.files.FileApi
+import com.vrcn.app.network.api.files.data.PlatformFileSize
+import com.vrcn.app.network.api.files.data.PlatformType
+import com.vrcn.app.network.api.worlds.data.UnityPackage
+import com.vrcn.app.network.api.worlds.data.WorldData
+import com.vrcn.app.presentation.compoments.ToastText
 import io.ktor.http.Url
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async

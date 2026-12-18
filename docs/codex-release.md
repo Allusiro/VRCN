@@ -10,7 +10,7 @@
 - Android 产物需要 Android SDK/JDK 以及项目要求的签名配置；未配置签名时，Gradle 会按仓库现有规则构建。
 - iOS IPA 只能在 macOS + Xcode 上生成，脚本使用无签名 archive，再调用 `iosApp/package-ipa.sh` 进行 ad-hoc 打包。
 - Desktop 只生成当前操作系统支持的安装包：macOS 为 DMG，Linux 为 DEB，Windows 为 MSI。Windows 若找到 Inno Setup，还会额外生成 `VRCN-v<version>-setup.exe`。
-- `--publish` 需要 GitHub Token，并拥有仓库 `contents: write` 权限。脚本优先使用 `GH_TOKEN` 或 `GITHUB_TOKEN`；都未设置时自动读取本机 GitHub CLI 或 Git Credential Helper（macOS Keychain 等）的登录凭据。仓库默认是 `vrcn-team/VRCN`，可用 `GITHUB_REPOSITORY` 覆盖。
+- `--publish` 需要 GitHub Token，并拥有仓库 `contents: write` 权限。脚本优先使用 `GH_TOKEN` 或 `GITHUB_TOKEN`；都未设置时自动读取本机 GitHub CLI 或 Git Credential Helper（macOS Keychain 等）的登录凭据。仓库默认是 `Allusiro/VRCN`，可用 `GITHUB_REPOSITORY` 覆盖。
 
 ## 使用
 

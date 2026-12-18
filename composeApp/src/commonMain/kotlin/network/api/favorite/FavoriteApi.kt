@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm.network.api.favorite
+package com.vrcn.app.network.api.favorite
 
-import io.github.vrcmteam.vrcm.core.extensions.fetchDataList
-import io.github.vrcmteam.vrcm.network.api.attributes.*
-import io.github.vrcmteam.vrcm.network.api.favorite.data.AddFavoriteRequest
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteData
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteGroupData
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteLimits
-import io.github.vrcmteam.vrcm.network.api.favorite.data.UpdateFavoriteGroupRequest
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.core.extensions.fetchDataList
+import com.vrcn.app.network.api.attributes.*
+import com.vrcn.app.network.api.favorite.data.AddFavoriteRequest
+import com.vrcn.app.network.api.favorite.data.FavoriteData
+import com.vrcn.app.network.api.favorite.data.FavoriteGroupData
+import com.vrcn.app.network.api.favorite.data.FavoriteLimits
+import com.vrcn.app.network.api.favorite.data.UpdateFavoriteGroupRequest
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.request.*

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.avatar
+package com.vrcn.app.presentation.screens.avatar
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,37 +26,37 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import io.github.vinceglb.filekit.name
 import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppActivityIndicator
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppAlert
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppButtonStyle
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppDivider
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppFilterChip
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppMenuItem
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppPopUpButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSegment
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSegmentedRow
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSheet
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSheetValue
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTextField
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.designsystem.LocalContentColor
-import io.github.vrcmteam.vrcm.presentation.designsystem.rememberAppSheetState
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.data.AvatarProfileVo
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.galleryImagePickerType
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PreparedImage
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageFailure
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageProcessor
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.SelectedImage
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.localizedMessage
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.readBoundedBytes
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.readSelectedImage
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.settings.locale.LocaleStrings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.presentation.supports.rememberConsumeRemainingUpwardScrollConnection
+import com.vrcn.app.presentation.designsystem.AppActivityIndicator
+import com.vrcn.app.presentation.designsystem.AppAlert
+import com.vrcn.app.presentation.designsystem.AppButton
+import com.vrcn.app.presentation.designsystem.AppButtonStyle
+import com.vrcn.app.presentation.designsystem.AppDivider
+import com.vrcn.app.presentation.designsystem.AppFilterChip
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppMenuItem
+import com.vrcn.app.presentation.designsystem.AppPopUpButton
+import com.vrcn.app.presentation.designsystem.AppSegment
+import com.vrcn.app.presentation.designsystem.AppSegmentedRow
+import com.vrcn.app.presentation.designsystem.AppSheet
+import com.vrcn.app.presentation.designsystem.AppSheetValue
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTextField
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.designsystem.LocalContentColor
+import com.vrcn.app.presentation.designsystem.rememberAppSheetState
+import com.vrcn.app.presentation.screens.avatar.data.AvatarProfileVo
+import com.vrcn.app.presentation.screens.gallery.galleryImagePickerType
+import com.vrcn.app.presentation.screens.gallery.editor.PreparedImage
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageFailure
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageProcessor
+import com.vrcn.app.presentation.screens.gallery.editor.SelectedImage
+import com.vrcn.app.presentation.screens.gallery.editor.localizedMessage
+import com.vrcn.app.presentation.screens.gallery.editor.readBoundedBytes
+import com.vrcn.app.presentation.screens.gallery.readSelectedImage
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.settings.locale.LocaleStrings
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.presentation.supports.rememberConsumeRemainingUpwardScrollConnection
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -612,7 +612,7 @@ private fun AvatarImpostorSection(
 }
 
 private fun String.localizedImpostorState(
-    locale: io.github.vrcmteam.vrcm.presentation.settings.locale.LocaleStrings,
+    locale: com.vrcn.app.presentation.settings.locale.LocaleStrings,
 ): String = when (lowercase()) {
     "queued", "pending" -> locale.avatarImpostorStatusQueued
     "processing", "running", "in_progress", "in-progress" ->
@@ -625,7 +625,7 @@ private fun String.localizedImpostorState(
 }
 
 private fun AvatarImpostorFailure.localizedMessage(
-    locale: io.github.vrcmteam.vrcm.presentation.settings.locale.LocaleStrings,
+    locale: com.vrcn.app.presentation.settings.locale.LocaleStrings,
 ): String = when (this) {
     AvatarImpostorFailure.Authentication -> locale.avatarImpostorAuthenticationFailed
     AvatarImpostorFailure.Permission -> locale.avatarImpostorPermissionFailed
@@ -661,7 +661,7 @@ private fun AvatarStyleDropdown(
     label: String,
     currentStyle: String?,
     choice: AvatarStyleChoice,
-    options: List<io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarStyle>,
+    options: List<com.vrcn.app.network.api.avatars.data.AvatarStyle>,
     noneLabel: String,
     enabled: Boolean,
     onChoice: (AvatarStyleChoice) -> Unit,

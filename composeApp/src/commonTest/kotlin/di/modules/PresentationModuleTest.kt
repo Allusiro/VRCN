@@ -1,55 +1,55 @@
-package io.github.vrcmteam.vrcm.di.modules
+package com.vrcn.app.di.modules
 
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.viewModelScope
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.network.api.auth.data.CurrentUserData
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarFallbackSetter
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarFallbackUserContext
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarFallbackResponse
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AuthenticatedAvatarDeletion
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarDeleter
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarImpostorDeletionSource
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarProfileLoader
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarGalleryLoader
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarProfileScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarCoverFile
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarEditor
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarModerationSource
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarMetadataUpdateResponse
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarStylesResponse
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarImpostorBuilder
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarPublicationResponse
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarSelector
-import io.github.vrcmteam.vrcm.presentation.screens.avatar.AvatarUserContext
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarUpdateData
-import io.github.vrcmteam.vrcm.network.api.attributes.FavoriteType
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteData
-import io.github.vrcmteam.vrcm.network.api.favorite.data.FavoriteGroupData
-import io.github.vrcmteam.vrcm.presentation.favorites.FavoriteEntrySource
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GalleryDataSource
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.GalleryScreenModel
-import io.github.vrcmteam.vrcm.network.api.files.data.FileData
-import io.github.vrcmteam.vrcm.network.api.files.data.FileTagType
-import io.github.vrcmteam.vrcm.network.api.prints.data.PrintData
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.DecodedImage
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.CropRenderRequest
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.DecodeRequest
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PlatformImageCodec
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageProcessor
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.MeetupCardScreenModel
-import io.github.vrcmteam.vrcm.service.FallbackAvatarUpdateResult
-import io.github.vrcmteam.vrcm.service.SessionBoundResponse
-import io.github.vrcmteam.vrcm.service.meetup.MeetupCardRepository
-import io.github.vrcmteam.vrcm.service.meetup.MeetupCardState
-import io.github.vrcmteam.vrcm.service.meetup.MeetupPhotoCandidate
-import io.github.vrcmteam.vrcm.service.meetup.MeetupPhotoTarget
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardConfig
-import io.github.vrcmteam.vrcm.storage.meetup.defaultMeetupCardConfig
-import io.github.vrcmteam.vrcm.testing.MainDispatcherTest
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.network.api.auth.data.CurrentUserData
+import com.vrcn.app.presentation.screens.avatar.AvatarFallbackSetter
+import com.vrcn.app.presentation.screens.avatar.AvatarFallbackUserContext
+import com.vrcn.app.presentation.screens.avatar.AvatarFallbackResponse
+import com.vrcn.app.presentation.screens.avatar.AuthenticatedAvatarDeletion
+import com.vrcn.app.presentation.screens.avatar.AvatarDeleter
+import com.vrcn.app.presentation.screens.avatar.AvatarImpostorDeletionSource
+import com.vrcn.app.presentation.screens.avatar.AvatarProfileLoader
+import com.vrcn.app.presentation.screens.avatar.AvatarGalleryLoader
+import com.vrcn.app.presentation.screens.avatar.AvatarProfileScreenModel
+import com.vrcn.app.presentation.screens.avatar.AvatarCoverFile
+import com.vrcn.app.presentation.screens.avatar.AvatarEditor
+import com.vrcn.app.presentation.screens.avatar.AvatarModerationSource
+import com.vrcn.app.presentation.screens.avatar.AvatarMetadataUpdateResponse
+import com.vrcn.app.presentation.screens.avatar.AvatarStylesResponse
+import com.vrcn.app.presentation.screens.avatar.AvatarImpostorBuilder
+import com.vrcn.app.presentation.screens.avatar.AvatarPublicationResponse
+import com.vrcn.app.presentation.screens.avatar.AvatarSelector
+import com.vrcn.app.presentation.screens.avatar.AvatarUserContext
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.network.api.avatars.data.AvatarUpdateData
+import com.vrcn.app.network.api.attributes.FavoriteType
+import com.vrcn.app.network.api.favorite.data.FavoriteData
+import com.vrcn.app.network.api.favorite.data.FavoriteGroupData
+import com.vrcn.app.presentation.favorites.FavoriteEntrySource
+import com.vrcn.app.presentation.screens.gallery.GalleryDataSource
+import com.vrcn.app.presentation.screens.gallery.GalleryScreenModel
+import com.vrcn.app.network.api.files.data.FileData
+import com.vrcn.app.network.api.files.data.FileTagType
+import com.vrcn.app.network.api.prints.data.PrintData
+import com.vrcn.app.presentation.screens.gallery.editor.DecodedImage
+import com.vrcn.app.presentation.screens.gallery.editor.CropRenderRequest
+import com.vrcn.app.presentation.screens.gallery.editor.DecodeRequest
+import com.vrcn.app.presentation.screens.gallery.editor.PlatformImageCodec
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageProcessor
+import com.vrcn.app.presentation.screens.meetup.MeetupCardScreenModel
+import com.vrcn.app.service.FallbackAvatarUpdateResult
+import com.vrcn.app.service.SessionBoundResponse
+import com.vrcn.app.service.meetup.MeetupCardRepository
+import com.vrcn.app.service.meetup.MeetupCardState
+import com.vrcn.app.service.meetup.MeetupPhotoCandidate
+import com.vrcn.app.service.meetup.MeetupPhotoTarget
+import com.vrcn.app.storage.meetup.MeetupCardConfig
+import com.vrcn.app.storage.meetup.defaultMeetupCardConfig
+import com.vrcn.app.testing.MainDispatcherTest
 import kotlinx.coroutines.CompletableJob
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.joinAll
@@ -326,16 +326,16 @@ private data object EmptyAvatarImpostorDeletionSource : AvatarImpostorDeletionSo
 
 private data object EmptyAvatarImpostorBuilder : AvatarImpostorBuilder {
     override suspend fun enqueue(
-        sessionToken: io.github.vrcmteam.vrcm.core.shared.AccountSessionToken,
+        sessionToken: com.vrcn.app.core.shared.AccountSessionToken,
         avatarId: String,
     ) = null
 
     override suspend fun queueStats(
-        sessionToken: io.github.vrcmteam.vrcm.core.shared.AccountSessionToken,
+        sessionToken: com.vrcn.app.core.shared.AccountSessionToken,
     ) = null
 
     override fun isCurrentSession(
-        sessionToken: io.github.vrcmteam.vrcm.core.shared.AccountSessionToken,
+        sessionToken: com.vrcn.app.core.shared.AccountSessionToken,
     ) = false
 }
 

@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.service.meetup
+package com.vrcn.app.service.meetup
 
-import io.github.vrcmteam.vrcm.network.api.profile.ProfileAppearanceApi
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PrintImageLimits
+import com.vrcn.app.network.api.profile.ProfileAppearanceApi
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.presentation.screens.gallery.editor.PrintImageLimits
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope

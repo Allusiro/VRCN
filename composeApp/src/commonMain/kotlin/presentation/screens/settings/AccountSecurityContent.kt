@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.settings
+package com.vrcn.app.presentation.screens.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -9,18 +9,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.presentation.compoments.UserStateIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppRow
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppSectionFooter
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.navigation.LocalNavigator
-import io.github.vrcmteam.vrcm.presentation.navigation.currentOrThrow
-import io.github.vrcmteam.vrcm.presentation.screens.auth.AccountLoginScreen
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.service.AuthService
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.presentation.compoments.UserStateIcon
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppRow
+import com.vrcn.app.presentation.designsystem.AppSectionFooter
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.navigation.LocalNavigator
+import com.vrcn.app.presentation.navigation.currentOrThrow
+import com.vrcn.app.presentation.screens.auth.AccountLoginScreen
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.service.AuthService
 import org.koin.compose.koinInject
 
 @Composable

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup.display
+package com.vrcn.app.presentation.screens.meetup.display
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -40,31 +40,31 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.core.extensions.saveImageBytesToGallery
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.getAppPlatform
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
-import io.github.vrcmteam.vrcm.presentation.compoments.sharedBoundsBy
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppActivityIndicator
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppControlContext
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIconButton
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppText
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.designsystem.LocalAppControlContext
-import io.github.vrcmteam.vrcm.presentation.designsystem.LocalContentColor
-import io.github.vrcmteam.vrcm.presentation.designsystem.LocalGlassBackdrop
-import io.github.vrcmteam.vrcm.presentation.designsystem.glassBackdropSource
-import io.github.vrcmteam.vrcm.presentation.designsystem.rememberGlassBackdrop
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.PlatformImageCodec
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.MeetupCardCanvas
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.MeetupCardResizeMode
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.MeetupCardScreenModel
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.meetupCardSharedKey
-import io.github.vrcmteam.vrcm.presentation.screens.meetup.rotateClockwise
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
-import io.github.vrcmteam.vrcm.presentation.supports.AppIcons
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupOrientation
+import com.vrcn.app.core.extensions.saveImageBytesToGallery
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.getAppPlatform
+import com.vrcn.app.presentation.compoments.ToastText
+import com.vrcn.app.presentation.compoments.sharedBoundsBy
+import com.vrcn.app.presentation.designsystem.AppActivityIndicator
+import com.vrcn.app.presentation.designsystem.AppControlContext
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppIconButton
+import com.vrcn.app.presentation.designsystem.AppText
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.designsystem.LocalAppControlContext
+import com.vrcn.app.presentation.designsystem.LocalContentColor
+import com.vrcn.app.presentation.designsystem.LocalGlassBackdrop
+import com.vrcn.app.presentation.designsystem.glassBackdropSource
+import com.vrcn.app.presentation.designsystem.rememberGlassBackdrop
+import com.vrcn.app.presentation.screens.gallery.editor.PlatformImageCodec
+import com.vrcn.app.presentation.screens.meetup.MeetupCardCanvas
+import com.vrcn.app.presentation.screens.meetup.MeetupCardResizeMode
+import com.vrcn.app.presentation.screens.meetup.MeetupCardScreenModel
+import com.vrcn.app.presentation.screens.meetup.meetupCardSharedKey
+import com.vrcn.app.presentation.screens.meetup.rotateClockwise
+import com.vrcn.app.presentation.settings.locale.strings
+import com.vrcn.app.presentation.supports.AppIcons
+import com.vrcn.app.storage.meetup.MeetupOrientation
 import kotlinx.coroutines.launch
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
@@ -358,4 +358,4 @@ private fun Modifier.meetupControlPadding(insets: MeetupViewportInsets): Modifie
 /** 每次保存都带时间戳，避免相册里同名互相覆盖。 */
 @OptIn(ExperimentalTime::class)
 private fun meetupCardImageFileName(ownerUserId: String): String =
-    "VRCM_${ownerUserId}_${Clock.System.now().toEpochMilliseconds()}.png"
+    "VRCN_${ownerUserId}_${Clock.System.now().toEpochMilliseconds()}.png"

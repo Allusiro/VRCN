@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.presentation.screens.world
+package com.vrcn.app.presentation.screens.world
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.service.HomeWorldUserContext
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.service.HomeWorldUserContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

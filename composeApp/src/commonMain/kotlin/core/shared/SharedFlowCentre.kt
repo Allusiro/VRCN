@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.core.shared
+package com.vrcn.app.core.shared
 
-import io.github.vrcmteam.vrcm.network.websocket.data.WebSocketEvent
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
-import io.github.vrcmteam.vrcm.service.data.AccountDto
+import com.vrcn.app.network.websocket.data.WebSocketEvent
+import com.vrcn.app.presentation.compoments.ToastText
+import com.vrcn.app.service.data.AccountDto
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.channels.BufferOverflow

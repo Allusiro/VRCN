@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.network.api.instances
+package com.vrcn.app.network.api.instances
 
-import io.github.vrcmteam.vrcm.network.api.attributes.AccessType
-import io.github.vrcmteam.vrcm.network.api.attributes.RegionType
-import io.github.vrcmteam.vrcm.network.api.instances.data.InstanceCreationOptions
-import io.github.vrcmteam.vrcm.network.api.instances.data.MinimumAvatarPerformance
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
+import com.vrcn.app.network.api.attributes.AccessType
+import com.vrcn.app.network.api.attributes.RegionType
+import com.vrcn.app.network.api.instances.data.InstanceCreationOptions
+import com.vrcn.app.network.api.instances.data.MinimumAvatarPerformance
+import com.vrcn.app.network.supports.VRCApiException
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond

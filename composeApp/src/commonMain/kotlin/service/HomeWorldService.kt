@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.network.api.users.data.CurrentUpdateUserData
-import io.github.vrcmteam.vrcm.network.api.users.data.UpdateUserInfoData
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.network.api.users.data.CurrentUpdateUserData
+import com.vrcn.app.network.api.users.data.UpdateUserInfoData
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine

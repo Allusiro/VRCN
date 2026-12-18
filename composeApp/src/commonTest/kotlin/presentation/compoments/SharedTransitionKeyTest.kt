@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.presentation.compoments
+package com.vrcn.app.presentation.compoments
 
-import io.github.vrcmteam.vrcm.presentation.screens.auth.StartupAnimeScreen
+import com.vrcn.app.presentation.screens.auth.StartupAnimeScreen
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs

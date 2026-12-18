@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home.data
+package com.vrcn.app.presentation.screens.home.data
 
-import io.github.vrcmteam.vrcm.network.api.notification.data.NotificationData
-import io.github.vrcmteam.vrcm.network.api.notification.data.NotificationDataV2
-import io.github.vrcmteam.vrcm.network.api.notification.data.resolveNotificationGroupId
-import io.github.vrcmteam.vrcm.service.OfficialLinkType
-import io.github.vrcmteam.vrcm.service.parseOfficialId
-import io.github.vrcmteam.vrcm.service.parseOfficialLink
+import com.vrcn.app.network.api.notification.data.NotificationData
+import com.vrcn.app.network.api.notification.data.NotificationDataV2
+import com.vrcn.app.network.api.notification.data.resolveNotificationGroupId
+import com.vrcn.app.service.OfficialLinkType
+import com.vrcn.app.service.parseOfficialId
+import com.vrcn.app.service.parseOfficialLink
 import io.ktor.http.URLProtocol
 import io.ktor.http.Url
 

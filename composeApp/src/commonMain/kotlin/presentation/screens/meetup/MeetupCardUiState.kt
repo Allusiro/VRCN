@@ -1,11 +1,11 @@
-package io.github.vrcmteam.vrcm.presentation.screens.meetup
+package com.vrcn.app.presentation.screens.meetup
 
-import io.github.vrcmteam.vrcm.service.meetup.DecorationSlot
-import io.github.vrcmteam.vrcm.service.meetup.MeetupRefreshResult
-import io.github.vrcmteam.vrcm.service.meetup.ResolvedDecoration
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCardConfig
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupCrop
-import io.github.vrcmteam.vrcm.storage.meetup.MeetupOrientation
+import com.vrcn.app.service.meetup.DecorationSlot
+import com.vrcn.app.service.meetup.MeetupRefreshResult
+import com.vrcn.app.service.meetup.ResolvedDecoration
+import com.vrcn.app.storage.meetup.MeetupCardConfig
+import com.vrcn.app.storage.meetup.MeetupCrop
+import com.vrcn.app.storage.meetup.MeetupOrientation
 
 /** 身份卡展示页与编辑页共享的唯一 UI state。 */
 data class MeetupCardUiState(

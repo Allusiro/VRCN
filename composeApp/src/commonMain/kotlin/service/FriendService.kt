@@ -1,28 +1,28 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.AccountWebSocketEvent
-import io.github.vrcmteam.vrcm.core.shared.AuthenticatedAccount
-import io.github.vrcmteam.vrcm.network.api.attributes.LocationType
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.attributes.VRChatResponse
-import io.github.vrcmteam.vrcm.network.api.auth.data.CurrentUserData
-import io.github.vrcmteam.vrcm.network.api.friends.FriendsApi
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
-import io.github.vrcmteam.vrcm.network.supports.VRCApiException
-import io.github.vrcmteam.vrcm.network.websocket.data.content.FriendActiveContent
-import io.github.vrcmteam.vrcm.network.websocket.data.content.FriendLocationContent
-import io.github.vrcmteam.vrcm.network.websocket.data.content.FriendOfflineContent
-import io.github.vrcmteam.vrcm.network.websocket.data.content.FriendOnlineContent
-import io.github.vrcmteam.vrcm.network.websocket.data.content.FriendUpdateContent
-import io.github.vrcmteam.vrcm.network.websocket.data.content.UserLocationContent
-import io.github.vrcmteam.vrcm.network.websocket.data.type.FriendEvents
-import io.github.vrcmteam.vrcm.presentation.compoments.ToastText
-import io.github.vrcmteam.vrcm.storage.FriendListCacheStore
-import io.github.vrcmteam.vrcm.storage.AccountCacheManager
-import io.github.vrcmteam.vrcm.storage.AccountCacheWriteToken
-import io.github.vrcmteam.vrcm.storage.data.FriendListCache
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.AccountWebSocketEvent
+import com.vrcn.app.core.shared.AuthenticatedAccount
+import com.vrcn.app.network.api.attributes.LocationType
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.attributes.VRChatResponse
+import com.vrcn.app.network.api.auth.data.CurrentUserData
+import com.vrcn.app.network.api.friends.FriendsApi
+import com.vrcn.app.network.api.friends.date.FriendData
+import com.vrcn.app.network.supports.VRCApiException
+import com.vrcn.app.network.websocket.data.content.FriendActiveContent
+import com.vrcn.app.network.websocket.data.content.FriendLocationContent
+import com.vrcn.app.network.websocket.data.content.FriendOfflineContent
+import com.vrcn.app.network.websocket.data.content.FriendOnlineContent
+import com.vrcn.app.network.websocket.data.content.FriendUpdateContent
+import com.vrcn.app.network.websocket.data.content.UserLocationContent
+import com.vrcn.app.network.websocket.data.type.FriendEvents
+import com.vrcn.app.presentation.compoments.ToastText
+import com.vrcn.app.storage.FriendListCacheStore
+import com.vrcn.app.storage.AccountCacheManager
+import com.vrcn.app.storage.AccountCacheWriteToken
+import com.vrcn.app.storage.data.FriendListCache
 import io.ktor.http.HttpStatusCode
 import kotlinx.atomicfu.atomic
 import kotlinx.atomicfu.locks.SynchronizedObject
@@ -785,7 +785,7 @@ private fun presenceLocation(world: String, instance: String): String = when {
     else -> instance
 }
 
-private fun io.github.vrcmteam.vrcm.network.api.auth.data.Presence.toFriendPresence() =
+private fun com.vrcn.app.network.api.auth.data.Presence.toFriendPresence() =
     FriendPresence(
         location = presenceLocation(world, instance),
         travelingToLocation = presenceLocation(travelingToWorld, travelingToInstance),

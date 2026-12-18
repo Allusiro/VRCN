@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.presentation.supports
+package com.vrcn.app.presentation.supports
 
-import io.github.vrcmteam.vrcm.network.api.attributes.RegionType
-import io.github.vrcmteam.vrcm.network.api.attributes.RegionType.*
+import com.vrcn.app.network.api.attributes.RegionType
+import com.vrcn.app.network.api.attributes.RegionType.*
 import org.jetbrains.compose.resources.DrawableResource
-import vrcm.composeapp.generated.resources.Res
-import vrcm.composeapp.generated.resources.region_eu
-import vrcm.composeapp.generated.resources.region_jp
-import vrcm.composeapp.generated.resources.region_us
+import vrcn.composeapp.generated.resources.Res
+import vrcn.composeapp.generated.resources.region_eu
+import vrcn.composeapp.generated.resources.region_jp
+import vrcn.composeapp.generated.resources.region_us
 
 object RegionIcons {
 

@@ -1,8 +1,8 @@
-package io.github.vrcmteam.vrcm.presentation.screens.avatar.data
+package com.vrcn.app.presentation.screens.avatar.data
 
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.network.api.avatars.data.hasImpostor
-import io.github.vrcmteam.vrcm.network.api.avatars.data.playableUnityPackages
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.network.api.avatars.data.hasImpostor
+import com.vrcn.app.network.api.avatars.data.playableUnityPackages
 import kotlinx.serialization.Serializable
 
 @Serializable

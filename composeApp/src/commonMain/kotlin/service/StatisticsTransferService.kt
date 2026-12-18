@@ -1,14 +1,14 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.core.shared.SharedFlowCentre
-import io.github.vrcmteam.vrcm.storage.FriendActivityWriteToken
-import io.github.vrcmteam.vrcm.storage.RoomFriendActivityStore
-import io.github.vrcmteam.vrcm.storage.StatisticsArchive
-import io.github.vrcmteam.vrcm.storage.StatisticsSnapshot
-import io.github.vrcmteam.vrcm.storage.StatisticsTransferException
-import io.github.vrcmteam.vrcm.storage.StatisticsTransferFailure
-import io.github.vrcmteam.vrcm.storage.statisticsSQLiteDriver
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.core.shared.SharedFlowCentre
+import com.vrcn.app.storage.FriendActivityWriteToken
+import com.vrcn.app.storage.RoomFriendActivityStore
+import com.vrcn.app.storage.StatisticsArchive
+import com.vrcn.app.storage.StatisticsSnapshot
+import com.vrcn.app.storage.StatisticsTransferException
+import com.vrcn.app.storage.StatisticsTransferFailure
+import com.vrcn.app.storage.statisticsSQLiteDriver
 import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.cacheDir

@@ -1,13 +1,13 @@
-package io.github.vrcmteam.vrcm.service
+package com.vrcn.app.service
 
-import io.github.vrcmteam.vrcm.network.api.avatars.AvatarsApi
-import io.github.vrcmteam.vrcm.network.api.avatars.data.AvatarData
-import io.github.vrcmteam.vrcm.network.api.groups.GroupsApi
-import io.github.vrcmteam.vrcm.network.api.groups.data.GroupData
-import io.github.vrcmteam.vrcm.network.api.users.UsersApi
-import io.github.vrcmteam.vrcm.network.api.users.data.UserData
-import io.github.vrcmteam.vrcm.network.api.worlds.WorldsApi
-import io.github.vrcmteam.vrcm.network.api.worlds.data.WorldData
+import com.vrcn.app.network.api.avatars.AvatarsApi
+import com.vrcn.app.network.api.avatars.data.AvatarData
+import com.vrcn.app.network.api.groups.GroupsApi
+import com.vrcn.app.network.api.groups.data.GroupData
+import com.vrcn.app.network.api.users.UsersApi
+import com.vrcn.app.network.api.users.data.UserData
+import com.vrcn.app.network.api.worlds.WorldsApi
+import com.vrcn.app.network.api.worlds.data.WorldData
 import io.ktor.http.URLProtocol
 import io.ktor.http.Url
 import kotlinx.coroutines.CancellationException
@@ -34,7 +34,7 @@ internal sealed interface OfficialLinkContent {
     data class Avatar(val data: AvatarData) : OfficialLinkContent
 }
 
-/** Parses a standalone ID for a VRChat content type that VRCM can open. */
+/** Parses a standalone ID for a VRChat content type that VRCN can open. */
 internal fun parseOfficialId(value: String): OfficialLinkTarget? {
     val id = value.trim()
     val type = OfficialLinkType.entries.firstOrNull { id.startsWith(it.idPrefix) }

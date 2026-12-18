@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.api.inventory.data
+package com.vrcn.app.network.api.inventory.data
 
 import kotlinx.serialization.Serializable
 

@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.network.websocket
+package com.vrcn.app.network.websocket
 
 import kotlin.test.Test
 import kotlin.test.assertFalse

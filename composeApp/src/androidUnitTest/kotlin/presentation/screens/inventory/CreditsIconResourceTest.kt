@@ -1,12 +1,12 @@
-package io.github.vrcmteam.vrcm.presentation.screens.inventory
+package com.vrcn.app.presentation.screens.inventory
 
 import android.app.Application
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppIcon
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.designsystem.AppIcon
+import com.vrcn.app.presentation.designsystem.AppTheme
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.LocalResourceReader
 import org.jetbrains.compose.resources.ResourceReader
@@ -17,8 +17,8 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows
 import org.robolectric.annotation.Config
-import vrcm.composeapp.generated.resources.Res
-import vrcm.composeapp.generated.resources.vrchat_credits
+import vrcn.composeapp.generated.resources.Res
+import vrcn.composeapp.generated.resources.vrchat_credits
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [35])

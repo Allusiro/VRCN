@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.avatar
+package com.vrcn.app.presentation.screens.avatar
 
 internal object AvatarCoverLimits {
     const val MAX_FILE_BYTES: Long = 10L * 1024L * 1024L

@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.network.api.groups.data
+package com.vrcn.app.network.api.groups.data
 
-import io.github.vrcmteam.vrcm.network.api.attributes.IUser
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.attributes.IUser
+import com.vrcn.app.network.api.attributes.UserStatus
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

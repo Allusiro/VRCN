@@ -1,15 +1,15 @@
-package io.github.vrcmteam.vrcm.network.api.friends
+package com.vrcn.app.network.api.friends
 
-import io.github.vrcmteam.vrcm.core.extensions.fetchDataList
-import io.github.vrcmteam.vrcm.network.api.attributes.AUTH_API_PREFIX
-import io.github.vrcmteam.vrcm.network.api.attributes.FRIENDS_API_PREFIX
-import io.github.vrcmteam.vrcm.network.api.attributes.USER_API_PREFIX
-import io.github.vrcmteam.vrcm.network.api.attributes.VRChatResponse
-import io.github.vrcmteam.vrcm.network.api.attributes.LocationType
-import io.github.vrcmteam.vrcm.network.api.attributes.UserStatus
-import io.github.vrcmteam.vrcm.network.api.friends.date.FriendData
-import io.github.vrcmteam.vrcm.network.api.notification.data.NotificationDataV2
-import io.github.vrcmteam.vrcm.network.extensions.checkSuccess
+import com.vrcn.app.core.extensions.fetchDataList
+import com.vrcn.app.network.api.attributes.AUTH_API_PREFIX
+import com.vrcn.app.network.api.attributes.FRIENDS_API_PREFIX
+import com.vrcn.app.network.api.attributes.USER_API_PREFIX
+import com.vrcn.app.network.api.attributes.VRChatResponse
+import com.vrcn.app.network.api.attributes.LocationType
+import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.friends.date.FriendData
+import com.vrcn.app.network.api.notification.data.NotificationDataV2
+import com.vrcn.app.network.extensions.checkSuccess
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.http.*

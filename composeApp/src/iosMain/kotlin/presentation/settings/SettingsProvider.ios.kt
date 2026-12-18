@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.settings
+package com.vrcn.app.presentation.settings
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable

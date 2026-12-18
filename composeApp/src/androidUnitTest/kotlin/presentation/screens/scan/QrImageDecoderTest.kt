@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.scan
+package com.vrcn.app.presentation.screens.scan
 
 import android.app.Application
 import android.graphics.Bitmap
@@ -6,7 +6,7 @@ import android.graphics.Color
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.RGBLuminanceSource
 import com.google.zxing.qrcode.QRCodeWriter
-import io.github.vrcmteam.vrcm.presentation.screens.gallery.editor.AndroidPlatformImageCodec
+import com.vrcn.app.presentation.screens.gallery.editor.AndroidPlatformImageCodec
 import kotlinx.coroutines.runBlocking
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner

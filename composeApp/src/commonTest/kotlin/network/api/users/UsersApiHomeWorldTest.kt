@@ -1,7 +1,7 @@
-package io.github.vrcmteam.vrcm.network.api.users
+package com.vrcn.app.network.api.users
 
-import io.github.vrcmteam.vrcm.di.modules.createNetworkJson
-import io.github.vrcmteam.vrcm.network.api.users.data.UpdateUserInfoData
+import com.vrcn.app.di.modules.createNetworkJson
+import com.vrcn.app.network.api.users.data.UpdateUserInfoData
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond

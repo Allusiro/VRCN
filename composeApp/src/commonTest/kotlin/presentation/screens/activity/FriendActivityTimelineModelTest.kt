@@ -1,10 +1,10 @@
-package io.github.vrcmteam.vrcm.presentation.screens.activity
+package com.vrcn.app.presentation.screens.activity
 
-import io.github.vrcmteam.vrcm.core.shared.AccountSessionToken
-import io.github.vrcmteam.vrcm.testing.MainDispatcherTest
-import io.github.vrcmteam.vrcm.service.FriendActivityAccessType
-import io.github.vrcmteam.vrcm.service.FriendActivityEvent
-import io.github.vrcmteam.vrcm.service.FriendActivityEventType
+import com.vrcn.app.core.shared.AccountSessionToken
+import com.vrcn.app.testing.MainDispatcherTest
+import com.vrcn.app.service.FriendActivityAccessType
+import com.vrcn.app.service.FriendActivityEvent
+import com.vrcn.app.service.FriendActivityEventType
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

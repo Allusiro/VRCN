@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.scan
+package com.vrcn.app.presentation.screens.scan
 
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -7,8 +7,8 @@ import androidx.compose.ui.uikit.LocalUIViewController
 import androidx.compose.ui.viewinterop.UIKitInteropInteractionMode
 import androidx.compose.ui.viewinterop.UIKitInteropProperties
 import androidx.compose.ui.viewinterop.UIKitViewController
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
-import io.github.vrcmteam.vrcm.presentation.settings.locale.strings
+import com.vrcn.app.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.settings.locale.strings
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.UIKit.*
 
@@ -48,7 +48,7 @@ internal actual fun QrScannerAppearance() {
 internal actual fun QrCamera(modifier: Modifier, onScanned: (String) -> Unit, onFailure: () -> Unit,
     onMyCode: () -> Unit, onAlbum: () -> Unit, onCandidates: (QrScanBatch) -> Unit,
     controls: @Composable () -> Unit) {
-    val navigator = io.github.vrcmteam.vrcm.presentation.extensions.currentNavigator
+    val navigator = com.vrcn.app.presentation.extensions.currentNavigator
     val title = strings.scanMode
     val hint = strings.scanQrHint
     val backLabel = strings.back

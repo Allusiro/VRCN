@@ -1,4 +1,4 @@
-package io.github.vrcmteam.vrcm.presentation.screens.home
+package com.vrcn.app.presentation.screens.home
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -24,11 +24,11 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runDesktopComposeUiTest
 import androidx.compose.ui.unit.dp
-import io.github.vrcmteam.vrcm.presentation.compoments.ContentTopInset
-import io.github.vrcmteam.vrcm.presentation.compoments.LocalContentTopInset
-import io.github.vrcmteam.vrcm.presentation.compoments.RefreshBox
-import io.github.vrcmteam.vrcm.presentation.compoments.withContentTopInset
-import io.github.vrcmteam.vrcm.presentation.designsystem.AppTheme
+import com.vrcn.app.presentation.compoments.ContentTopInset
+import com.vrcn.app.presentation.compoments.LocalContentTopInset
+import com.vrcn.app.presentation.compoments.RefreshBox
+import com.vrcn.app.presentation.compoments.withContentTopInset
+import com.vrcn.app.presentation.designsystem.AppTheme
 import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals
