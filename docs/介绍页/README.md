@@ -10,14 +10,14 @@ docs/介绍页/
   img/og.png          社交平台分享卡片（1200×630）
   img/favicon-64.png  浏览器标签页图标
   img/apple-touch-icon.png  移动端加到主屏的图标
-  img/screens/*.webp  安卓真机截图（宽 720）
+  img/screens/*.webp  安卓真机截图，分两批：旧十张（宽 720，如 android-*.webp、clipboard.webp、nameplate-*.webp、settings-*.webp）与新六张 readme-*.webp（宽 1260）；落地页当前引用新六张，旧图原样保留在磁盘用于历史追溯
 ```
 
 ## 部署方式
 
 介绍页**不走 GitHub Pages**（当前 GitHub Token 缺 `workflow` scope，无法推 workflow 文件），走 Cloudflare：
 
-1. 静态文件全部放进 KV 命名空间 `site`（namespace id `698ebd6d6aac4be186dd034bd7be3e33`），key 就是相对路径，例如 `index.html`、`img/screens/android-home-light.webp`。
+1. 静态文件全部放进 KV 命名空间 `site`（namespace id `698ebd6d6aac4be186dd034bd7be3e33`），key 就是相对路径，例如 `index.html`、`img/screens/android-home-light.webp`（该旧图落地页已不再引用，仍随包保留在磁盘）。
    上传脚本：`D:\DeepSeek Harness 0.2.0-rc.2\home\tmp\cf_kv_put.py`（Cloudflare REST API 的 KV values PUT）。
 2. `vrcn-heartbeat` 这个 Pages 项目的 Worker（`E:\VRCN\toolchain\imgtools\heartbeat-worker-kv.js`）里带 `/site/*` 路由，从 `env.SITE` 读 KV 并返回，同时保留原来的心跳统计与 `/apk/*` 下载路由。
 3. 部署脚本：`E:\VRCN\toolchain\imgtools\DeployPages8.ps1`（manifest 用扁平映射 path→MD5，multipart 字段名分别是 `manifest` 和 `_worker.js`）。
@@ -29,7 +29,7 @@ docs/介绍页/
 
 ## 平台范围
 
-**只有安卓**。首屏是两台安卓手机（首页 + 通知设置）叠放，深浅色各一套；下载区只有一个 Android 卡片。
+**只有安卓**。首屏是两台安卓手机叠放，均展示深色主题的首页「位置」视图（readme-01 / readme-05）；下载区只有一个 Android 卡片。
 上游的桌面端与 iOS 构建不发布，相关截图（`desktop-*.webp`、`home-*.webp`）已删除。
 
 ## 视觉约定
@@ -50,12 +50,12 @@ docs/介绍页/
 
 ## 更换截图
 
-截图里其他玩家的名字、头像已打码，Android 状态栏已换成干净的 9:41。替换时：
+新六张 readme-*.webp 里好友名与账号名真实可见，未做任何打码处理；旧十张（宽 720）里周围好友的名字和头像做了像素化处理，但关系网页面中心的用户昵称是真实可见的。Android 状态栏已换成干净的 9:41。替换时：
 
 1. 安卓用 `adb exec-out screencap -d <display id> -p` 截图。
-2. 打码其他玩家的名字和头像，抹掉状态栏里的通知图标。
-3. 缩放后存为 WebP（宽 720，质量 80 左右），文件名沿用 `img/screens/` 里的现有名字。
-4. **见面名片图（`nameplate-*.webp`）里的账号名已替换成 `VRChat User`**，替换时同样处理；名片底板是横向蓝色渐变，涂改时要用渐变填充而不是纯色，否则会看出色块。
+2. 打码其他玩家的名字和头像，抹掉状态栏里的通知图标（新一批 readme-*.webp 未打码，不再需要此步）。
+3. 缩放后存为 WebP（旧图宽 720、质量 80 左右；新图宽 1260），文件名沿用 `img/screens/` 里的现有名字（新一批用 `readme-` 前缀）。
+4. **见面名片图（`nameplate-*.webp`）里的账号名已替换成 `VRChat User`**，替换时同样处理；名片底板是横向蓝色渐变，涂改时要用渐变填充而不是纯色，否则会看出色块。落地页「身份铭牌」一节仍引用这两张旧图（新六张里没有名片图）。
 5. **设置页截图（`settings-*.webp`）里的联系邮箱已替换成 `contact@vrcn.app`**，替换时同样处理。
 6. 改完重新跑上传脚本，把新文件写进 `site` KV，再执行 `DeployPages8.ps1`。
 

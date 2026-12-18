@@ -15,7 +15,7 @@ IOS_PLIST_FILE="$ROOT_DIR/iosApp/iosApp/Info.plist"
 IPA_SCRIPT="$ROOT_DIR/iosApp/package-ipa.sh"
 RELEASE_CONTENT_SCHEMA="$SCRIPT_DIR/release-content.schema.json"
 
-REPOSITORY="${GITHUB_REPOSITORY:-vrcn-team/VRCN}"
+REPOSITORY="${GITHUB_REPOSITORY:-Allusiro/VRCN}"
 GITHUB_API="${GITHUB_API_URL:-https://api.github.com}"
 VERSION=""
 VERSION_CODE=""
@@ -56,7 +56,7 @@ usage() {
 
 环境变量：
   GH_TOKEN / GITHUB_TOKEN    GitHub API token，需要 contents:write 权限（可选）
-  GITHUB_REPOSITORY          仓库，默认 vrcn-team/VRCN
+  GITHUB_REPOSITORY          仓库，默认 Allusiro/VRCN
   ISCC_PATH                  Windows Inno Setup 编译器路径（可选）
 
 本地凭据：

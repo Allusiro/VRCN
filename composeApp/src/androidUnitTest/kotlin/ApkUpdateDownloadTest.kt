@@ -51,7 +51,7 @@ class ApkUpdateDownloadTest {
         val progress = mutableListOf<Long>()
         try {
             client.downloadFromFastestSource(
-                source = "https://github.com/vrcn-team/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
+                source = "https://github.com/Allusiro/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
                 target = target,
                 tagName = "9.9.9",
                 verify = { file, _ ->
@@ -101,7 +101,7 @@ class ApkUpdateDownloadTest {
         try {
             assertFailsWith<ApkIdentityException> {
                 client.downloadFromFastestSource(
-                    source = "https://github.com/vrcn-team/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
+                    source = "https://github.com/Allusiro/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
                     target = target,
                     tagName = "9.9.9",
                     verify = { _, _ -> throw ApkIdentityException("wrong package") },
@@ -144,7 +144,7 @@ class ApkUpdateDownloadTest {
         val target = File.createTempFile("update", ".apk")
         try {
             client.downloadFromFastestSource(
-                source = "https://github.com/vrcn-team/VRCN/releases/download/1.1.01/VRCN-1.1.01.apk",
+                source = "https://github.com/Allusiro/VRCN/releases/download/1.1.01/VRCN-1.1.01.apk",
                 target = target,
                 tagName = "1.1.01",
                 verify = { file, _ -> check(file.readBytes().contentEquals(apk)) { "Not the APK" } },
@@ -173,7 +173,7 @@ class ApkUpdateDownloadTest {
         try {
             val error = assertFailsWith<IOException> {
                 client.downloadFromFastestSource(
-                    source = "https://github.com/vrcn-team/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
+                    source = "https://github.com/Allusiro/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
                     target = target,
                     tagName = "9.9.9",
                     verify = { _, _ -> throw ApkValidationException("not a valid APK") },
@@ -196,7 +196,7 @@ class ApkUpdateDownloadTest {
         try {
             val error = assertFailsWith<IOException> {
                 client.downloadFromFastestSource(
-                    source = "https://github.com/vrcn-team/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
+                    source = "https://github.com/Allusiro/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
                     target = target,
                     tagName = "9.9.9",
                     verify = { _, _ -> },
@@ -218,7 +218,7 @@ class ApkUpdateDownloadTest {
         try {
             val error = assertFailsWith<IOException> {
                 client.downloadFromFastestSource(
-                    source = "https://github.com/vrcn-team/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
+                    source = "https://github.com/Allusiro/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
                     target = target,
                     tagName = "9.9.9",
                     verify = { _, _ -> },
@@ -246,7 +246,7 @@ class ApkUpdateDownloadTest {
         val target = File.createTempFile("update", ".apk")
         try {
             client.downloadFromFastestSource(
-                source = "https://github.com/vrcn-team/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
+                source = "https://github.com/Allusiro/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
                 target = target,
                 tagName = "9.9.9",
                 verify = { file, _ -> check(file.readBytes().contentEquals(apk)) { "Not the APK" } },
@@ -280,7 +280,7 @@ class ApkUpdateDownloadTest {
         val target = File.createTempFile("update", ".apk")
         try {
             client.downloadFromFastestSource(
-                source = "https://github.com/vrcn-team/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
+                source = "https://github.com/Allusiro/VRCN/releases/download/9.9.9/VRCN-v9.9.9.apk",
                 target = target,
                 tagName = "9.9.9",
                 verify = { file, _ -> check(file.readBytes().contentEquals(apk)) { "Not the APK" } },

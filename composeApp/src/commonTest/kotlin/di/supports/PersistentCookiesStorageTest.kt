@@ -1,6 +1,6 @@
-package io.github.vrcmteam.vrcm.di.supports
+package com.vrcn.app.di.supports
 
-import io.github.vrcmteam.vrcm.network.api.attributes.AUTH_COOKIE
+import com.vrcn.app.network.api.attributes.AUTH_COOKIE
 import io.ktor.http.Cookie
 import io.ktor.http.Url
 import kotlinx.coroutines.test.runTest
@@ -16,7 +16,7 @@ class PersistentCookiesStorageTest {
         storage.addCookie(Url("https://api.vrchat.cloud/api/1/auth/user"), Cookie(AUTH_COOKIE, "secret"))
 
         assertEquals(1, storage.get(Url("https://api.vrchat.cloud/api/1/auth/user")).size)
-        assertTrue(storage.get(Url("https://api.github.com/repos/vrcm-team/VRCM/releases/latest")).isEmpty())
+        assertTrue(storage.get(Url("https://api.github.com/repos/Allusiro/VRCN/releases/latest")).isEmpty())
         assertTrue(storage.get(Url("http://api.vrchat.cloud/api/1/auth/user")).isEmpty())
     }
 
