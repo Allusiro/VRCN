@@ -1,17 +1,36 @@
 # VRCN 产品介绍页
 
-面向用户的单页介绍，线上地址：https://allusiro.github.io/VRCN/ （由 `.github/workflows/pages.yml` 在 `main` 分支改动本目录时自动部署）。
+面向用户的单页介绍，线上地址：https://vrcn-heartbeat.pages.dev/site/
 
 ```
 docs/介绍页/
   index.html          页面本体（英文底稿 + 样式 + 脚本），双击即可打开，无需构建
   i18n.js             简体中文 / 日文译文；按浏览器语言自动选择，顶栏可切换，也可用 ?lang=en|zh|ja 指定
-  img/icon.svg        品牌图标（与 iosApp/iosApp/AppIcon.icon 同几何，自带深色外观）
+  img/icon.svg        品牌图标（粉色 N，与 App 图标同几何）
   img/og.png          社交平台分享卡片（1200×630）
-  img/screens/*.webp  截图：手机为宽 720（iPhone 17 Pro 模拟器、vivo 折叠屏外屏），desktop-*.webp 为宽 1400 的桌面端整窗
+  img/favicon-64.png  浏览器标签页图标
+  img/apple-touch-icon.png  移动端加到主屏的图标
+  img/screens/*.webp  安卓真机截图（宽 720）
 ```
 
-首屏是三端首页：桌面端宽屏窗口（竖排标签栏 + 首页列表 + 右侧详情栏）在后，Android 与 iPhone 叠在右下角，深浅色各一套。它和仓库根目录的 README 主图 `image/MultiPlatformPreview.png` 是同一构图，换截图时两处一起换。
+## 部署方式
+
+介绍页**不走 GitHub Pages**（当前 GitHub Token 缺 `workflow` scope，无法推 workflow 文件），走 Cloudflare：
+
+1. 静态文件全部放进 KV 命名空间 `site`（namespace id `698ebd6d6aac4be186dd034bd7be3e33`），key 就是相对路径，例如 `index.html`、`img/screens/android-home-light.webp`。
+   上传脚本：`D:\DeepSeek Harness 0.2.0-rc.2\home\tmp\cf_kv_put.py`（Cloudflare REST API 的 KV values PUT）。
+2. `vrcn-heartbeat` 这个 Pages 项目的 Worker（`E:\VRCN\toolchain\imgtools\heartbeat-worker-kv.js`）里带 `/site/*` 路由，从 `env.SITE` 读 KV 并返回，同时保留原来的心跳统计与 `/apk/*` 下载路由。
+3. 部署脚本：`E:\VRCN\toolchain\imgtools\DeployPages8.ps1`（manifest 用扁平映射 path→MD5，multipart 字段名分别是 `manifest` 和 `_worker.js`）。
+
+⚠️ Cloudflare Pages 部署端点只接受这一种形状：
+- manifest = **扁平映射** `{"_worker.js":"<md5小写十六进制>"}`（不是 `{"files":{...}}`）
+- multipart 字段名 `manifest`（JSON）和 `_worker.js`（文件本体）
+- 用**账号 API token** 直接认证（不是 `upload-token` 换来的 JWT，那条路返回 403）
+
+## 平台范围
+
+**只有安卓**。首屏是两台安卓手机（首页 + 通知设置）叠放，深浅色各一套；下载区只有一个 Android 卡片。
+上游的桌面端与 iOS 构建不发布，相关截图（`desktop-*.webp`、`home-*.webp`）已删除。
 
 ## 视觉约定
 
@@ -27,18 +46,19 @@ docs/介绍页/
 
 ## 下载按钮
 
-页面加载时读取 GitHub API 的最新 Release，按访客平台把首屏按钮换成对应安装包（Android → `.apk`，macOS → `.dmg`，Windows → `.exe` / `.msi`，Linux → `.deb`；iOS 需要自签，跳到下载区看说明）。接口失败或被限流时，按钮保持指向 Releases 页。
+页面加载时读取 GitHub API 的最新 Release，把首屏按钮换成 Android 的 `.apk` 并显示包大小。接口失败或被限流时，按钮保持指向 Releases 页。
 
 ## 更换截图
 
 截图里其他玩家的名字、头像已打码，Android 状态栏已换成干净的 9:41。替换时：
 
-1. 英文界面下截图：iPhone 用 `xcrun simctl io <UDID> screenshot`；Android 用 `adb exec-out screencap -d <display id> -p`。
-2. 桌面端不需要屏幕录制权限：在 `composeApp/src/desktopTest` 里临时写一个测试，`startKoin` 装上正式的 `commonModules + platformModule`（读本机桌面端的登录数据），`runDesktopComposeUiTest(2200, 1520)` 里用 `LocalDensity provides Density(2f)` 渲染 `App(windowChrome = { DesktopWindowTitleBar(...) })`，得到 1100×760 dp 的 2 倍整窗图；等首页加载后点封面（`WorldImage`）在右侧详情栏打开世界页，再 `captureToImage()` 存 PNG。拍前把设置临时改成英文、指定深浅色、关掉剪贴板读取，拍完恢复原值，并删除这个临时测试。
-3. 打码其他玩家的名字和头像，Android 截图抹掉状态栏里的通知图标。
-4. 缩放后存为 WebP（手机宽 720、桌面宽 1400，质量 80 左右），文件名沿用 `img/screens/` 里的现有名字。
-5. 仓库根目录 `image/` 里的 README 配图（带机身外框的 PNG）用同一批截图生成，两处一起换。
+1. 安卓用 `adb exec-out screencap -d <display id> -p` 截图。
+2. 打码其他玩家的名字和头像，抹掉状态栏里的通知图标。
+3. 缩放后存为 WebP（宽 720，质量 80 左右），文件名沿用 `img/screens/` 里的现有名字。
+4. **见面名片图（`nameplate-*.webp`）里的账号名已替换成 `VRChat User`**，替换时同样处理；名片底板是横向蓝色渐变，涂改时要用渐变填充而不是纯色，否则会看出色块。
+5. **设置页截图（`settings-*.webp`）里的联系邮箱已替换成 `contact@vrcn.app`**，替换时同样处理。
+6. 改完重新跑上传脚本，把新文件写进 `site` KV，再执行 `DeployPages8.ps1`。
 
 ## 本地预览
 
-`.claude/launch.json` 里的 `intro-page` 用 `python3 -m http.server 8765` 服务本目录；或直接双击 `index.html`。
+直接双击 `index.html`；或用任意静态服务器服务本目录（`python3 -m http.server 8765`）。

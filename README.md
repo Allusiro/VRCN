@@ -8,113 +8,122 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat&labelColor=6e6e73)](https://opensource.org/licenses/MIT)
 [![GitHub release](https://img.shields.io/github/release/Allusiro/VRCN.svg?style=flat&labelColor=6e6e73)](https://github.com/Allusiro/VRCN/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Allusiro/VRCN/total?style=flat&labelColor=6e6e73&color=6451f1)](https://github.com/Allusiro/VRCN/releases/latest)
-[![Android](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Allusiro/VRCN/main/badge-data/android-installer-size.json&style=flat)](https://github.com/Allusiro/VRCN/releases/latest)
-[![Windows](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Allusiro/VRCN/main/badge-data/windows-installer-size.json&style=flat)](https://github.com/Allusiro/VRCN/releases/latest)
+[![Android](https://img.shields.io/badge/Android-APK-blue.svg?style=flat&labelColor=6e6e73)](https://github.com/Allusiro/VRCN/releases/latest)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.20-blue.svg?style=flat&labelColor=6e6e73&logo=kotlin)](https://kotlinlang.org)
-[![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.10.3-blue?style=flat&labelColor=6e6e73)](https://www.jetbrains.com/lp/compose-multiplatform/)
+[![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.10.3-blue.svg?style=flat&labelColor=6e6e73)](https://www.jetbrains.com/lp/compose-multiplatform/)
 
-## Bring your VRChat social life to your phone
+## Your VRChat life, in your pocket
 
 <div align="center">
-  <img src="image/MultiPlatformPreview.png" width="720" alt="VRCN Home on desktop, Android and iPhone; the desktop window uses the wide layout with a vertical tab bar, the Home list and a detail pane side by side"/>
+  <img src="docs/介绍页/img/screens/android-home-light.webp" width="300" alt="VRCN home screen on an Android phone, listing the worlds and instances your friends are in"/>
+  <img src="docs/介绍页/img/screens/android-notifications.webp" width="300" alt="VRCN notification settings with toggles for Boop alerts, friend requests, group notifications and background monitoring"/>
 </div>
 
-VRCN is a cross-platform VRChat companion focused on social connection and convenience. It goes beyond showing who is online: explore your social circles, remember time spent together, and move smoothly from shared links to worlds, interactions, and real-world meetups.
+VRCN is an Android companion for VRChat. It keeps the people and places you care about one tap away: see which friends are online and where they are, get pulled into the right instance before the moment passes, and carry your gallery and your meetup cards in your pocket.
 
-> VRCN follows a different product direction from VRCX: VRCX puts greater emphasis on desktop logging and information management, while VRCN prioritizes mobile social connection, convenient interaction, and availability on the go.
-> Desktop builds will continue to receive basic support and essential maintenance, but deeper desktop development is not a near-term priority, nor is matching VRCX's desktop feature depth.
+- **Know where everyone is** — the home screen groups your friends by location, so a world worth joining is never more than a scroll away.
+- **Never miss a knock** — background monitoring keeps friend status, Boops, requests and group events in reach, with system notifications that work while the app is closed.
+- **Act without switching apps** — jump to an instance, invite yourself, send a Boop, or accept a request straight from your phone.
+- **Carry your content** — upload photos to the VRChat gallery, save in-game shots back to your phone, and share the original image with any app.
+- **Show up in person** — full-screen name cards for meetups, with your avatar, status, languages and profile QR codes.
+- **Update in place** — new versions download and install from inside the app; no manual APK hunting.
 
-[Download the latest release](https://github.com/Allusiro/VRCN/releases/latest) · [Website](https://github.com/Allusiro/VRCN/) · [What's new in 1.1.6](docs/releases/1.0.1.md)
+[Download the latest release](https://github.com/Allusiro/VRCN/releases/latest) · [All releases](https://github.com/Allusiro/VRCN/releases) · [Privacy policy](privacy-policy.md)
 
 </div>
 
-## What makes VRCN different
+## What you can do
 
 ### Social graph and shared history
 
-- **Friend network**: build community and ego-centered views from mutual-friend relationships, inspect connections, zoom, refresh, and reuse locally cached graph data.
-- **Friend activity history**: revisit online/offline events, world changes, status updates, and bio changes from a profile.
+- **Friends by location**: browse your circle grouped by where they are, then open a world or instance from the list.
+- **Friend activity history**: revisit online and offline events, world changes, status updates and bio changes from a profile.
 - **Time together**: see when you last met, how often you met, and how long you played together.
 - **Mutual context**: discover mutual friends and mutual groups without leaving the profile flow.
 
 <div align="center">
-  <img src="image/Feature-Friend-Network.png" width="300" alt="Friend network in the Around me view on an Android phone, with every friend pixelated for privacy"/>
+  <img src="docs/介绍页/img/screens/android-network.webp" width="300" alt="Friend network visualisation in VRCN, showing connections between your friends"/>
 </div>
 
-> Activity and time-together data cover only what VRCN observed while running. Android can continue observing in the background when background monitoring is enabled. This is not a complete VRChat account history.
+> Activity and time-together data cover only what VRCN observed while running. Background monitoring keeps that observation going while the app is in the background. This is not a complete VRChat account history.
 
 ### Mobile shortcuts and in-game interaction
 
-- **Clipboard recognition**: copy a VRChat user, world, group, or avatar URL/ID, return to VRCN, confirm, and jump directly to it.
-- **Open web links in VRCN**: Android can open supported `vrchat.com` links in VRCN. On Android 12 and later, first check `vrchat.com` and `www.vrchat.com` under VRCN's app info → **Open by default** → **Add link**; otherwise these links keep opening in the browser.
-- **Native sharing**: share public profile links through the Android/iOS share sheet; Desktop falls back to copying the URL.
-- **Act immediately**: inspect a friend's instance, invite yourself, send several kinds of Boop, and handle friend requests or invitations.
+- **Clipboard recognition**: copy a VRChat user, world, group or avatar URL, return to VRCN, confirm, and jump straight to it.
+- **Open vrchat.com links in VRCN**: on Android 12 and later, add `vrchat.com` and `www.vrchat.com` under VRCN's app info → **Open by default** → **Add link**, and those links open here instead of the browser.
+- **Native sharing**: send public profile links through the Android share sheet.
+- **Act immediately**: inspect a friend's instance, invite yourself, send a Boop, and handle friend requests or invitations.
 
 ### Two-way phone gallery and VRChat+ Gallery workflow
 
-- **From phone to VRChat**: select an image from your phone and upload it to VRChat+ Gallery; crop and preview Prints before uploading.
-- **From VRChat to phone**: save photos taken in-game and synced to Gallery into the system photo library, ready to share through your gallery or messaging apps.
-- **Direct image sharing**: open a Gallery or Print image and send the original image through the native Android/iOS share sheet; sharing does not write another copy to the photo library.
-- **Mobile photo management**: browse, zoom, download, and batch-delete Gallery content. Non-VRC+ users can still view Prints.
+- **From phone to VRChat**: pick an image from your phone, crop and preview it, then upload it to the VRChat+ Gallery.
+- **From VRChat to phone**: save photos taken in-game and synced to the Gallery into your system photo library.
+- **Direct image sharing**: open a Gallery or Print image and share the original file through the Android share sheet, without leaving a second copy in your library.
+- **Mobile photo management**: browse, zoom, download and batch-delete Gallery content. Non-VRC+ users can still view Prints.
 
 <div align="center">
-  <img src="image/Feature-Gallery-Mobile.png" width="300" alt="VRChat+ Gallery on an Android phone, showing photo categories and the upload action"/>
+  <img src="docs/介绍页/img/screens/android-gallery.webp" width="300" alt="VRChat+ Gallery on an Android phone, with photo categories and the upload action"/>
 </div>
 
 ### Android real-time alerts
 
-- Filter online/offline alerts by favorite group with allow/deny modes and per-friend overrides.
-- Receive Boop, friend-request, group event, and VRChat service-status alerts.
-- Keep optional background monitoring active and jump to notification or battery-management settings when needed.
-- Review and act on events from the dedicated in-app notification center.
+- Filter online and offline alerts by favourite group, with allow and deny modes plus per-friend overrides.
+- Receive Boop, friend-request, group-event and VRChat service-status alerts.
+- Keep optional background monitoring active, and jump straight to notification or battery-management settings when you need to.
+- Review and act on everything from the dedicated in-app inbox.
 
 <div align="center">
-  <img src="image/Feature-Android-Notifications.png" width="300" alt="Android notification and background-monitoring settings"/>
+  <img src="docs/介绍页/img/screens/android-home-dark.webp" width="300" alt="VRCN home screen in dark theme"/>
 </div>
 
 ### Meetup name card
 
 - Long-press your avatar on Home to open a full-screen card designed to be held up at an in-person meetup.
-- Choose Info Bar, Spotlight, or Side Tag templates with independent portrait and landscape layouts.
-- Use your profile background, a local photo, or VRChat Gallery, and include status, languages, group identity, and profile effects.
-- Add up to four QR codes for your VRChat profile and profile social links, then save the card to the system gallery.
+- Choose Info Bar, Spotlight or Side Tag templates, each with independent portrait and landscape layouts.
+- Use your profile background, a local photo, or VRChat Gallery content, and include status, languages, group identity and profile effects.
+- Add up to four QR codes for your VRChat profile and social links, then save the card to your gallery.
 
 <div align="center">
-  <img src="image/Feature-Meetup-Card.png" width="300" alt="Full-screen meetup name card with the Info Bar template, showing a photo, name, language flags and a profile QR code"/>
+  <img src="docs/介绍页/img/screens/nameplate-infobar.webp" width="300" alt="Full-screen meetup name card with the Info Bar template, showing a photo, name, language flags and a profile QR code"/>
 </div>
 
 ## More capabilities
 
-- **Profile and content**: edit status, bio, languages, pronouns, and social links; browse created worlds, avatars, and favorite worlds.
-- **Worlds and groups**: search worlds and groups; inspect instances, recently visited worlds, group posts, members, galleries, and group instances.
-- **Avatar management**: view avatar details, switch or copy available avatars, and edit the name, description, and cover of avatars you uploaded.
-- **Accounts and UI**: multiple accounts, email/2FA authentication, four UI languages, themes, shared transitions, and adaptive widescreen layouts.
+- **Profile and content**: edit status, bio, languages, pronouns and social links; browse created worlds, avatars and favourite worlds.
+- **Worlds and groups**: search worlds and groups; inspect instances, recently visited worlds, group posts, members, galleries and group instances.
+- **Avatar management**: view avatar details, switch or copy available avatars, and edit the name, description and cover of avatars you uploaded.
+- **Accounts and UI**: multiple accounts, email and 2FA authentication, four UI languages, themes, shared transitions and adaptive layouts.
+- **Level system**: track your in-app progress with badges and levels that reward returning players.
 
 ## Platform support
 
 | Platform | Status | Notes |
 | --- | --- | --- |
-| Android | Full | Includes native alerts, background friend monitoring, and VRChat web-link handling |
-| iOS | Supported | Requires [self-signing](self-signing.md); Android background system alerts are not available |
-| Desktop | Supported | Native Windows, macOS, and Linux packages; sharing falls back to copying links |
+| Android | Full | Native alerts, background friend monitoring and vrchat.com link handling. Android 7.0 (API 24) or newer |
+
+Desktop and iOS builds are not published for this project yet. The codebase is written with Kotlin Multiplatform, so additional targets are possible in the future.
 
 ## Technology
 
 - Kotlin Multiplatform 2.2.20 and Compose Multiplatform 1.10.3
-- Ktor, kotlinx.serialization, Room, and Coil
-- Koin, Lifecycle ViewModel, Navigation 3, and Material 3 Adaptive
-- Android minSdk 24, targetSdk 36, compileSdk 36; Java 21
+- Ktor, kotlinx.serialization, Room and Coil
+- Koin, Lifecycle ViewModel, Navigation 3 and Material 3 Adaptive
+- Android minSdk 24, targetSdk 36, compileSdk 36
 
 ## Privacy and disclaimer
 
-- Friend activity, caches, and meetup-card configuration remain on the local device. See the [privacy policy](privacy-policy.md).
+- Friend activity, caches and meetup-card configuration stay on your device. See the [privacy policy](privacy-policy.md).
 - VRCN is not affiliated with VRChat Inc. and does not represent its views or opinions.
-- VRCN does not modify the game client. Use it responsibly and follow the [VRChat Terms of Service](https://hello.vrchat.com/legal) and applicable laws.
+- VRCN does not modify the game client. Use it responsibly, and follow the [VRChat Terms of Service](https://hello.vrchat.com/legal) and applicable laws.
 - The authors are not responsible for damage caused by using this application.
 
-## License and contributing
+## License and credits
 
-VRCN is open source under the [MIT License](LICENSE). Code contributions, bug reports, and feature proposals are welcome.
+VRCN is open source under the [MIT License](LICENSE).
+
+This project is a fork of the MIT-licensed [VRCM](https://github.com/vrcm-team/VRCM) project by KAMOsama, adapted and rebranded for Android-only distribution. The original copyright notice is retained in `LICENSE` as required by the MIT terms. Our contributions to this fork are described in the release notes.
+
+Bug reports and feature requests are welcome — please open an issue on this repository.
 
 <div align="center">
 
