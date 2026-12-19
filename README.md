@@ -98,7 +98,6 @@ The screenshot below shows the profile page, not a meetup name card. The name-ca
 - **Worlds and groups**: search worlds and groups; inspect instances, recently visited worlds, group posts, members, galleries and group instances.
 - **Avatar management**: view avatar details, switch or copy available avatars, and edit the name, description and cover of avatars you uploaded.
 - **Accounts and UI**: multiple accounts, email and 2FA authentication, four UI languages, themes, shared transitions and adaptive layouts.
-- **Level system**: track your in-app progress with badges and levels that reward returning players.
 
 ## Platform support
 
