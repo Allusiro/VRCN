@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.vrcn.app.presentation.designsystem.*
 import com.vrcn.app.presentation.navigation.AppDetailRoute
-import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import com.vrcn.app.presentation.navigation.LocalNavigator
 import com.vrcn.app.presentation.navigation.currentOrThrow
@@ -2029,31 +2028,16 @@ private fun UserProfileIdentity(
     userProfileVO: UserProfileVo,
     sharedUserId: String,
 ) {
-    val scope = rememberCoroutineScope()
-    val levelSystem = koinInject<com.vrcn.app.service.LevelSystem>()
-    var level by remember { mutableIntStateOf(levelSystem.level) }
-    var exp by remember { mutableLongStateOf(levelSystem.exp) }
-    var vCoins by remember { mutableIntStateOf(levelSystem.vCoins) }
-    var streak by remember { mutableIntStateOf(levelSystem.signInStreak) }
-    val todaySigned = remember(levelSystem.lastSignInDate) {
-        levelSystem.lastSignInDate == levelSystem.today()
-    }
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        if (userProfileVO.isSelf) {
-            VCoinsText(vCoins)
-        }
         UserInfoRow(
             user = userProfileVO,
             canCopy = true,
             sharedUserId = sharedUserId,
             pronouns = userProfileVO.pronouns,
-            trailingAfterName = if (userProfileVO.isSelf) {
-            { LevelBadge(level) }
-        } else null,
         )
         UserStatusRow(
             canCopy = true,
@@ -2061,31 +2045,6 @@ private fun UserProfileIdentity(
             sharedUserId = sharedUserId,
         )
         LangAndLinkRow(userProfileVO)
-        if (userProfileVO.isSelf) {
-            SignInSection(
-                streak = streak,
-                canSignIn = !todaySigned,
-                onSignIn = {
-                    scope.launch {
-                        val result = levelSystem.signInToday()
-                        if (result != null) {
-                            level = levelSystem.level
-                            exp = levelSystem.exp
-                            vCoins = levelSystem.vCoins
-                            streak = result.newStreak
-                            SharedFlowCentre.toastText.emit(
-                                ToastText.Success("签到成功：+${result.rewardExp}经验 +${result.rewardCoins}V币"),
-                            )
-                        }
-                    }
-                },
-            )
-            LevelProgressRow(
-                level = level,
-                exp = exp,
-                expToNext = levelSystem.expToNext(level),
-            )
-        }
     }
 }
 

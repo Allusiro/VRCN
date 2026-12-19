@@ -147,28 +147,4 @@ class SettingsDao(
             } ?: settingsSettings.remove(DaoKeys.Settings.HEARTBEAT_ANON_ID_KEY)
         }
 
-    // ---- 等级系统（1.1.01）----
-    var levelSystemLevel: Int
-        get() = settingsSettings.getIntOrNull(DaoKeys.Settings.LEVEL_SYSTEM_LEVEL_KEY) ?: 1
-        set(value) = settingsSettings.putInt(DaoKeys.Settings.LEVEL_SYSTEM_LEVEL_KEY, value)
-
-    var levelSystemExp: Long
-        get() = settingsSettings.getLongOrNull(DaoKeys.Settings.LEVEL_SYSTEM_EXP_KEY) ?: 0L
-        set(value) = settingsSettings.putLong(DaoKeys.Settings.LEVEL_SYSTEM_EXP_KEY, value)
-
-    var levelSystemVCoins: Int
-        get() = settingsSettings.getIntOrNull(DaoKeys.Settings.LEVEL_SYSTEM_V_COINS_KEY) ?: 0
-        set(value) = settingsSettings.putInt(DaoKeys.Settings.LEVEL_SYSTEM_V_COINS_KEY, value)
-
-    var levelSystemSignInStreak: Int
-        get() = settingsSettings.getIntOrNull(DaoKeys.Settings.LEVEL_SYSTEM_SIGN_IN_STREAK_KEY) ?: 0
-        set(value) = settingsSettings.putInt(DaoKeys.Settings.LEVEL_SYSTEM_SIGN_IN_STREAK_KEY, value)
-
-    var levelSystemLastSignInDate: String?
-        get() = settingsSettings.getStringOrNull(DaoKeys.Settings.LEVEL_SYSTEM_LAST_SIGN_IN_DATE_KEY)
-        set(value) {
-            value?.let {
-                settingsSettings.putString(DaoKeys.Settings.LEVEL_SYSTEM_LAST_SIGN_IN_DATE_KEY, it)
-            } ?: settingsSettings.remove(DaoKeys.Settings.LEVEL_SYSTEM_LAST_SIGN_IN_DATE_KEY)
-        }
 }

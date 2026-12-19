@@ -39,7 +39,6 @@ val serviceModule: Module = module {
     singleOf(::FriendService)
     singleOf(::FriendActivityService)
     singleOf(::HeartbeatService)
-    singleOf(::LevelSystem)
     singleOf(::StatisticsTransferService)
     singleOf(::FriendOnlineNotificationService)
     singleOf(::VrchatStatusNotificationService)
