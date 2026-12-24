@@ -1,6 +1,6 @@
 [versions]
-app-code = "9"
-app-version = "2.0.1"
+app-code = "10"
+app-version = "2.0.2"
 app-name = "VRCN"
 app-packageName = "com.vrcn.app"
 agp = "8.10.1"

@@ -17,7 +17,7 @@ import androidx.room.RoomDatabaseConstructor
         CachedBlobEntity::class,
         ImportedStatisticsRowEntity::class,
     ],
-    version = 7,
+    version = 8,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -27,6 +27,8 @@ import androidx.room.RoomDatabaseConstructor
         AutoMigration(from = 5, to = 6),
         // 7 为好友关系对账增加基线时间、当前好友标记与加好友时间。
         AutoMigration(from = 6, to = 7),
+        // 8 持久化最近好友快照与离线补记标记，供下次上线对账离线期间变化。
+        AutoMigration(from = 7, to = 8),
     ],
     exportSchema = true,
 )

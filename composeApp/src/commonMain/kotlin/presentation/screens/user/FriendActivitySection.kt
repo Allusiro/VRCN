@@ -324,18 +324,25 @@ private fun Long.asActivityDuration(): String {
 }
 
 @Composable
-internal fun FriendActivityEvent.activityLabel(): String = when (type) {
-    FriendActivityEventType.Online -> strings.friendActivityEventOnline
-    FriendActivityEventType.Offline -> strings.friendActivityEventOffline
-    FriendActivityEventType.LocationChanged -> strings.friendActivityEventLocation
-    FriendActivityEventType.StatusChanged -> strings.friendActivityEventStatus
-    FriendActivityEventType.BioChanged -> strings.friendActivityEventBio
-    FriendActivityEventType.DisplayNameChanged -> strings.friendActivityEventDisplayName
-    FriendActivityEventType.AvatarChanged -> strings.friendActivityEventAvatar
-    FriendActivityEventType.Met -> strings.friendActivityEventMet
-    FriendActivityEventType.Left -> strings.friendActivityEventLeft
-    FriendActivityEventType.FriendAdded -> strings.friendActivityEventFriendAdded
-    FriendActivityEventType.FriendRemoved -> strings.friendActivityEventFriendRemoved
+internal fun FriendActivityEvent.activityLabel(): String {
+    val label = when (type) {
+        FriendActivityEventType.Online -> strings.friendActivityEventOnline
+        FriendActivityEventType.Offline -> strings.friendActivityEventOffline
+        FriendActivityEventType.LocationChanged -> strings.friendActivityEventLocation
+        FriendActivityEventType.StatusChanged -> strings.friendActivityEventStatus
+        FriendActivityEventType.BioChanged -> strings.friendActivityEventBio
+        FriendActivityEventType.DisplayNameChanged -> strings.friendActivityEventDisplayName
+        FriendActivityEventType.AvatarChanged -> strings.friendActivityEventAvatar
+        FriendActivityEventType.Met -> strings.friendActivityEventMet
+        FriendActivityEventType.Left -> strings.friendActivityEventLeft
+        FriendActivityEventType.FriendAdded -> strings.friendActivityEventFriendAdded
+        FriendActivityEventType.FriendRemoved -> strings.friendActivityEventFriendRemoved
+    }
+    return if (offlineReconciled) {
+        strings.friendActivityOfflineReconciledLabel.replace("%label%", label)
+    } else {
+        label
+    }
 }
 
 @Composable

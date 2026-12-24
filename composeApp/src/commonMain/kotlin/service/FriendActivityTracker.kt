@@ -10,6 +10,8 @@ internal data class FriendActivityObservation(
     val bio: String,
     val lastActivityAtMillis: Long?,
     val travelingToLocation: String = "",
+    /** 当前模型图片地址，用于离线期间模型变化的对账。 */
+    val avatarImageUrl: String = "",
 )
 
 internal enum class FriendSocketPresenceType { Online, Offline }
@@ -324,26 +326,30 @@ internal class FriendActivityTracker(
                 previousValue = previous.displayName, currentValue = displayName))
         }
     }
+}
 
-    private fun FriendActivityObservation.statusValue(): String =
-        listOf(status.trim(), statusDescription.trim()).filter(String::isNotEmpty).joinToString("\n")
+internal fun friendActivityStatusValue(status: String, statusDescription: String): String =
+    listOf(status.trim(), statusDescription.trim()).filter(String::isNotEmpty).joinToString("\n")
 
-    private fun FriendActivityObservation.activityInstanceKey(): String? =
-        location.normalizedInstanceKey()
-            ?: travelingToLocation.normalizedInstanceKey().takeIf {
-                location.trim() == "traveling"
-            }
+internal fun FriendActivityObservation.statusValue(): String =
+    friendActivityStatusValue(status, statusDescription)
 
-    private fun String?.normalizedInstanceKey(): String? =
-        this?.trim()?.takeIf { it.startsWith("wrld_") && ':' in it }
+internal fun friendActivityInstanceKey(location: String, travelingToLocation: String): String? =
+    location.normalizedInstanceKey()
+        ?: travelingToLocation.normalizedInstanceKey().takeIf { location.trim() == "traveling" }
 
-    private fun String.accessType(): FriendActivityAccessType = when {
-        "~private(" in this && "~canRequestInvite" in this -> FriendActivityAccessType.InvitePlus
-        "~private(" in this -> FriendActivityAccessType.Invite
-        "~friends(" in this -> FriendActivityAccessType.Friends
-        "~hidden(" in this -> FriendActivityAccessType.FriendsPlus
-        "~group(" in this -> FriendActivityAccessType.Group
-        startsWith("wrld_") -> FriendActivityAccessType.Public
-        else -> FriendActivityAccessType.Unknown
-    }
+internal fun FriendActivityObservation.activityInstanceKey(): String? =
+    friendActivityInstanceKey(location, travelingToLocation)
+
+internal fun String?.normalizedInstanceKey(): String? =
+    this?.trim()?.takeIf { it.startsWith("wrld_") && ':' in it }
+
+internal fun String.accessType(): FriendActivityAccessType = when {
+    "~private(" in this && "~canRequestInvite" in this -> FriendActivityAccessType.InvitePlus
+    "~private(" in this -> FriendActivityAccessType.Invite
+    "~friends(" in this -> FriendActivityAccessType.Friends
+    "~hidden(" in this -> FriendActivityAccessType.FriendsPlus
+    "~group(" in this -> FriendActivityAccessType.Group
+    startsWith("wrld_") -> FriendActivityAccessType.Public
+    else -> FriendActivityAccessType.Unknown
 }

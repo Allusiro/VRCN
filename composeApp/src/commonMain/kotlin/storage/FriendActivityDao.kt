@@ -6,11 +6,17 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
+import com.vrcn.app.service.FriendActivityAccessType
 import com.vrcn.app.service.FriendActivityBatch
 import com.vrcn.app.service.FriendActivityEventDraft
 import com.vrcn.app.service.FriendActivityEventType
 import com.vrcn.app.service.FriendActivityObservation
 import com.vrcn.app.service.FriendMeetingChange
+import com.vrcn.app.service.accessType
+import com.vrcn.app.service.activityInstanceKey
+import com.vrcn.app.service.friendActivityInstanceKey
+import com.vrcn.app.service.friendActivityStatusValue
+import com.vrcn.app.service.statusValue
 import kotlinx.coroutines.flow.Flow
 
 internal data class FriendActivityWriteToken(
@@ -347,25 +353,47 @@ internal interface FriendActivityDao {
         batch: FriendActivityBatch,
         nowMillis: Long,
         reconcileFriendList: Boolean = false,
+        reconcileOfflineObservations: Boolean = false,
     ): Boolean {
         if (generation(token.ownerUserId) != token.generation) return false
 
         val summariesByUserId = summaries(token.ownerUserId)
             .associateByTo(mutableMapOf(), FriendActivitySummaryEntity::friendUserId)
+        val offlineEvents = mutableListOf<FriendActivityEventEntity>()
+        if (reconcileOfflineObservations) {
+            observations.forEach { observation ->
+                val previous = summariesByUserId[observation.userId] ?: return@forEach
+                // 从未保存过快照的旧数据只静默建立基线，避免升级后第一次登录刷屏。
+                if (!previous.isCurrentFriend || previous.observedAtMillis == null) return@forEach
+                offlineEvents += observation.offlineReconciliationEvents(
+                    ownerUserId = token.ownerUserId,
+                    previous = previous,
+                    occurredAtMillis = nowMillis,
+                )
+            }
+        }
         observations.forEach { observation ->
             val current = summariesByUserId[observation.userId]
-            summariesByUserId[observation.userId] = (current ?: FriendActivitySummaryEntity(
+            val base = current ?: FriendActivitySummaryEntity(
                 ownerUserId = token.ownerUserId,
                 friendUserId = observation.userId,
                 displayName = observation.displayName,
                 profileImageUrl = observation.profileImageUrl,
-            )).copy(
-                displayName = observation.displayName,
-                profileImageUrl = observation.profileImageUrl,
+            )
+            summariesByUserId[observation.userId] = base.copy(
+                displayName = observation.displayName.ifBlank { base.displayName },
+                profileImageUrl = observation.profileImageUrl.ifBlank { base.profileImageUrl },
                 lastActivityAtMillis = latest(
                     current?.lastActivityAtMillis,
                     observation.lastActivityAtMillis,
                 ),
+                observedLocation = observation.location,
+                observedStatus = observation.status,
+                observedStatusDescription = observation.statusDescription,
+                observedBio = observation.bio,
+                observedAvatarImageUrl = observation.avatarImageUrl,
+                observedTravelingToLocation = observation.travelingToLocation,
+                observedAtMillis = nowMillis,
             )
         }
 
@@ -392,6 +420,7 @@ internal interface FriendActivityDao {
                         ownerUserId = token.ownerUserId,
                         type = FriendActivityEventType.FriendAdded,
                         occurredAtMillis = nowMillis,
+                        offlineReconciled = reconcileOfflineObservations,
                     )
                 }
                 (previousFriendIds - currentFriendIds).forEach { userId ->
@@ -401,14 +430,16 @@ internal interface FriendActivityDao {
                         ownerUserId = token.ownerUserId,
                         type = FriendActivityEventType.FriendRemoved,
                         occurredAtMillis = nowMillis,
+                        offlineReconciled = reconcileOfflineObservations,
                     )
                 }
             }
         }
 
-        val storedEvents = batch.events.map { event ->
+        val storedEvents = offlineEvents.toMutableList()
+        batch.events.forEach { event ->
             val current = summariesByUserId[event.userId] ?: event.toInitialSummary(token.ownerUserId)
-            summariesByUserId[event.userId] = current.copy(
+            var updated = current.copy(
                 lastOnlineAtMillis = if (event.type == FriendActivityEventType.Online) {
                     event.occurredAtMillis
                 } else current.lastOnlineAtMillis,
@@ -416,8 +447,12 @@ internal interface FriendActivityDao {
                     event.occurredAtMillis
                 } else current.lastOfflineAtMillis,
             )
-            event.toEntity(token.ownerUserId)
-        }.toMutableList()
+            if (event.type == FriendActivityEventType.AvatarChanged && !event.currentValue.isNullOrBlank()) {
+                updated = updated.copy(observedAvatarImageUrl = event.currentValue)
+            }
+            summariesByUserId[event.userId] = updated
+            storedEvents += event.toEntity(token.ownerUserId)
+        }
         storedEvents += reconciliation
 
         batch.meetings.forEach { meeting ->
@@ -499,6 +534,117 @@ private fun latest(first: Long?, second: Long?): Long? = when {
     else -> maxOf(first, second)
 }
 
+private fun FriendActivityObservation.offlineReconciliationEvents(
+    ownerUserId: String,
+    previous: FriendActivitySummaryEntity,
+    occurredAtMillis: Long,
+): List<FriendActivityEventEntity> = buildList {
+    val eventDisplayName = displayName.ifBlank { previous.displayName }
+    val eventProfileImageUrl = profileImageUrl.ifBlank { previous.profileImageUrl }
+    fun event(
+        type: FriendActivityEventType,
+        previousValue: String? = null,
+        currentValue: String? = null,
+        worldId: String? = null,
+        accessType: FriendActivityAccessType? = null,
+        location: String = "",
+    ) = FriendActivityEventEntity(
+        ownerUserId = ownerUserId,
+        friendUserId = userId,
+        displayName = eventDisplayName,
+        profileImageUrl = eventProfileImageUrl,
+        type = type.name,
+        occurredAtMillis = occurredAtMillis,
+        previousValue = previousValue,
+        currentValue = currentValue,
+        worldId = worldId,
+        worldName = null,
+        accessType = accessType?.name,
+        location = location,
+        offlineReconciled = true,
+    )
+
+    val previousInstance = friendActivityInstanceKey(
+        previous.observedLocation,
+        previous.observedTravelingToLocation,
+    )
+    val currentInstance = activityInstanceKey()
+    val previousStatus = friendActivityStatusValue(
+        previous.observedStatus,
+        previous.observedStatusDescription,
+    )
+    val currentStatus = statusValue()
+
+    when {
+        previousInstance == null && currentInstance != null -> add(
+            event(
+                type = FriendActivityEventType.Online,
+                currentValue = currentStatus,
+                worldId = currentInstance.substringBefore(':'),
+                accessType = currentInstance.accessType(),
+                location = currentInstance,
+            )
+        )
+        previousInstance != null && currentInstance == null -> add(
+            event(
+                type = FriendActivityEventType.Offline,
+                worldId = previousInstance.substringBefore(':'),
+                accessType = previousInstance.accessType(),
+                location = previousInstance,
+            )
+        )
+        previousInstance != null && currentInstance != null && previousInstance != currentInstance -> add(
+            event(
+                type = FriendActivityEventType.LocationChanged,
+                previousValue = previousInstance,
+                currentValue = currentStatus,
+                worldId = currentInstance.substringBefore(':'),
+                accessType = currentInstance.accessType(),
+                location = currentInstance,
+            )
+        )
+    }
+    if (previousInstance != null && currentInstance != null &&
+        previousInstance == currentInstance && previousStatus != currentStatus) {
+        add(
+            event(
+                type = FriendActivityEventType.StatusChanged,
+                previousValue = previousStatus,
+                currentValue = currentStatus,
+            )
+        )
+    }
+    if (previous.displayName.isNotBlank() && displayName.isNotBlank() &&
+        previous.displayName != displayName) {
+        add(
+            event(
+                type = FriendActivityEventType.DisplayNameChanged,
+                previousValue = previous.displayName,
+                currentValue = displayName,
+            )
+        )
+    }
+    if (previous.observedBio != bio) {
+        add(
+            event(
+                type = FriendActivityEventType.BioChanged,
+                previousValue = previous.observedBio,
+                currentValue = bio,
+            )
+        )
+    }
+    if (previous.observedAvatarImageUrl.isNotBlank() && avatarImageUrl.isNotBlank() &&
+        previous.observedAvatarImageUrl != avatarImageUrl) {
+        add(
+            event(
+                type = FriendActivityEventType.AvatarChanged,
+                previousValue = previous.observedAvatarImageUrl,
+                currentValue = avatarImageUrl,
+            )
+        )
+    }
+}
+
 private fun FriendActivityEventDraft.toInitialSummary(ownerUserId: String) =
     FriendActivitySummaryEntity(
         ownerUserId = ownerUserId,
@@ -526,6 +672,7 @@ private fun FriendActivitySummaryEntity.toFriendRelationEvent(
     ownerUserId: String,
     type: FriendActivityEventType,
     occurredAtMillis: Long,
+    offlineReconciled: Boolean = false,
 ) = FriendActivityEventEntity(
     ownerUserId = ownerUserId,
     friendUserId = friendUserId,
@@ -533,6 +680,7 @@ private fun FriendActivitySummaryEntity.toFriendRelationEvent(
     profileImageUrl = profileImageUrl,
     type = type.name,
     occurredAtMillis = occurredAtMillis,
+    offlineReconciled = offlineReconciled,
 )
 
 private fun FriendMeetingChange.toEvent(

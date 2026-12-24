@@ -1275,6 +1275,153 @@ class FriendActivityRoomStoreTest {
         }
     }
 
+    @Test
+    fun offlineReconciliationRecordsProfileLocationAndAvatarChangesOnceAfterRestart() = runTest {
+        withStore { store ->
+            val session = AuthenticatedAccount(
+                account = AccountDto(userId = "usr_owner"),
+                token = AccountSessionToken("usr_owner", 1L),
+            )
+            val baseline = observation().copy(
+                displayName = "Before",
+                status = "active",
+                statusDescription = "old status",
+                bio = "old bio",
+                avatarImageUrl = "https://example.com/avatar-before.png",
+            )
+            trackFriendActivity(
+                session = session,
+                snapshots = flowOf(FriendActivityInputSnapshot(
+                    token = session.token,
+                    friends = listOf(baseline),
+                    selfLocation = null,
+                    observedAtMillis = 1_000L,
+                    authoritativeFriendList = true,
+                )),
+                store = store,
+            )
+            assertTrue(store.observeEvents("usr_owner", baseline.userId).first().isEmpty())
+
+            val changed = baseline.copy(
+                displayName = "After",
+                status = "busy",
+                statusDescription = "new status",
+                bio = "new bio",
+                avatarImageUrl = "https://example.com/avatar-after.png",
+                location = "wrld_other:private_instance~private(usr_owner)",
+            )
+            trackFriendActivity(
+                session = session,
+                snapshots = flowOf(FriendActivityInputSnapshot(
+                    token = session.token,
+                    friends = listOf(changed),
+                    selfLocation = null,
+                    observedAtMillis = 5_000L,
+                    authoritativeFriendList = true,
+                )),
+                store = store,
+            )
+
+            val events = store.observeEvents("usr_owner", baseline.userId).first()
+            assertEquals(
+                setOf(
+                    FriendActivityEventType.DisplayNameChanged,
+                    FriendActivityEventType.BioChanged,
+                    FriendActivityEventType.AvatarChanged,
+                    FriendActivityEventType.LocationChanged,
+                ),
+                events.map { FriendActivityEventType.valueOf(it.type) }.toSet(),
+            )
+            assertTrue(events.all { it.offlineReconciled && it.occurredAtMillis == 5_000L })
+            assertEquals("Before", events.first { it.type == FriendActivityEventType.DisplayNameChanged.name }.previousValue)
+            assertEquals("After", events.first { it.type == FriendActivityEventType.DisplayNameChanged.name }.currentValue)
+            assertEquals("https://example.com/avatar-before.png",
+                events.first { it.type == FriendActivityEventType.AvatarChanged.name }.previousValue)
+            assertEquals("https://example.com/avatar-after.png",
+                events.first { it.type == FriendActivityEventType.AvatarChanged.name }.currentValue)
+
+            // 同一批数据再次同步不会重复补记。
+            trackFriendActivity(
+                session = session,
+                snapshots = flowOf(FriendActivityInputSnapshot(
+                    token = session.token,
+                    friends = listOf(changed),
+                    selfLocation = null,
+                    observedAtMillis = 6_000L,
+                    authoritativeFriendList = true,
+                )),
+                store = store,
+            )
+            assertEquals(events.size, store.observeEvents("usr_owner", baseline.userId).first().size)
+        }
+    }
+
+    @Test
+    fun offlineReconciliationEmitsPresenceAndFriendshipChangesAfterRestart() = runTest {
+        withStore { store ->
+            val session = AuthenticatedAccount(
+                account = AccountDto(userId = "usr_owner"),
+                token = AccountSessionToken("usr_owner", 1L),
+            )
+            val onlineFriend = observation().copy(userId = "usr_online", displayName = "Online")
+            val offlineFriend = observation().copy(
+                userId = "usr_offline",
+                displayName = "Offline",
+                location = "offline",
+                status = "offline",
+            )
+            val removedFriend = observation().copy(userId = "usr_removed", displayName = "Removed")
+            trackFriendActivity(
+                session = session,
+                snapshots = flowOf(FriendActivityInputSnapshot(
+                    token = session.token,
+                    friends = listOf(onlineFriend, offlineFriend, removedFriend),
+                    selfLocation = null,
+                    observedAtMillis = 1_000L,
+                    authoritativeFriendList = true,
+                )),
+                store = store,
+            )
+
+            val onlineNowOffline = onlineFriend.copy(location = "offline", status = "offline")
+            val offlineNowOnline = offlineFriend.copy(
+                location = "wrld_new:private_instance~private(usr_owner)",
+                status = "active",
+            )
+            val addedFriend = observation().copy(userId = "usr_added", displayName = "Added")
+            trackFriendActivity(
+                session = session,
+                snapshots = flowOf(FriendActivityInputSnapshot(
+                    token = session.token,
+                    friends = listOf(onlineNowOffline, offlineNowOnline, addedFriend),
+                    selfLocation = null,
+                    observedAtMillis = 9_000L,
+                    authoritativeFriendList = true,
+                )),
+                store = store,
+            )
+
+            val onlineEvents = store.observeEvents("usr_owner", onlineFriend.userId).first()
+            assertEquals(listOf(FriendActivityEventType.Offline.name), onlineEvents.map { it.type })
+            assertTrue(onlineEvents.single().offlineReconciled)
+            assertEquals("wrld_world", onlineEvents.single().worldId)
+
+            val offlineEvents = store.observeEvents("usr_owner", offlineFriend.userId).first()
+            assertEquals(listOf(FriendActivityEventType.Online.name), offlineEvents.map { it.type })
+            assertTrue(offlineEvents.single().offlineReconciled)
+            assertEquals("wrld_new", offlineEvents.single().worldId)
+
+            val addedEvents = store.observeEvents("usr_owner", addedFriend.userId).first()
+            assertEquals(listOf(FriendActivityEventType.FriendAdded.name), addedEvents.map { it.type })
+            assertTrue(addedEvents.single().offlineReconciled)
+            assertEquals(9_000L, checkNotNull(store.summary("usr_owner", addedFriend.userId)).addedAtMillis)
+
+            val removedEvents = store.observeEvents("usr_owner", removedFriend.userId).first()
+            assertEquals(listOf(FriendActivityEventType.FriendRemoved.name), removedEvents.map { it.type })
+            assertTrue(removedEvents.single().offlineReconciled)
+        }
+    }
+
     private suspend fun withStore(block: suspend (RoomFriendActivityStore) -> Unit) {
         val database = Room.inMemoryDatabaseBuilder<VrcnDatabase>()
             .setDriver(BundledSQLiteDriver())

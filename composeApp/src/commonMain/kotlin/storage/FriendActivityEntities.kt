@@ -45,6 +45,20 @@ internal data class FriendActivitySummaryEntity(
     val isCurrentFriend: Boolean = false,
     /** 当前这段好友关系的开始时间（观察到或导入的最近一次加好友时间）。 */
     val addedAtMillis: Long? = null,
+    /** 每位好友最近一次观察到的完整快照，用于下次上线时补记离线期间的变化。 */
+    @ColumnInfo(defaultValue = "''")
+    val observedLocation: String = "",
+    @ColumnInfo(defaultValue = "''")
+    val observedStatus: String = "",
+    @ColumnInfo(defaultValue = "''")
+    val observedStatusDescription: String = "",
+    @ColumnInfo(defaultValue = "''")
+    val observedBio: String = "",
+    @ColumnInfo(defaultValue = "''")
+    val observedAvatarImageUrl: String = "",
+    @ColumnInfo(defaultValue = "''")
+    val observedTravelingToLocation: String = "",
+    val observedAtMillis: Long? = null,
 )
 
 @Entity(
@@ -80,6 +94,9 @@ internal data class FriendActivityEventEntity(
     val accessType: String? = null,
     @ColumnInfo(defaultValue = "''")
     val location: String = "",
+    /** 由下次上线时与上次快照对比补记，真实发生时间未知。 */
+    @ColumnInfo(defaultValue = "0")
+    val offlineReconciled: Boolean = false,
 )
 
 @Entity(

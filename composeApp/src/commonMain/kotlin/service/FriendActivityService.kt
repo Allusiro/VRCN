@@ -71,6 +71,8 @@ data class FriendActivityEvent(
     val worldId: String?,
     val worldName: String?,
     val accessType: FriendActivityAccessType?,
+    /** 由下次上线时的前后快照对比补记，实际发生时间未知。 */
+    val offlineReconciled: Boolean = false,
 )
 
 internal data class FriendActivitySourceSnapshot(
@@ -479,6 +481,7 @@ internal suspend fun trackFriendActivity(
     store.finalizeIncompleteSessions(session.account.userId)
     var tracker = FriendActivityTracker(derivePresenceEvents = false)
     var trackingEnabled = true
+    var pendingOfflineReconcile = true
     var latestObservations: Collection<FriendActivityObservation> = emptyList()
     try {
         snapshots.collect { snapshot ->
@@ -486,13 +489,20 @@ internal suspend fun trackFriendActivity(
             if (!snapshot.updateLastActivityOnly && snapshot.avatarEvent == null) {
                 latestObservations = snapshot.friends
             }
+            val isFullFriendSnapshot = snapshot.authoritativeFriendList &&
+                !snapshot.updateLastActivityOnly &&
+                snapshot.avatarEvent == null &&
+                snapshot.socketPresenceEvent == null
+            var reconcileOffline = false
             val batch = when (snapshot.trackingControl) {
                 FriendActivityTrackingControl.Stop -> {
                     trackingEnabled = false
+                    pendingOfflineReconcile = true
                     tracker.finish(snapshot.observedAtMillis)
                 }
                 FriendActivityTrackingControl.Resume -> {
                     trackingEnabled = true
+                    reconcileOffline = isFullFriendSnapshot && pendingOfflineReconcile
                     tracker.observe(snapshot.friends, snapshot.selfLocation, snapshot.observedAtMillis)
                 }
                 null -> if (snapshot.updateLastActivityOnly) {
@@ -503,7 +513,10 @@ internal suspend fun trackFriendActivity(
                     FriendActivityBatch(events = listOf(snapshot.avatarEvent))
                 } else snapshot.socketPresenceEvent?.let {
                     tracker.observeSocketPresence(snapshot.friends, it)
-                } ?: tracker.observe(snapshot.friends, snapshot.selfLocation, snapshot.observedAtMillis)
+                } ?: run {
+                    reconcileOffline = isFullFriendSnapshot && pendingOfflineReconcile
+                    tracker.observe(snapshot.friends, snapshot.selfLocation, snapshot.observedAtMillis)
+                }
             }
             val observations = snapshot.friends.map { observation ->
                 if (snapshot.updateLastActivityOnly) {
@@ -521,10 +534,12 @@ internal suspend fun trackFriendActivity(
                 batch = batch,
                 nowMillis = snapshot.observedAtMillis,
                 reconcileFriendList = snapshot.authoritativeFriendList,
+                reconcileOfflineObservations = reconcileOffline,
             )
             if (!recorded) {
                 writeToken = store.activateAccount(session.account.userId)
                 tracker = FriendActivityTracker(derivePresenceEvents = false)
+                pendingOfflineReconcile = true
                 val baseline = if (trackingEnabled && !snapshot.updateLastActivityOnly && snapshot.avatarEvent == null) {
                     tracker.observe(
                         friends = snapshot.friends,
@@ -540,8 +555,10 @@ internal suspend fun trackFriendActivity(
                     batch = baseline,
                     nowMillis = snapshot.observedAtMillis,
                     reconcileFriendList = snapshot.authoritativeFriendList,
+                    reconcileOfflineObservations = reconcileOffline,
                 )
             }
+            if (reconcileOffline) pendingOfflineReconcile = false
         }
     } catch (error: CancellationException) {
         if (trackingEnabled) {
@@ -596,6 +613,9 @@ private fun FriendActivitySourceSnapshot.toInputSnapshot(
                 ?.takeIf { includeLastActivity }
                 ?.takeIf { friend.status == UserStatus.Offline },
             travelingToLocation = friend.travelingToLocation,
+            avatarImageUrl = friend.currentAvatarImageUrl.ifBlank {
+                friend.currentAvatarThumbnailImageUrl.orEmpty()
+            },
         )
     },
     selfLocation = selfLocation,
@@ -655,5 +675,6 @@ private fun FriendActivityEventEntity.toEventOrNull(): FriendActivityEvent? {
         worldId = worldId,
         worldName = worldName,
         accessType = eventAccessType,
+        offlineReconciled = offlineReconciled,
     )
 }
