@@ -39,6 +39,8 @@ import com.vrcn.app.service.FriendService
 import com.vrcn.app.service.FriendStateSnapshot
 import com.vrcn.app.service.MAX_CONCURRENT_FRIEND_REMOVALS
 import com.vrcn.app.service.UserProfileEnrichmentService
+import com.vrcn.app.service.canWrite
+import com.vrcn.app.service.checkWritable
 import com.vrcn.app.storage.AccountCacheManager
 import com.vrcn.app.storage.AccountCacheWriteToken
 import com.vrcn.app.storage.FavoriteListCacheStore
@@ -63,14 +65,16 @@ data class FriendGroupOptions(
  * 世界分组选项数据类
  */
 data class WorldGroupOptions(
-    val selectedGroup: FavoriteGroupData? = null
+    val selectedGroup: FavoriteGroupData? = null,
+    val showCreated: Boolean = false,
 )
 
 /**
  * 模型分组选项数据类
  */
 data class AvatarGroupOptions(
-    val selectedGroup: FavoriteGroupData? = null
+    val selectedGroup: FavoriteGroupData? = null,
+    val showCreated: Boolean = false,
 )
 
 internal enum class FavoriteGroupClearFailure {
@@ -171,33 +175,29 @@ class FriendListPagerModel(
 
     // 缓存世界数据，以ID为键
     private val favoritedWorldMap: MutableMap<String, FavoritedWorld> = mutableStateMapOf()
+    private var worldDetailsLoaded = false
 
     private val _worldList = MutableStateFlow(emptyList<WorldData>())
     val worldList: StateFlow<List<WorldData>> = _worldList.asStateFlow()
 
-    private val createdWorldMap = mutableMapOf<String, WorldData>()
     private val _createdWorldList = MutableStateFlow(emptyList<WorldData>())
     val createdWorldList: StateFlow<List<WorldData>> = _createdWorldList.asStateFlow()
 
     private val _worldTotal = MutableStateFlow(0)
     val worldTotal: StateFlow<Int> = _worldTotal.asStateFlow()
-    private val _worldContentTotal = MutableStateFlow(0)
-    val worldContentTotal: StateFlow<Int> = _worldContentTotal.asStateFlow()
 
     // 缓存模型数据，以ID为键
     private val favoritedAvatarMap: MutableMap<String, AvatarData> = mutableStateMapOf()
+    private var avatarDetailsLoaded = false
 
     private val _avatarList = MutableStateFlow(emptyList<AvatarData>())
     val avatarList: StateFlow<List<AvatarData>> = _avatarList.asStateFlow()
 
-    private val createdAvatarMap = mutableMapOf<String, AvatarData>()
     private val _createdAvatarList = MutableStateFlow(emptyList<AvatarData>())
     val createdAvatarList: StateFlow<List<AvatarData>> = _createdAvatarList.asStateFlow()
 
     private val _avatarTotal = MutableStateFlow(0)
     val avatarTotal: StateFlow<Int> = _avatarTotal.asStateFlow()
-    private val _avatarContentTotal = MutableStateFlow(0)
-    val avatarContentTotal: StateFlow<Int> = _avatarContentTotal.asStateFlow()
 
     /**
      * 模型组选项状态
@@ -352,20 +352,47 @@ class FriendListPagerModel(
             }
         }
         viewModelScope.launch {
-            worldFavoriteGroupsFlow.collect { groups ->
+            friendFavoriteGroupsFlow.collect { groups ->
+                if (groups.lostSelection(_friendGroupOptions.value.selectedGroup)) {
+                    _friendGroupOptions.value = FriendGroupOptions()
+                }
+            }
+        }
+        viewModelScope.launch {
+            worldFavoriteGroupsFlow.collectLatest { groups ->
+                if (groups.lostSelection(_worldGroupOptions.value.selectedGroup)) {
+                    _worldGroupOptions.value = WorldGroupOptions()
+                }
                 retainExistingFavoriteSelections(
                     favoriteType = World,
                     availableIds = groups.values.flatten().mapTo(mutableSetOf(), FavoriteData::id),
                 )
+                findWorldList(searchTexts[1])
+                val token = activeSessionToken ?: return@collectLatest
+                val generation = accountGeneration
+                if (groups.isEmpty() || !worldDetailsLoaded || 1 in refreshingTabs.value) return@collectLatest
+                withContext(Dispatchers.IO) {
+                    synchronizeWorldFavorites(token, generation)
+                }
             }
         }
         viewModelScope.launch {
-            avatarFavoriteGroupsFlow.collect { groups ->
+            avatarFavoriteGroupsFlow.collectLatest { groups ->
+                if (groups.lostSelection(_avatarGroupOptions.value.selectedGroup)) {
+                    _avatarGroupOptions.value = AvatarGroupOptions()
+                }
                 retainExistingFavoriteSelections(
                     favoriteType = Avatar,
                     availableIds = groups.values.flatten()
                         .mapTo(mutableSetOf(), FavoriteData::favoriteId),
                 )
+                findAvatarList(searchTexts[2])
+                val token = activeSessionToken ?: return@collectLatest
+                val generation = accountGeneration
+                if (groups.isEmpty() || !avatarDetailsLoaded || 2 in refreshingTabs.value) return@collectLatest
+                withContext(Dispatchers.IO) {
+                    synchronizeAvatarFavorites(token, generation)
+                }
             }
         }
     }
@@ -427,9 +454,9 @@ class FriendListPagerModel(
             _favoriteGroupClearState.value = FavoriteGroupClearState()
             unresolvedFavoriteGroupClears.value = emptySet()
             favoritedWorldMap.clear()
-            createdWorldMap.clear()
+            worldDetailsLoaded = false
             favoritedAvatarMap.clear()
-            createdAvatarMap.clear()
+            avatarDetailsLoaded = false
             offlineStatusDescriptions.clear()
             val currentState = friendService.friendStateSnapshot.value
             val currentFriends = currentState.friendsForSession(sessionToken)
@@ -438,11 +465,9 @@ class FriendListPagerModel(
             _worldList.value = emptyList()
             _createdWorldList.value = emptyList()
             _worldTotal.value = 0
-            _worldContentTotal.value = 0
             _avatarList.value = emptyList()
             _createdAvatarList.value = emptyList()
             _avatarTotal.value = 0
-            _avatarContentTotal.value = 0
             _friendGroupOptions.value = FriendGroupOptions()
             _worldGroupOptions.value = WorldGroupOptions()
             _avatarGroupOptions.value = AvatarGroupOptions()
@@ -847,7 +872,7 @@ class FriendListPagerModel(
         return favoriteService.favoritesByGroup(favoriteType).value.values
             .flatten()
             .asSequence()
-            .filter { it.type == favoriteType.value }
+            .filter { FavoriteType.fromApiValue(it.type) == favoriteType }
             .map { favorite ->
                 val selectionId = when (favoriteType) {
                     World -> favorite.id
@@ -966,7 +991,7 @@ class FriendListPagerModel(
 
                 Avatar -> accountCacheManager.saveFavoriteAvatarsIfCurrent(
                     writeToken,
-                    favoritedAvatarMap.values.toList(),
+                    currentFavoritedAvatars(),
                 )
 
                 Friend -> Unit
@@ -1145,6 +1170,7 @@ class FriendListPagerModel(
                     cache = favoritedWorldMap,
                     worlds = cached.favoritedWorlds.flatMap { it.worlds },
                 )
+                worldDetailsLoaded = cached.worldsLoaded
                 _worldTotal.value = favoritedWorldMap.size
                 findWorldList(searchTexts[1])
             }
@@ -1152,6 +1178,7 @@ class FriendListPagerModel(
             Avatar -> {
                 favoritedAvatarMap.clear()
                 favoritedAvatarMap.putAll(cached.favoritedAvatars.associateBy { it.id })
+                avatarDetailsLoaded = cached.avatarsLoaded
                 _avatarTotal.value = favoritedAvatarMap.size
                 findAvatarList(searchTexts[2])
             }
@@ -1303,7 +1330,7 @@ class FriendListPagerModel(
     }
 
     fun canClearFavoriteGroup(group: FavoriteGroupData): Boolean {
-        val favoriteType = group.favoriteTypeOrNull() ?: return false
+        val favoriteType = group.favoriteType ?: return false
         val sessionToken = activeSessionToken?.takeIf(SharedFlowCentre::isCurrentSession) ?: return false
         if (group.ownerId == "local" || group.ownerId != sessionToken.userId) return false
         if (group.clearKey() in unresolvedFavoriteGroupClears.value) return false
@@ -1314,7 +1341,7 @@ class FriendListPagerModel(
 
     fun openFavoriteGroupClearConfirmation(group: FavoriteGroupData) {
         if (_favoriteGroupClearState.value.isClearing || !canClearFavoriteGroup(group)) return
-        val favoriteType = group.favoriteTypeOrNull() ?: return
+        val favoriteType = group.favoriteType ?: return
         val sessionToken = activeSessionToken ?: return
         val target = favoriteService.favoritesByGroup(favoriteType).value.entries.firstOrNull {
             (currentGroup, favorites) ->
@@ -1364,7 +1391,7 @@ class FriendListPagerModel(
         val state = _favoriteGroupClearState.value
         val group = state.group ?: return
         if (state.isClearing || favoriteGroupClearJob?.isActive == true) return
-        val favoriteType = group.favoriteTypeOrNull() ?: return
+        val favoriteType = group.favoriteType ?: return
         val requestToken = activeSessionToken?.takeIf(SharedFlowCentre::isCurrentSession) ?: return
         if (group.ownerId != requestToken.userId || group.ownerId == "local") return
 
@@ -1438,8 +1465,8 @@ class FriendListPagerModel(
 
     private fun applyFavoriteGroupClearToLists(
         commit: FavoriteGroupClearCommit,
-    ): FavoriteGroupClearPersistence = when (commit.group.type) {
-        World.value -> {
+    ): FavoriteGroupClearPersistence = when (commit.group.favoriteType) {
+        World -> {
             favoritedWorldMap.entries.removeAll { (_, world) ->
                 world.favoriteGroup == commit.group.name
             }
@@ -1453,7 +1480,7 @@ class FriendListPagerModel(
             )
         }
 
-        Avatar.value -> {
+        Avatar -> {
             val remainingFavoriteIds = avatarFavoriteGroupsFlow.value.values
                 .flatten()
                 .mapTo(mutableSetOf()) { it.favoriteId }
@@ -1464,11 +1491,10 @@ class FriendListPagerModel(
             }
             _avatarTotal.value = favoritedAvatarMap.size
             findAvatarList(searchTexts[2])
-            FavoriteGroupClearPersistence.Avatars(favoritedAvatarMap.values.toList())
+            FavoriteGroupClearPersistence.Avatars(currentFavoritedAvatars())
         }
 
-        Friend.value -> FavoriteGroupClearPersistence.None
-        else -> FavoriteGroupClearPersistence.None
+        Friend, null -> FavoriteGroupClearPersistence.None
     }
 
     private suspend fun persistFavoriteGroupClear(
@@ -1531,14 +1557,14 @@ class FriendListPagerModel(
         unresolvedFavoriteGroupClears.update { pending ->
             pending.filterNotTo(mutableSetOf()) { key ->
                 key.ownerId == ownerId &&
-                    key.type == favoriteType.value &&
+                    FavoriteType.fromApiValue(key.type) == favoriteType &&
                     isFavoriteGroupClearReconciled(key)
             }
         }
     }
 
     private fun isFavoriteGroupClearReconciled(key: FavoriteGroupClearKey): Boolean {
-        val favoriteType = FavoriteType.entries.firstOrNull { it.value == key.type } ?: return false
+        val favoriteType = FavoriteType.fromApiValue(key.type) ?: return false
         return favoriteService.favoritesByGroup(favoriteType).value.entries.none { (group, favorites) ->
             group.ownerId == key.ownerId &&
                 group.type == key.type &&
@@ -1603,9 +1629,11 @@ class FriendListPagerModel(
     ): Boolean = favoriteGroupClearRequest == requestId &&
         SharedFlowCentre.isCurrentSession(sessionToken)
 
+    fun canEditFavoriteGroup(group: FavoriteGroupData): Boolean = group.canWrite(authService.currentUserState.value)
+
     fun openFavoriteGroupEditor(group: FavoriteGroupData) {
-        if (_favoriteGroupEditState.value.isSaving) return
-        val type = group.editableFavoriteType() ?: return
+        if (_favoriteGroupEditState.value.isSaving || !canEditFavoriteGroup(group)) return
+        val type = group.favoriteType ?: return
         val sessionToken = activeSessionToken ?: return
         if (!SharedFlowCentre.isCurrentSession(sessionToken) || group.ownerId != sessionToken.userId) return
         val currentGroup = favoriteService.favoritesByGroup(type).value.keys.firstOrNull {
@@ -1637,7 +1665,7 @@ class FriendListPagerModel(
         }
         if (normalizedDisplayName == group.displayName && visibility.value == group.visibility) return
 
-        val type = group.editableFavoriteType() ?: return
+        val type = group.favoriteType ?: return
         val requestToken = activeSessionToken?.takeIf(SharedFlowCentre::isCurrentSession) ?: return
         if (group.ownerId != requestToken.userId) return
         val request = ++favoriteGroupEditRequest
@@ -1663,7 +1691,10 @@ class FriendListPagerModel(
             val response = try {
                 authService.runSessionBoundCatchingWithReauthentication(
                     sessionToken = requestToken,
-                    callback = { favoriteService.sendFavoriteGroupUpdate(update) },
+                    callback = {
+                        update.group.checkWritable(authService.currentUserState.value)
+                        favoriteService.sendFavoriteGroupUpdate(update)
+                    },
                     onReauthentication = {
                         if (favoriteGroupEditRequest == request &&
                             SharedFlowCentre.isCurrentSession(requestToken)
@@ -1734,38 +1765,32 @@ class FriendListPagerModel(
         publishFavoriteGroupEditFailure()
     }
 
-    private fun FavoriteGroupData.editableFavoriteType(): FavoriteType? = when (type) {
-        World.value -> World
-        Avatar.value -> Avatar
-        Friend.value -> Friend
-        else -> null
-    }
-
     private fun acceptsFavoriteGroupEdit(sessionToken: AccountSessionToken, request: Long): Boolean =
         favoriteGroupEditRequest == request &&
             SharedFlowCentre.isCurrentSession(sessionToken)
 
     private fun updateSelectedFavoriteGroup(updatedGroup: FavoriteGroupData) {
-        when (updatedGroup.type) {
-            Friend.value -> {
+        when (updatedGroup.favoriteType) {
+            Friend -> {
                 if (_friendGroupOptions.value.selectedGroup?.sameFavoriteGroup(updatedGroup) == true) {
                     _friendGroupOptions.value = FriendGroupOptions(updatedGroup)
                 }
             }
 
-            World.value -> {
+            World -> {
                 if (_worldGroupOptions.value.selectedGroup?.sameFavoriteGroup(updatedGroup) == true) {
                     _worldGroupOptions.value = WorldGroupOptions(updatedGroup)
                     findWorldList(searchTexts[1])
                 }
             }
 
-            Avatar.value -> {
+            Avatar -> {
                 if (_avatarGroupOptions.value.selectedGroup?.sameFavoriteGroup(updatedGroup) == true) {
                     _avatarGroupOptions.value = AvatarGroupOptions(updatedGroup)
                     findAvatarList(searchTexts[2])
                 }
             }
+            null -> Unit
         }
     }
 
@@ -1843,11 +1868,14 @@ class FriendListPagerModel(
         // 获取选中的世界分组
         val selectedGroup = worldGroupOptions.value.selectedGroup
 
+        // 收藏关系是分组的唯一来源；世界缓存只提供名称、封面等详情。
+        val currentWorlds = reconcileFavoritedWorlds(favoritedWorldMap.values.toList(), worldFavoriteGroupsFlow.value)
+        currentWorlds.forEach { world -> favoritedWorldMap[favoritedWorldCacheKey(world)] = world }
         // 从缓存中获取世界数据并过滤
         val filteredWorlds = if (selectedGroup != null) {
             // 如果选中了特定分组，按分组名过滤
             val groupName = selectedGroup.name
-            favoritedWorldMap.values
+            currentWorlds
                 .filter { world ->
                     world.favoriteGroup == groupName &&
                             (name.isEmpty() || world.name.lowercase().contains(name.lowercase())
@@ -1855,7 +1883,7 @@ class FriendListPagerModel(
                 }
         } else {
             // 如果没有选择特定分组，仅按名称过滤
-            favoritedWorldMap.values
+            currentWorlds
                 .filter { world ->
                     name.isEmpty() || world.name.lowercase().contains(name.lowercase())
                             || (world.id == "???" && world.favoriteId.orEmpty().lowercase().contains(name.lowercase()))
@@ -1864,18 +1892,7 @@ class FriendListPagerModel(
 
         // 将FavoritedWorld列表转换为WorldData列表
         _worldList.value = filteredWorlds.map { it.toSearchWorldData() }
-        _createdWorldList.value = if (selectedGroup == null) {
-            createdWorldMap.values
-                .filter { world ->
-                    name.isEmpty() || world.name.contains(name, ignoreCase = true) ||
-                        world.id.contains(name, ignoreCase = true)
-                }
-                .sortedBy { it.name.lowercase() }
-        } else {
-            emptyList()
-        }
-        _worldTotal.value = favoritedWorldMap.size
-        _worldContentTotal.value = (favoritedWorldMap.keys + createdWorldMap.keys).size
+        _worldTotal.value = currentWorlds.size
     }
 
     /**
@@ -1885,35 +1902,25 @@ class FriendListPagerModel(
     private fun findAvatarList(name: String) {
         val selectedGroup = avatarGroupOptions.value.selectedGroup
 
+        val currentAvatars = currentFavoritedAvatars()
         // 从缓存中获取模型数据并过滤
         val filteredAvatars = if (selectedGroup != null) {
             val favoriteIds = avatarFavoriteGroupsFlow.value[selectedGroup]
                 ?.map { it.favoriteId }?.toSet() ?: emptySet()
-            favoritedAvatarMap.values
+            currentAvatars
                 .filter { avatar ->
                     favoriteIds.contains(avatar.id) &&
                             (name.isEmpty() || avatar.name.lowercase().contains(name.lowercase()) || avatar.id.lowercase().contains(name.lowercase()))
                 }
         } else {
-            favoritedAvatarMap.values
+            currentAvatars
                 .filter { avatar ->
                     name.isEmpty() || avatar.name.lowercase().contains(name.lowercase()) || avatar.id.lowercase().contains(name.lowercase())
                 }
         }.sortedWith(compareBy<AvatarData> { it.releaseStatus == "hidden" }.thenBy { it.name })
 
         _avatarList.value = filteredAvatars
-        _createdAvatarList.value = if (selectedGroup == null) {
-            createdAvatarMap.values
-                .filter { avatar ->
-                    name.isEmpty() || avatar.name.contains(name, ignoreCase = true) ||
-                        avatar.id.contains(name, ignoreCase = true)
-                }
-                .sortedBy { it.name.lowercase() }
-        } else {
-            emptyList()
-        }
-        _avatarTotal.value = favoritedAvatarMap.size
-        _avatarContentTotal.value = (favoritedAvatarMap.keys + createdAvatarMap.keys).size
+        _avatarTotal.value = currentAvatars.size
     }
 
     private suspend fun doRefreshCreatedWorldList(
@@ -1930,9 +1937,9 @@ class FriendListPagerModel(
             ).toList().flatten()
         }.onSuccess { worlds ->
             if (!acceptsAccount(sessionToken, generation)) return@onSuccess
-            createdWorldMap.clear()
-            createdWorldMap.putAll(worlds.filter { it.id.isNotBlank() }.associateBy { it.id })
-            findWorldList(searchTexts[1])
+            _createdWorldList.value = worlds
+                .filter { it.id.isNotBlank() }
+                .associateBy { it.id }.values.sortedBy { it.name.lowercase() }
         }.onFailure { error ->
             if (error is CancellationException) throw error
             if (acceptsAccount(sessionToken, generation)) {
@@ -1956,9 +1963,9 @@ class FriendListPagerModel(
             ).toList().flatten()
         }.onSuccess { avatars ->
             if (!acceptsAccount(sessionToken, generation)) return@onSuccess
-            createdAvatarMap.clear()
-            createdAvatarMap.putAll(avatars.filter { it.id.isNotBlank() }.associateBy { it.id })
-            findAvatarList(searchTexts[2])
+            _createdAvatarList.value = avatars
+                .filter { it.id.isNotBlank() }
+                .associateBy { it.id }.values.sortedBy { it.name.lowercase() }
         }.onFailure { error ->
             if (error is CancellationException) throw error
             if (acceptsAccount(sessionToken, generation)) {
@@ -1992,11 +1999,12 @@ class FriendListPagerModel(
             mergeFavoritedAvatars(remoteAvatars, localAvatars)
         }.onSuccess { avatars ->
             if (!acceptsAccount(sessionToken, generation)) return@onSuccess
+            val currentDetails = favoritedAvatarMap.values.toList()
             favoritedAvatarMap.clear()
-            favoritedAvatarMap.putAll(avatars.associateBy { it.id })
-            _avatarTotal.value = favoritedAvatarMap.size
+            favoritedAvatarMap.putAll(mergeFavoritedAvatars(avatars, currentDetails).associateBy { it.id })
+            avatarDetailsLoaded = true
             findAvatarList(searchTexts[2])
-            persistFavoritedAvatars(cacheWriteToken, sessionToken, generation, avatars)
+            synchronizeAvatarFavorites(sessionToken, generation, cacheWriteToken)
         }.onFailure {
             if (it is CancellationException) throw it
             if (acceptsAccount(sessionToken, generation)) {
@@ -2004,6 +2012,33 @@ class FriendListPagerModel(
                 showFavoriteError(favoriteLocale?.favoriteAvatarsLoadFailed, it)
             }
         }
+    }
+
+    private fun currentFavoritedAvatars(): List<AvatarData> {
+        val groups = avatarFavoriteGroupsFlow.value
+        if (groups.isEmpty()) return favoritedAvatarMap.values.toList()
+        val favoriteIds = groups.values.flatten().mapTo(mutableSetOf()) { it.favoriteId }
+        return favoritedAvatarMap.values.filter { it.id in favoriteIds }
+    }
+
+    private suspend fun synchronizeAvatarFavorites(
+        sessionToken: AccountSessionToken,
+        generation: Long,
+        cacheWriteToken: AccountCacheWriteToken = accountCacheManager.captureWriteToken(sessionToken.userId),
+    ) {
+        val favoriteIds = avatarFavoriteGroupsFlow.value.values.flatten().mapTo(mutableSetOf()) { it.favoriteId }
+        for (avatarId in favoriteIds - favoritedAvatarMap.keys) {
+            val result = authService.reTryAuthCatching { avatarsApi.getAvatarById(avatarId) }
+            if (!acceptsAccount(sessionToken, generation)) return
+            result.onSuccess { avatar -> favoritedAvatarMap[avatar.id] = avatar }
+                .onFailure { error ->
+                    _refreshErrors.update { it + (2 to error.message.orEmpty()) }
+                    showFavoriteError(favoriteLocale?.favoriteAvatarsLoadFailed, error)
+                }
+        }
+        if (!acceptsAccount(sessionToken, generation)) return
+        findAvatarList(searchTexts[2])
+        persistFavoritedAvatars(cacheWriteToken, sessionToken, generation, currentFavoritedAvatars())
     }
 
     private suspend fun fetchFavoritedAvatars(tag: String?): List<AvatarData> {
@@ -2053,15 +2088,18 @@ class FriendListPagerModel(
 
             if (!acceptsAccount(sessionToken, generation)) return
             val worlds = mergeFavoritedWorlds(remoteFavoritedWorlds, localFavoritedWorlds)
-            replaceFavoritedWorldCache(cache = favoritedWorldMap, worlds = worlds)
-            _worldTotal.value = favoritedWorldMap.size
-            findWorldList(searchTexts[1])
-            persistFavoritedWorlds(
-                cacheWriteToken,
-                sessionToken,
-                generation,
-                groupFavoritedWorlds(worlds, worldFavoriteGroupsFlow.value),
+            val receivedRecordIds = worlds.mapTo(mutableSetOf()) { it.favoriteId }
+            // A list response started before an edit may omit a newly added world or carry its old group.
+            replaceFavoritedWorldCache(
+                cache = favoritedWorldMap,
+                worlds = mergeFavoritedWorlds(
+                    worlds,
+                    favoritedWorldMap.values.filterNot { it.favoriteId in receivedRecordIds },
+                ),
             )
+            worldDetailsLoaded = true
+            findWorldList(searchTexts[1])
+            synchronizeWorldFavorites(sessionToken, generation, cacheWriteToken)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -2070,6 +2108,42 @@ class FriendListPagerModel(
                 showFavoriteError(favoriteLocale?.favoriteWorldsLoadFailed, e)
             }
         }
+    }
+
+    private suspend fun synchronizeWorldFavorites(
+        sessionToken: AccountSessionToken,
+        generation: Long,
+        cacheWriteToken: AccountCacheWriteToken = accountCacheManager.captureWriteToken(sessionToken.userId),
+    ) {
+        val favorites = worldFavoriteGroupsFlow.value.values.flatten().distinctBy { it.id }
+        val knownRecordIds = favoritedWorldMap.values.mapTo(mutableSetOf()) { it.favoriteId }
+        for (favorite in favorites) {
+            val key = if (favorite.favoriteId == "???") favorite.id else favorite.favoriteId
+            if (key in favoritedWorldMap || favorite.id in knownRecordIds) continue
+            val result = authService.reTryAuthCatching {
+                if (favorite.favoriteId == "???") {
+                    FavoritedWorld(id = "???", name = "???", favoriteId = favorite.id, favoriteGroup = favorite.tags.first())
+                } else {
+                    worldsApi.getWorldById(favorite.favoriteId)
+                        .toFavoritedWorldForLocal(favorite.tags.first(), favorite.favoriteId)
+                        .copy(favoriteId = favorite.id)
+                }
+            }
+            if (!acceptsAccount(sessionToken, generation)) return
+            result.onSuccess { world -> favoritedWorldMap[key] = world }
+                .onFailure { error ->
+                    _refreshErrors.update { it + (1 to error.message.orEmpty()) }
+                    showFavoriteError(favoriteLocale?.favoriteWorldsLoadFailed, error)
+                }
+        }
+        if (!acceptsAccount(sessionToken, generation)) return
+        findWorldList(searchTexts[1])
+        persistFavoritedWorlds(
+            cacheWriteToken,
+            sessionToken,
+            generation,
+            groupFavoritedWorlds(favoritedWorldMap.values.toList(), worldFavoriteGroupsFlow.value),
+        )
     }
 
     private fun acceptsAccount(sessionToken: AccountSessionToken, generation: Long): Boolean =
@@ -2118,12 +2192,11 @@ class FriendListPagerModel(
     }
 }
 
-private fun FavoriteGroupData.favoriteTypeOrNull(): FavoriteType? = when (type) {
-    World.value -> World
-    Avatar.value -> Avatar
-    Friend.value -> Friend
-    else -> null
-}
+/** 空快照表示尚未加载，已加载的快照至少包含本地组。 */
+private fun Map<FavoriteGroupData, List<FavoriteData>>.lostSelection(selected: FavoriteGroupData?): Boolean =
+    selected != null && isNotEmpty() && none { (group, members) ->
+        group.sameFavoriteGroup(selected) && members.isNotEmpty()
+    }
 
 private fun FavoriteGroupData.sameFavoriteGroup(other: FavoriteGroupData): Boolean =
     ownerId == other.ownerId && type == other.type && name == other.name
@@ -2251,18 +2324,39 @@ internal fun mergeFavoritedWorlds(
     localWorlds: List<FavoritedWorld>,
 ): List<FavoritedWorld> = (remoteWorlds + localWorlds).distinctBy(::favoritedWorldCacheKey)
 
+/** Joins cached world details with current membership, preserving distinct hidden favorite records. */
+internal fun reconcileFavoritedWorlds(
+    worlds: List<FavoritedWorld>,
+    favoriteGroups: Map<FavoriteGroupData, List<FavoriteData>>,
+): List<FavoritedWorld> {
+    if (favoriteGroups.isEmpty()) return worlds
+    val memberships = favoriteGroups.entries
+        .sortedBy { it.key.ownerId == "local" }
+        .flatMap { (group, favorites) -> favorites.map { group.name to it } }
+    val byWorldId = memberships.groupBy { it.second.favoriteId }
+    val byRecordId = memberships.associateBy { it.second.id }
+    return worlds.mapNotNull { world ->
+        val (groupName, favorite) = if (world.id == "???") {
+            byRecordId[world.favoriteId]
+        } else {
+            byWorldId[world.id]?.firstOrNull()
+        } ?: return@mapNotNull null
+        world.copy(favoriteId = favorite.id, favoriteGroup = groupName)
+    }
+}
+
 internal fun groupFavoritedWorlds(
     worlds: List<FavoritedWorld>,
     favoriteGroups: Map<FavoriteGroupData, List<FavoriteData>>,
 ): List<FavoritedWorldGroup> {
-    val worldsByGroup = worlds.groupBy { it.favoriteGroup }
+    val worldsByGroup = reconcileFavoritedWorlds(worlds, favoriteGroups).groupBy { it.favoriteGroup }
     val groups = favoriteGroups.keys
-        .filter { it.type == World.value }
+        .filter { it.favoriteType == World }
         .distinctBy { it.name }
     val knownGroupKeys = groups.mapTo(mutableSetOf()) { it.name }
     return groups.map { group ->
         FavoritedWorldGroup(
-            name = group.displayName,
+            name = group.displayName.ifBlank { group.name },
             worlds = worldsByGroup[group.name].orEmpty(),
             groupKey = group.name,
         )

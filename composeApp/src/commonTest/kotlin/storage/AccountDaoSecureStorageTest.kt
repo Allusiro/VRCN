@@ -1,6 +1,8 @@
 package com.vrcn.app.storage
 
 import com.russhwolf.settings.MapSettings
+import com.vrcn.app.network.api.attributes.AUTH_COOKIE
+import com.vrcn.app.network.api.attributes.TWO_FACTOR_AUTH_COOKIE
 import com.vrcn.app.service.data.AccountDto
 import com.vrcn.app.storage.DaoKeys.Account.AUTH_KEY
 import com.vrcn.app.storage.DaoKeys.Account.PASSWORD_KEY
@@ -45,6 +47,27 @@ class AccountDaoSecureStorageTest {
         assertNull(settings.getStringOrNull("$PASSWORD_KEY|usr_a"))
         assertNull(settings.getStringOrNull("$AUTH_KEY|usr_a"))
         assertNull(settings.getStringOrNull("$TWO_FACTOR_AUTH_KEY|usr_a"))
+    }
+
+    @Test
+    fun removingAnAccountDeletesItsLegacyAndSecureCredentialsOnly() {
+        val settings = MapSettings()
+        val secureStorage = InMemorySecureStorage()
+        val dao = AccountDao(settings, secureStorage)
+        val removed = account()
+        val retained = account().copy(userId = "usr_ab", username = "bob")
+        dao.saveAccountInfo(removed)
+        dao.saveAccountInfo(retained)
+        settings.putString("$PASSWORD_KEY|usr_a", "old-password".encodeBase64())
+        settings.putString("$AUTH_KEY|usr_a", "old-auth")
+        settings.putString("$TWO_FACTOR_AUTH_KEY|usr_a", "old-2fa")
+
+        dao.removeAccount(removed.userId)
+
+        assertEquals(listOf(retained), dao.accountDtoList())
+        assertNull(secureStorage.get("usr_a|password"))
+        assertNull(secureStorage.get("usr_a|$AUTH_COOKIE"))
+        assertNull(secureStorage.get("usr_a|$TWO_FACTOR_AUTH_COOKIE"))
     }
 
     private fun account() = AccountDto(

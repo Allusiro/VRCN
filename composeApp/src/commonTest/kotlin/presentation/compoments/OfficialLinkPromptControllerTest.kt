@@ -52,10 +52,10 @@ class OfficialLinkPromptControllerTest {
         )
         controller.updateAuthentication(true)
         val ids = listOf(
-            "usr_abc-123" to OfficialLinkType.User,
-            "wrld_abc-123" to OfficialLinkType.World,
-            "grp_abc-123" to OfficialLinkType.Group,
-            "avtr_abc-123" to OfficialLinkType.Avatar,
+            "usr_12345678-1234-1234-1234-123456789abc" to OfficialLinkType.User,
+            "wrld_12345678-1234-1234-1234-123456789abc" to OfficialLinkType.World,
+            "grp_12345678-1234-1234-1234-123456789abc" to OfficialLinkType.Group,
+            "avtr_12345678-1234-1234-1234-123456789abc" to OfficialLinkType.Avatar,
         )
 
         ids.forEach { (id, expectedType) ->
@@ -67,6 +67,174 @@ class OfficialLinkPromptControllerTest {
             assertEquals(expectedType, confirmation.operation.target.type)
             assertEquals(id, confirmation.operation.target.id)
         }
+    }
+
+    @Test
+    fun clipboardAcceptsAnAvatarOrWorldIdSurroundedByShareText() = runTest {
+        val controller = OfficialLinkPromptController<String>(
+            scope = this,
+            resolve = { Result.success("resolved") },
+            onResolved = {},
+            onExternalConsumed = {},
+        )
+        controller.updateAuthentication(true)
+        val avatarId = "avtr_57f241ba-c542-404b-a095-2728904b2635"
+        val worldId = "wrld_12345678-1234-1234-1234-123456789abc"
+
+        controller.inspectClipboard(
+            """
+            模型ID为$avatarId\
+            1. Triturbo全参数面捕 ＜30下载大小 ＜100显存占用 ＜150解压大小
+            2. 包括 ABT GOGO 表情包贴纸 原创猫耳闲置抖动动画 巧克力抚摸反馈插件
+            3. 站姿移动跳跃动画替换为chiyu同款
+            """.trimIndent(),
+        )
+        val avatar = assertIs<OfficialLinkPromptState.ClipboardConfirmation>(controller.state.value)
+        assertEquals(OfficialLinkType.Avatar, avatar.operation.target.type)
+        assertEquals(avatarId, avatar.operation.target.id)
+
+        controller.inspectClipboard("世界ID为${worldId}欢迎来玩。关联模型为$avatarId。")
+        val world = assertIs<OfficialLinkPromptState.ClipboardConfirmation>(controller.state.value)
+        assertEquals(OfficialLinkType.World, world.operation.target.type)
+        assertEquals(worldId, world.operation.target.id)
+    }
+
+    @Test
+    fun clipboardIgnoresIdsWithoutACompleteLowercaseUuid() = runTest {
+        val controller = OfficialLinkPromptController<String>(
+            scope = this,
+            resolve = { Result.success("resolved") },
+            onResolved = {},
+            onExternalConsumed = {},
+        )
+        controller.updateAuthentication(true)
+        val worldId = "wrld_12345678-1234-1234-1234-123456789abc"
+
+        val invalidValues = listOf(
+            "wrld_abc-123",
+            "https://vrchat.com/home/world/wrld_abc-123",
+            "世界：backup_$worldId",
+            "世界：${worldId}_copy",
+            "世界：${worldId.dropLast(1)}",
+            "世界：${worldId}0",
+            "世界：${worldId.replace('a', 'A')}",
+            "https://vrchat.com/home/world/${worldId.replace('a', 'A')}",
+            "世界：${worldId.replace('a', 'g')}",
+        )
+
+        invalidValues.forEach { value ->
+            controller.inspectClipboard(value)
+            assertEquals(OfficialLinkPromptState.Idle, controller.state.value, value)
+        }
+    }
+
+    @Test
+    fun clipboardAcceptsAnAvatarLinkSurroundedByShareText() = runTest {
+        val controller = OfficialLinkPromptController<String>(
+            scope = this,
+            resolve = { Result.success("resolved") },
+            onResolved = {},
+            onExternalConsumed = {},
+        )
+        controller.updateAuthentication(true)
+        val plainId = "avtr_12345678-1234-1234-1234-123456789ab1"
+        val escapedId = "avtr_12345678-1234-1234-1234-123456789ab2"
+        val wwwId = "avtr_12345678-1234-1234-1234-123456789ab3"
+        val shares = listOf(
+            "角色分享：https://vrchat.com/home/avatar/$plainId。" to plainId,
+            "角色分享：https\\://vrchat.com/home/avatar/$escapedId" to escapedId,
+            "Avatar link (https://www.vrchat.com/home/avatar/$wwwId)." to wwwId,
+        )
+
+        shares.forEach { (share, id) ->
+            controller.inspectClipboard(share)
+
+            val confirmation = assertIs<OfficialLinkPromptState.ClipboardConfirmation>(
+                controller.state.value,
+            )
+            assertEquals(OfficialLinkType.Avatar, confirmation.operation.target.type)
+            assertEquals(id, confirmation.operation.target.id)
+        }
+    }
+
+    @Test
+    fun clipboardChoosesTheFirstRecognizableIdRegardlessOfUrlHost() = runTest {
+        val controller = OfficialLinkPromptController<String>(
+            scope = this,
+            resolve = { Result.success("resolved") },
+            onResolved = {},
+            onExternalConsumed = {},
+        )
+        controller.updateAuthentication(true)
+        val worldId = "wrld_12345678-1234-1234-1234-123456789abc"
+        val avatarId = "avtr_57f241ba-c542-404b-a095-2728904b2635"
+
+        controller.inspectClipboard(
+            """
+            World: https://example.com/?worldId=$worldId
+            Avatar: https://vrchat.com/home/avatar/$avatarId
+            """.trimIndent(),
+        )
+
+        val confirmation = assertIs<OfficialLinkPromptState.ClipboardConfirmation>(
+            controller.state.value,
+        )
+        assertEquals(OfficialLinkType.World, confirmation.operation.target.type)
+        assertEquals(worldId, confirmation.operation.target.id)
+    }
+
+    @Test
+    fun clipboardAcceptsAnEscapedWorldInfoLinkInMultilineShareText() = runTest {
+        val controller = OfficialLinkPromptController<String>(
+            scope = this,
+            resolve = { Result.success("resolved") },
+            onResolved = {},
+            onExternalConsumed = {},
+        )
+        controller.updateAuthentication(true)
+        val worldId = "wrld_cfea64e3-2241-4bda-a1f1-d261cbe457f7"
+
+        controller.inspectClipboard(
+            """
+            世界链接：https\://vrchat.com/home/world/$worldId/info\
+            希望大家玩的开心，支持追踪者，铁眼，无赖，守护者，执行者5个职业\
+            做了半年的项目，现在终于做完了
+            """.trimIndent(),
+        )
+
+        val confirmation = assertIs<OfficialLinkPromptState.ClipboardConfirmation>(controller.state.value)
+        assertEquals(OfficialLinkType.World, confirmation.operation.target.type)
+        assertEquals(worldId, confirmation.operation.target.id)
+    }
+
+    @Test
+    fun clipboardRecognizesAShortUserIdInATrustedProfileLink() = runTest {
+        val controller = OfficialLinkPromptController<String>(
+            scope = this,
+            resolve = { Result.success("resolved") },
+            onResolved = {},
+            onExternalConsumed = {},
+        )
+        controller.updateAuthentication(true)
+        val legacyId = "8JoV9XEdpo"
+        val unrelatedValues = listOf(
+            legacyId,
+            "https://example.com/home/user/$legacyId",
+            "https://vrchat.com.example/home/user/$legacyId",
+            "https://vrchat.com/home/world/$legacyId",
+            "https://vrchat.com/home/user/$legacyId/extra",
+            "https://vrchat.com/home/user/${legacyId}0",
+        )
+
+        unrelatedValues.forEach { value ->
+            controller.inspectClipboard(value)
+            assertEquals(OfficialLinkPromptState.Idle, controller.state.value, value)
+        }
+
+        controller.inspectClipboard("旧版用户：https\\://vrchat.com/home/user/$legacyId?ref=share")
+        val confirmation = assertIs<OfficialLinkPromptState.ClipboardConfirmation>(controller.state.value)
+        assertEquals(OfficialLinkType.User, confirmation.operation.target.type)
+        assertEquals(legacyId, confirmation.operation.target.id)
     }
 
     @Test
@@ -176,17 +344,19 @@ class OfficialLinkPromptControllerTest {
             onExternalConsumed = {},
         )
         controller.updateAuthentication(true)
-        controller.markClipboardInspected("https://vrchat.com/home/user/usr_shared")
+        val userId = "usr_12345678-1234-1234-1234-123456789abc"
+        val worldId = "wrld_12345678-1234-1234-1234-123456789abc"
+        controller.markClipboardInspected("https://vrchat.com/home/user/$userId")
 
-        controller.inspectClipboard("https://www.vrchat.com/home/user/usr_shared?ref=share")
+        controller.inspectClipboard("https://www.vrchat.com/home/user/$userId?ref=share")
         assertEquals(OfficialLinkPromptState.Idle, controller.state.value)
 
-        controller.inspectClipboard("https://vrchat.com/home/world/wrld_external")
+        controller.inspectClipboard("https://vrchat.com/home/world/$worldId")
         val confirmation = assertIs<OfficialLinkPromptState.ClipboardConfirmation>(
             controller.state.value,
         )
         assertEquals(OfficialLinkType.World, confirmation.operation.target.type)
-        assertEquals("wrld_external", confirmation.operation.target.id)
+        assertEquals(worldId, confirmation.operation.target.id)
     }
 
     @Test
@@ -198,7 +368,7 @@ class OfficialLinkPromptControllerTest {
             onExternalConsumed = {},
         )
         firstController.updateAuthentication(true)
-        val url = "https://vrchat.com/home/user/usr_saved"
+        val url = "https://vrchat.com/home/user/usr_12345678-1234-1234-1234-123456789abc"
         firstController.inspectClipboard(url)
         assertIs<OfficialLinkPromptState.ClipboardConfirmation>(firstController.state.value)
 
@@ -226,7 +396,7 @@ class OfficialLinkPromptControllerTest {
             onExternalConsumed = {},
         )
         firstController.updateAuthentication(true)
-        firstController.inspectClipboard("https://vrchat.com/home/user/usr_saved")
+        firstController.inspectClipboard("https://vrchat.com/home/user/usr_12345678-1234-1234-1234-123456789abc")
         firstController.confirmClipboard()
         runCurrent()
         val snapshot = firstController.snapshot()
@@ -255,7 +425,7 @@ class OfficialLinkPromptControllerTest {
             onExternalConsumed = {},
         )
         firstController.updateAuthentication(true)
-        firstController.inspectClipboard("https://vrchat.com/home/world/wrld_saved")
+        firstController.inspectClipboard("https://vrchat.com/home/world/wrld_12345678-1234-1234-1234-123456789abc")
         firstController.confirmClipboard()
         runCurrent()
         val snapshot = firstController.snapshot()
@@ -514,7 +684,7 @@ class OfficialLinkPromptControllerTest {
         runCurrent()
         assertIs<OfficialLinkPromptState.Failure>(controller.state.value)
 
-        controller.inspectClipboard("https://vrchat.com/home/world/wrld_clipboard")
+        controller.inspectClipboard("https://vrchat.com/home/world/wrld_12345678-1234-1234-1234-123456789abc")
         val confirmation = assertIs<OfficialLinkPromptState.ClipboardConfirmation>(
             controller.state.value,
         )
@@ -526,7 +696,7 @@ class OfficialLinkPromptControllerTest {
         runCurrent()
         assertIs<OfficialLinkPromptState.Failure>(controller.state.value)
 
-        controller.inspectClipboard("https://vrchat.com/home/group/grp_new")
+        controller.inspectClipboard("https://vrchat.com/home/group/grp_12345678-1234-1234-1234-123456789abc")
         val nextConfirmation = assertIs<OfficialLinkPromptState.ClipboardConfirmation>(
             controller.state.value,
         )

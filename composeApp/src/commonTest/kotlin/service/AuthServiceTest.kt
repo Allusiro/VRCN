@@ -5,6 +5,7 @@ import com.vrcn.app.core.shared.AccountSessionToken
 import com.vrcn.app.core.shared.SharedFlowCentre
 import com.vrcn.app.di.supports.PersistentCookiesStorage
 import com.vrcn.app.network.api.attributes.AUTH_COOKIE
+import com.vrcn.app.network.api.attributes.TWO_FACTOR_AUTH_COOKIE
 import com.vrcn.app.network.api.attributes.AuthState
 import com.vrcn.app.network.api.avatars.AvatarsApi
 import com.vrcn.app.network.api.auth.AuthApi
@@ -1385,6 +1386,60 @@ class AuthServiceTest : MainDispatcherTest() {
             assertNull(SharedFlowCentre.currentSession.value)
             assertNull(fixture.service.currentUserState.value)
             assertEquals(previous.userId, fixture.accountDao.currentAccountDtoOrNull()?.userId)
+        } finally {
+            fixture.service.closeAndJoin()
+            fixture.client.close()
+        }
+    }
+
+    @Test
+    fun forgettingTheCurrentAccountDeletesCredentialsBeforeLogout() = runTest {
+        val account = cachedAccount()
+        val retained = account.copy(userId = "usr_retained", username = "retained-user", current = false)
+        val fixture = fixture { jsonResponse(currentUserJson(account)) }
+        try {
+            fixture.accountDao.saveAccountInfo(retained)
+            fixture.accountDao.saveAccountInfo(account)
+            assertIs<AuthState.Authed>(fixture.service.restoreAuth())
+            val session = SharedFlowCentre.currentSession.value!!
+            val accountsAtLogout = async(start = CoroutineStart.UNDISPATCHED) {
+                SharedFlowCentre.logout.first()
+                fixture.service.accountDtoList()
+            }
+
+            fixture.service.forgetSavedAccount(account.userId).getOrThrow()
+
+            assertEquals(listOf(retained), accountsAtLogout.await())
+            assertFalse(SharedFlowCentre.isCurrentSession(session.token))
+            assertNull(fixture.service.currentUserState.value)
+            assertNull(fixture.cookies.cookieValue(AUTH_COOKIE))
+            assertNull(fixture.cookies.cookieValue(TWO_FACTOR_AUTH_COOKIE))
+            assertNull(fixture.service.accountDto().password)
+            assertNull(fixture.service.restoreAuth())
+        } finally {
+            fixture.service.closeAndJoin()
+            fixture.client.close()
+        }
+    }
+
+    @Test
+    fun forgettingAnotherAccountLeavesTheCurrentSessionUsable() = runTest {
+        val account = cachedAccount()
+        val removed = account.copy(userId = "usr_removed", username = "removed-user")
+        val fixture = fixture { jsonResponse(currentUserJson(account)) }
+        try {
+            fixture.accountDao.saveAccountInfo(removed)
+            fixture.accountDao.saveAccountInfo(account)
+            assertIs<AuthState.Authed>(fixture.service.restoreAuth())
+            val session = SharedFlowCentre.currentSession.value!!
+
+            fixture.service.forgetSavedAccount(removed.userId).getOrThrow()
+
+            assertEquals(listOf(account.userId), fixture.service.accountDtoList().map { it.userId })
+            assertTrue(SharedFlowCentre.isCurrentSession(session.token))
+            assertEquals(account.userId, fixture.service.currentUserState.value?.id)
+            assertEquals(account.authCookie, fixture.cookies.cookieValue(AUTH_COOKIE))
+            assertEquals(account.twoFactorAuthCookie, fixture.cookies.cookieValue(TWO_FACTOR_AUTH_COOKIE))
         } finally {
             fixture.service.closeAndJoin()
             fixture.client.close()

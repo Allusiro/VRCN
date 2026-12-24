@@ -2,7 +2,7 @@ package com.vrcn.app.presentation.compoments
 
 import com.vrcn.app.service.OfficialLinkRequest
 import com.vrcn.app.service.OfficialLinkTarget
-import com.vrcn.app.service.parseOfficialId
+import com.vrcn.app.service.parseOfficialClipboardTarget
 import com.vrcn.app.service.parseOfficialLink
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -75,13 +75,13 @@ internal class OfficialLinkPromptController<T>(
     }
 
     fun markClipboardInspected(value: String) {
-        val target = parseOfficialId(value) ?: parseOfficialLink(value) ?: return
+        val target = parseOfficialClipboardTarget(value) ?: return
         markInspected(target.key())
     }
 
     fun inspectClipboard(value: String) {
         if (!isAuthenticated) return
-        val target = parseOfficialId(value) ?: parseOfficialLink(value) ?: return
+        val target = parseOfficialClipboardTarget(value) ?: return
         val targetKey = target.key()
         if (targetKey == lastInspectedTargetKey) return
 
