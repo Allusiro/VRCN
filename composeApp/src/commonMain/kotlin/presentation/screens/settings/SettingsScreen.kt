@@ -276,6 +276,21 @@ private fun AppearanceSections() {
             onSelect = { currentSettings = currentSettings.copy(themeColor = it) },
         )
     }
+    SettingsGroup(title = strings.settingsDrawerDecorations) {
+        SettingsSwitchRow(
+            title = strings.settingsDrawerProfileEffect,
+            description = null,
+            checked = currentSettings.drawerProfileEffectEnabled,
+            onCheckedChange = { currentSettings = currentSettings.copy(drawerProfileEffectEnabled = it) },
+        )
+        SettingsRowDivider()
+        SettingsSwitchRow(
+            title = strings.settingsDrawerIconFrame,
+            description = null,
+            checked = currentSettings.drawerIconFrameEnabled,
+            onCheckedChange = { currentSettings = currentSettings.copy(drawerIconFrameEnabled = it) },
+        )
+    }
 }
 
 /** 主题色色板：一排 34 dp 圆点（取当前深浅模式下的强调色），选中的画勾 + 外圈；点一下立即全 App 换色。 */
@@ -325,6 +340,12 @@ private fun NotificationSections(platform: AppPlatform) {
     var currentSettings by LocalSettingsState.current
 
     SettingsGroup(title = strings.notificationSectionFriendPresence) {
+        SettingsSwitchRow(
+            title = strings.notificationCompatibilityMode,
+            description = strings.notificationCompatibilityModeDescription,
+            checked = currentSettings.notificationCompatibilityModeEnabled,
+        ) { currentSettings = currentSettings.copy(notificationCompatibilityModeEnabled = it) }
+        SettingsRowDivider()
         NotificationPermissionSwitchRow(
             platform = platform,
             title = strings.stettingFriendPresenceNotifications,

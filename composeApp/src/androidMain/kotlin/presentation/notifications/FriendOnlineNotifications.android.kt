@@ -29,6 +29,7 @@ import com.vrcn.app.EXTRA_NOTIFICATION_TARGET_ID
 import com.vrcn.app.network.api.friends.date.FriendData
 import com.vrcn.app.network.api.notification.data.resolveDefaultBoopEmoji
 import com.vrcn.app.service.NotificationLaunchDestination
+import com.vrcn.app.storage.SettingsDao
 import java.util.Date
 import java.util.concurrent.ConcurrentHashMap
 
@@ -142,6 +143,7 @@ class FriendNotificationFactory(private val context: Context) {
 class AndroidFriendOnlineNotifier(
     private val context: Context,
     private val imageLoader: ImageLoader,
+    private val settingsDao: SettingsDao,
 ) : FriendOnlineNotifier {
     private val factory = FriendNotificationFactory(context)
     private val notificationManager = context.getSystemService(NotificationManager::class.java)
@@ -242,6 +244,10 @@ class AndroidFriendOnlineNotifier(
                 ),
             )
         }
+        if (settingsDao.notificationCompatibilityModeEnabled) {
+            latestAvatarRequests.remove(id)
+            return
+        }
         if (totalRequests == 0) {
             latestAvatarRequests.remove(id)
             return
@@ -253,7 +259,7 @@ class AndroidFriendOnlineNotifier(
         latestAvatarRequests[id] = state
 
         fun publishLoadedImagesLocked() {
-            if (!canNotify()) return
+            if (settingsDao.notificationCompatibilityModeEnabled || !canNotify()) return
             if (!state.hasFreshImage || (state.largeIcon == null && state.bigPicture == null)) return
             notificationManager.notify(
                 id,

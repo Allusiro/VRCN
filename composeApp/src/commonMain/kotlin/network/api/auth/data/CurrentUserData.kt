@@ -3,6 +3,8 @@ package com.vrcn.app.network.api.auth.data
 import com.vrcn.app.network.api.attributes.AgeVerificationStatus
 import com.vrcn.app.network.api.attributes.IUser
 import com.vrcn.app.network.api.attributes.UserStatus
+import com.vrcn.app.network.api.files.FileApi
+import com.vrcn.app.network.api.users.data.UserBadge
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -84,7 +86,19 @@ data class CurrentUserData(
     override val pronouns: String?,
     val bannerType: String? = null,
     val bannerUrl: String? = null,
+    val bannerCustomUrl: String? = null,
+    val bannerColor: String? = null,
+    val iconFrame: String? = null,
+    val profileEffect: String? = null,
+    override val badges: List<UserBadge>? = null,
 ): IUser {
+    override val profileImageUrl: String
+        get() = profileIconUrl.ifBlank {
+            userIcon.ifBlank {
+                profilePicOverride.ifBlank { currentAvatarImageUrl }
+            }
+        }.let { raw -> FileApi.convertFileUrl(raw).ifBlank { raw } }
+
     override val iconUrl: String
         get() = profileIconUrl.ifBlank { userIcon.ifBlank { profileImageUrl } }
 

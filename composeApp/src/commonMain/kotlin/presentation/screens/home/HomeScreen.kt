@@ -55,6 +55,7 @@ import com.vrcn.app.presentation.screens.home.dialog.UserStatusDialog
 import com.vrcn.app.presentation.screens.home.drawer.PersonalDrawerUser
 import com.vrcn.app.presentation.screens.home.drawer.PersonalNavigationDrawer
 import com.vrcn.app.presentation.screens.home.drawer.drawerStatusSharedUserId
+import com.vrcn.app.presentation.screens.home.drawer.resolvePersonalDrawerBanner
 import com.vrcn.app.presentation.screens.home.pager.FriendListPagerModel
 import com.vrcn.app.presentation.screens.home.pager.FriendLocationPager
 import com.vrcn.app.presentation.screens.home.pager.GroupInstancePager
@@ -640,7 +641,7 @@ private fun HomePersonalDrawer(
 private fun CurrentUserData.toPersonalDrawerUser() = PersonalDrawerUser(
     id = id,
     avatarUrl = iconUrl,
-    customBannerUrl = bannerUrl?.takeIf { bannerType == "customImage" && it.isNotBlank() },
+    banner = resolvePersonalDrawerBanner(this),
     displayName = displayName,
     pronouns = pronouns,
     isSupporter = isSupporter,

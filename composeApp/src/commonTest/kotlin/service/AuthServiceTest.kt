@@ -15,6 +15,8 @@ import com.vrcn.app.network.api.users.UsersApi
 import com.vrcn.app.network.api.users.data.UserData
 import com.vrcn.app.network.supports.VRCApiException
 import com.vrcn.app.network.extensions.checkSuccess
+import com.vrcn.app.network.websocket.data.content.FriendUpdateContent
+import com.vrcn.app.network.websocket.data.content.SocketUserUpdate
 import com.vrcn.app.presentation.screens.avatar.NetworkAvatarSelector
 import com.vrcn.app.presentation.screens.auth.data.AuthCardPage
 import com.vrcn.app.service.data.AccountDto
@@ -58,6 +60,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
@@ -163,6 +167,12 @@ class AuthServiceTest : MainDispatcherTest() {
                 displayName = "Public display name",
                 iconUrl = "https://api.vrchat.cloud/file/file_profile/1/file",
                 pronouns = "they/them",
+                bannerType = "color",
+                bannerUrl = "https://api.vrchat.cloud/api/1/file/file_banner/1/file",
+                bannerCustomUrl = "https://api.vrchat.cloud/api/1/file/file_custom/1/file",
+                bannerColor = "#123456",
+                iconFrame = "invt_frame_1",
+                profileEffect = "invt_effect_1",
             ),
         )
 
@@ -173,7 +183,43 @@ class AuthServiceTest : MainDispatcherTest() {
             "https://api.vrchat.cloud/file/file_profile/1/file",
             enriched.userIcon,
         )
+        assertEquals(
+            "https://api.vrchat.cloud/api/1/image/file_profile/1/1024",
+            enriched.profileImageUrl,
+        )
         assertEquals("they/them", enriched.pronouns)
+        assertEquals("color", enriched.bannerType)
+        assertEquals("https://api.vrchat.cloud/api/1/file/file_banner/1/file", enriched.bannerUrl)
+        assertEquals("https://api.vrchat.cloud/api/1/file/file_custom/1/file", enriched.bannerCustomUrl)
+        assertEquals("#123456", enriched.bannerColor)
+        assertEquals("invt_frame_1", enriched.iconFrame)
+        assertEquals("invt_effect_1", enriched.profileEffect)
+    }
+
+    @Test
+    fun currentUserProfileImageUrlPrefersIconOverCurrentAvatar() {
+        val account = cachedAccount()
+        val base = Json { ignoreUnknownKeys = true }
+            .decodeFromString<CurrentUserData>(currentUserJson(account))
+            .copy(
+                currentAvatarImageUrl = "https://api.vrchat.cloud/api/1/file/file_avatar/1/file",
+                profilePicOverride = "",
+                profileIconUrl = "",
+                userIcon = "",
+            )
+
+        assertEquals(
+            "https://api.vrchat.cloud/api/1/image/file_avatar/1/1024",
+            base.profileImageUrl,
+        )
+
+        val withIcon = base.copy(
+            profileIconUrl = "https://api.vrchat.cloud/api/1/image/file_icon/2/256",
+        )
+        assertEquals(
+            "https://api.vrchat.cloud/api/1/image/file_icon/2/1024",
+            withIcon.profileImageUrl,
+        )
     }
 
     @Test
@@ -850,7 +896,7 @@ class AuthServiceTest : MainDispatcherTest() {
             ),
         )
 
-        fixture.service.applyCurrentAvatarUpdate("avtr_newer")
+        fixture.service.applyCurrentAvatarUpdate(session.token, "avtr_newer", null, null)
         assertEquals(
             FallbackAvatarUpdateResult.Stale,
             fixture.service.applyFallbackAvatarUpdate(
@@ -880,6 +926,41 @@ class AuthServiceTest : MainDispatcherTest() {
         assertEquals("avtr_fallback", fixture.service.currentUserState.value?.fallbackAvatar)
         assertEquals("avtr_newer", fixture.service.currentUserState.value?.currentAvatar)
         fixture.client.close()
+    }
+
+    @Test
+    fun partialOwnAvatarUpdatesRecordEachSwapWithoutCountingTheSelectionEcho() = runTest {
+        val fixture = fixture {
+            jsonResponse(currentUserJson(cachedAccount(), currentAvatar = "avtr_current"))
+        }
+        try {
+            assertIs<AuthState.Authed>(fixture.service.restoreAuth())
+            val token = assertNotNull(SharedFlowCentre.currentSession.value).token
+
+            fixture.service.applySocketUserUpdate(
+                token.copy(generation = token.generation + 1),
+                SocketUserUpdate(id = token.userId, currentAvatar = "avtr_stale"),
+            )
+            assertEquals("avtr_current", fixture.service.currentUserState.value?.currentAvatar)
+
+            val selectedImage = "https://api.vrchat.cloud/api/1/file/file_selected/1/file"
+            fixture.service.applyCurrentAvatarUpdate(token, "avtr_selected", selectedImage, null)
+            val echo = Json.decodeFromString<FriendUpdateContent>(
+                """{"user":{"id":"${token.userId}","currentAvatar":"avtr_selected"}}""",
+            )
+            fixture.service.applySocketUserUpdate(token, echo.user)
+            assertEquals("avtr_selected", fixture.service.currentUserState.value?.currentAvatar)
+            val gameSwap = Json.decodeFromString<FriendUpdateContent>(
+                """{"user":{"id":"${token.userId}","currentAvatar":"avtr_game"}}""",
+            )
+            fixture.service.applySocketUserUpdate(token, gameSwap.user)
+            assertEquals("avtr_game", fixture.service.currentUserState.value?.currentAvatar)
+            val avatars = mutableListOf<AccountAvatarActivity>()
+            fixture.service.ownAvatarActivity.take(2).toList().forEach { avatars += it }
+            assertEquals(listOf(selectedImage, null), avatars.map { it.event.currentValue })
+        } finally {
+            fixture.client.close()
+        }
     }
 
     @Test

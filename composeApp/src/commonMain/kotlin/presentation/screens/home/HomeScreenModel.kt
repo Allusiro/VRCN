@@ -27,7 +27,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.koin.core.logger.Logger
 
-
 class HomeScreenModel(
     private val authService: AuthService,
     private val usersApi: UsersApi,
@@ -105,11 +104,7 @@ class HomeScreenModel(
         viewModelScope.launch(Dispatchers.IO) {
             authService.reTryAuthCatching { authService.currentUser(isRefresh = true) }
                 .onHomeFailure()
-                .onSuccess {
-                    _currentUser.value = it
-                }
         }
-
 
     private inline fun <T> Result<T>.onHomeFailure() =
         onApiFailure("Home") {

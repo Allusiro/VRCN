@@ -1,6 +1,6 @@
 [versions]
-app-code = "7"
-app-version = "1.1.04"
+app-code = "8"
+app-version = "1.1.05"
 app-name = "VRCN"
 app-packageName = "com.vrcn.app"
 agp = "8.10.1"
@@ -95,7 +95,7 @@ androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.r
 # chrisbanes-haze
 chrisbanes-haze = { module = "dev.chrisbanes.haze:haze", version.ref = "chrisbanes-haze" }
 
-# Google Play 搴旂敤鍐呮洿鏂帮紙鍙粰 play 娓犻亾鏌ヨ鍟嗗簵涓婄殑鏂扮増鏈級
+# Google Play 鎼存梻鏁ら崘鍛纯閺傚府绱欓崣顏嗙舶 play 濞撶娀浜鹃弻銉嚄閸熷棗绨垫稉濠勬畱閺傛壆澧楅張顒婄礆
 play-app-update-ktx = { module = "com.google.android.play:app-update-ktx", version.ref = "play-app-update" }
 
 [plugins]

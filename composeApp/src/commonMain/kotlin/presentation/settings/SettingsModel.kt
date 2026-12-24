@@ -42,6 +42,7 @@ class SettingsModel(
                 languageTag = it.languageTag.tag,
                 friendPresenceNotificationsEnabled = it.friendPresenceNotificationsEnabled,
                 friendOfflineNotificationsEnabled = it.friendOfflineNotificationsEnabled,
+                notificationCompatibilityModeEnabled = it.notificationCompatibilityModeEnabled,
                 boopNotificationsEnabled = it.boopNotificationsEnabled,
                 friendRequestNotificationsEnabled = it.friendRequestNotificationsEnabled,
                 groupAnnouncementNotificationsEnabled = it.groupAnnouncementNotificationsEnabled,
@@ -49,6 +50,8 @@ class SettingsModel(
                 friendPresenceFilter = it.friendPresenceFilter,
                 backgroundFriendMonitoringEnabled = it.backgroundFriendMonitoringEnabled,
                 clipboardReadingEnabled = it.clipboardReadingEnabled,
+                drawerProfileEffectEnabled = it.drawerProfileEffectEnabled,
+                drawerIconFrameEnabled = it.drawerIconFrameEnabled,
                 freeStoreItemNotificationsEnabled = it.freeStoreItemNotificationsEnabled,
                 inventoryBundleNotificationsEnabled = it.inventoryBundleNotificationsEnabled,
             )
@@ -67,6 +70,7 @@ class SettingsModel(
                 languageTag = languageTag,
                 friendPresenceNotificationsEnabled = settings.friendPresenceNotificationsEnabled,
                 friendOfflineNotificationsEnabled = settings.friendOfflineNotificationsEnabled,
+                notificationCompatibilityModeEnabled = settings.notificationCompatibilityModeEnabled,
                 boopNotificationsEnabled = settings.boopNotificationsEnabled,
                 friendRequestNotificationsEnabled = settings.friendRequestNotificationsEnabled,
                 groupAnnouncementNotificationsEnabled = settings.groupAnnouncementNotificationsEnabled,
@@ -74,6 +78,8 @@ class SettingsModel(
                 friendPresenceFilter = settings.friendPresenceFilter,
                 backgroundFriendMonitoringEnabled = settings.backgroundFriendMonitoringEnabled,
                 clipboardReadingEnabled = settings.clipboardReadingEnabled,
+                drawerProfileEffectEnabled = settings.drawerProfileEffectEnabled,
+                drawerIconFrameEnabled = settings.drawerIconFrameEnabled,
                 freeStoreItemNotificationsEnabled = settings.freeStoreItemNotificationsEnabled,
                 inventoryBundleNotificationsEnabled = settings.inventoryBundleNotificationsEnabled,
             )

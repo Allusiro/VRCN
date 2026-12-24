@@ -8,6 +8,10 @@ import coil3.asImage
 import coil3.request.Disposable
 import coil3.request.ImageRequest
 import coil3.request.ImageResult
+import com.russhwolf.settings.SharedPreferencesSettings
+import com.vrcn.app.presentation.settings.SettingsModel
+import com.vrcn.app.presentation.settings.theme.ThemeColor
+import com.vrcn.app.storage.SettingsDao
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.After
 import org.junit.Test
@@ -25,13 +29,52 @@ import kotlin.test.assertTrue
 @Config(sdk = [24])
 class AndroidFriendOnlineNotifierTest {
     private val context = RuntimeEnvironment.getApplication()
+    private val preferences = SharedPreferencesSettings.Factory(context).create("notifications-test")
+    private val settingsModel = SettingsModel(SettingsDao(preferences), listOf(ThemeColor.Default))
     private val notificationManager = context.getSystemService(NotificationManager::class.java)
     private val imageLoader = RecordingImageLoader(ImageLoader.Builder(context).build())
-    private val notifier = AndroidFriendOnlineNotifier(context, imageLoader)
+    private val notifier = AndroidFriendOnlineNotifier(context, imageLoader, SettingsDao(preferences))
 
     @After
     fun tearDown() {
         imageLoader.shutdown()
+    }
+
+    @Test
+    fun compatibilityModeSkipsTheAvatarForNewNotifications() {
+        settingsModel.saveSettings(settingsModel.settingsVo.copy(notificationCompatibilityModeEnabled = true))
+
+        notifier.notifyFriendRequest("fr_request", "Friend", AVATAR_URL)
+
+        assertTrue(imageLoader.requests.isEmpty())
+        assertSystemTimestampWithoutAvatar(onlyNotification())
+    }
+
+    @Test
+    fun enablingCompatibilityModeWhileAnAvatarLoadsKeepsTheSystemTimestamp() {
+        notifier.notifyOffline("usr_friend", "Friend", AVATAR_URL)
+        val loadingAvatar = imageLoader.requests.single()
+        settingsModel.saveSettings(settingsModel.settingsVo.copy(notificationCompatibilityModeEnabled = true))
+        loadingAvatar.completeWithAvatar()
+
+        assertSystemTimestampWithoutAvatar(onlyNotification())
+
+        settingsModel.saveSettings(settingsModel.settingsVo.copy(notificationCompatibilityModeEnabled = false))
+        notifier.notifyOffline("usr_friend", "Friend", AVATAR_URL)
+        imageLoader.requests.last().completeWithAvatar()
+
+        val notification = onlyNotification()
+        assertNotNull(notification.getLargeIcon())
+        assertFalse(notification.extras.getBoolean(Notification.EXTRA_SHOW_WHEN))
+        assertNotNull(notification.extras.getCharSequence(Notification.EXTRA_SUB_TEXT))
+    }
+
+    private fun onlyNotification(): Notification = notificationManager.activeNotifications.single().notification
+
+    private fun assertSystemTimestampWithoutAvatar(notification: Notification) {
+        assertNull(notification.getLargeIcon())
+        assertTrue(notification.extras.getBoolean(Notification.EXTRA_SHOW_WHEN))
+        assertNull(notification.extras.getCharSequence(Notification.EXTRA_SUB_TEXT))
     }
 
     @Test
@@ -204,8 +247,6 @@ class AndroidFriendOnlineNotifierTest {
         assertEquals(4, cropped.height)
         assertEquals(0xFFFF0000.toInt(), cropped.getPixel(1, 1))
     }
-
-    private fun onlyNotification(): Notification = notificationManager.activeNotifications.single().notification
 
     private fun ImageRequest.completeWithAvatar() {
         requireNotNull(target).onSuccess(Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888).asImage())

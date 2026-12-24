@@ -22,6 +22,7 @@ class SettingsDao(
                 languageTag = settingsSettings.getStringOrNull(DaoKeys.Settings.LANGUAGE_TAG_KEY),
                 friendPresenceNotificationsEnabled = friendPresenceNotificationsEnabled,
                 friendOfflineNotificationsEnabled = friendOfflineNotificationsEnabled,
+                notificationCompatibilityModeEnabled = notificationCompatibilityModeEnabled,
                 boopNotificationsEnabled = boopNotificationsEnabled,
                 friendRequestNotificationsEnabled = friendRequestNotificationsEnabled,
                 groupAnnouncementNotificationsEnabled = groupAnnouncementNotificationsEnabled,
@@ -29,6 +30,8 @@ class SettingsDao(
                 friendPresenceFilter = friendPresenceFilter,
                 backgroundFriendMonitoringEnabled = backgroundFriendMonitoringEnabled,
                 clipboardReadingEnabled = clipboardReadingEnabled,
+                drawerProfileEffectEnabled = settingsSettings.getBoolean(DaoKeys.Settings.DRAWER_PROFILE_EFFECT_ENABLED_KEY, true),
+                drawerIconFrameEnabled = settingsSettings.getBoolean(DaoKeys.Settings.DRAWER_ICON_FRAME_ENABLED_KEY, true),
                 freeStoreItemNotificationsEnabled = freeStoreItemNotificationsEnabled,
                 inventoryBundleNotificationsEnabled = inventoryBundleNotificationsEnabled,
             )
@@ -47,6 +50,7 @@ class SettingsDao(
             }
             friendPresenceNotificationsEnabled = value.friendPresenceNotificationsEnabled
             friendOfflineNotificationsEnabled = value.friendOfflineNotificationsEnabled
+            settingsSettings.putBoolean(DaoKeys.Settings.NOTIFICATION_COMPATIBILITY_MODE_ENABLED_KEY, value.notificationCompatibilityModeEnabled)
             boopNotificationsEnabled = value.boopNotificationsEnabled
             friendRequestNotificationsEnabled = value.friendRequestNotificationsEnabled
             groupAnnouncementNotificationsEnabled = value.groupAnnouncementNotificationsEnabled
@@ -54,6 +58,8 @@ class SettingsDao(
             friendPresenceFilter = value.friendPresenceFilter
             backgroundFriendMonitoringEnabled = value.backgroundFriendMonitoringEnabled
             clipboardReadingEnabled = value.clipboardReadingEnabled
+            settingsSettings.putBoolean(DaoKeys.Settings.DRAWER_PROFILE_EFFECT_ENABLED_KEY, value.drawerProfileEffectEnabled)
+            settingsSettings.putBoolean(DaoKeys.Settings.DRAWER_ICON_FRAME_ENABLED_KEY, value.drawerIconFrameEnabled)
             freeStoreItemNotificationsEnabled = value.freeStoreItemNotificationsEnabled
             inventoryBundleNotificationsEnabled = value.inventoryBundleNotificationsEnabled
         }
@@ -121,6 +127,10 @@ class SettingsDao(
     var clipboardReadingEnabled: Boolean
         get() = settingsSettings.getBoolean(DaoKeys.Settings.CLIPBOARD_READING_ENABLED_KEY, true)
         set(value) = settingsSettings.putBoolean(DaoKeys.Settings.CLIPBOARD_READING_ENABLED_KEY, value)
+
+    var notificationCompatibilityModeEnabled: Boolean
+        get() = settingsSettings.getBoolean(DaoKeys.Settings.NOTIFICATION_COMPATIBILITY_MODE_ENABLED_KEY, false)
+        set(value) = settingsSettings.putBoolean(DaoKeys.Settings.NOTIFICATION_COMPATIBILITY_MODE_ENABLED_KEY, value)
 
     /** 上次真正读取剪贴板时的变化标记；重启 App 后剪贴板没变也不用再读一次。 */
     var lastClipboardChangeToken: Long?

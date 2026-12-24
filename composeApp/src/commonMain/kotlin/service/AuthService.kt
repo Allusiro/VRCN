@@ -21,7 +21,7 @@ import com.vrcn.app.network.api.users.data.UserData
 import com.vrcn.app.network.api.users.data.CurrentUpdateUserData
 import com.vrcn.app.network.extensions.checkSuccess
 import com.vrcn.app.network.supports.VRCApiException
-import com.vrcn.app.network.websocket.data.content.UserContent
+import com.vrcn.app.network.websocket.data.content.SocketUserUpdate
 import com.vrcn.app.network.websocket.WebSocketSessionRecovery
 import com.vrcn.app.presentation.screens.auth.data.AuthCardPage
 import com.vrcn.app.service.data.AccountDto
@@ -45,6 +45,10 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.channels.Channel
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlin.time.Duration.Companion.seconds
@@ -97,6 +101,9 @@ class AuthService(
     private var socketPresenceRevision = 0L
     private val _currentUserState = MutableStateFlow<CurrentUserData?>(null)
     val currentUserState: StateFlow<CurrentUserData?> = _currentUserState.asStateFlow()
+
+    private val avatarChanges = Channel<AccountAvatarActivity>(Channel.UNLIMITED)
+    internal val ownAvatarActivity = avatarChanges.receiveAsFlow()
 
     private var currentAccountDto: AccountDto? = null
 
@@ -323,10 +330,17 @@ class AuthService(
         }
     }
 
-    internal fun applyCurrentAvatarUpdate(avatarId: String) {
+    internal fun applyCurrentAvatarUpdate(
+        sessionToken: AccountSessionToken,
+        avatarId: String,
+        imageUrl: String?,
+        thumbnailUrl: String?,
+    ) {
         synchronized(currentUserLock) {
-            val existing = currentUser ?: return@synchronized
-            publishCurrentUserLocked(existing.copy(currentAvatar = avatarId))
+            if (!SharedFlowCentre.isCurrentSession(sessionToken) || avatarId.isBlank()) return@synchronized
+            val existing = currentUser?.takeIf { it.id == sessionToken.userId } ?: return@synchronized
+            val updated = existing.withAvatar(avatarId, imageUrl, thumbnailUrl)
+            publishAvatarUpdateLocked(sessionToken, existing, updated)
         }
     }
 
@@ -483,6 +497,7 @@ class AuthService(
                 publishCurrentUserLocked(
                     existing.copy(
                         allowAvatarCopying = user.allowAvatarCopying,
+                        badges = user.badges ?: existing.badges,
                         bio = user.bio ?: existing.bio,
                         bioLinks = user.bioLinks.ifEmpty { existing.bioLinks },
                         currentAvatarImageUrl = user.currentAvatarImageUrl
@@ -536,37 +551,49 @@ class AuthService(
         }
     }
 
-    fun applySocketUserUpdate(user: UserContent) {
+    internal fun applySocketUserUpdate(sessionToken: AccountSessionToken, user: SocketUserUpdate) {
         synchronized(currentUserLock) {
-            val existing = currentUser ?: return@synchronized
-            if (existing.id != user.id) return@synchronized
-            publishCurrentUserLocked(
-                existing.copy(
-                    allowAvatarCopying = user.allowAvatarCopying,
-                    bio = user.bio ?: existing.bio,
-                    bioLinks = user.bioLinks.ifEmpty { existing.bioLinks },
-                    currentAvatarImageUrl = user.currentAvatarImageUrl
-                        .ifBlank { existing.currentAvatarImageUrl },
-                    currentAvatarTags = user.currentAvatarTags.ifEmpty { existing.currentAvatarTags },
-                    currentAvatarThumbnailImageUrl = user.currentAvatarThumbnailImageUrl
-                        ?: existing.currentAvatarThumbnailImageUrl,
-                    displayName = user.displayName.ifBlank { existing.displayName },
-                    lastActivity = user.lastActivity.ifBlank { existing.lastActivity },
-                    lastLogin = user.lastLogin.ifBlank { existing.lastLogin },
-                    lastPlatform = user.lastPlatform.ifBlank { existing.lastPlatform },
-                    profilePicOverride = user.profilePicOverride
-                        .ifBlank { existing.profilePicOverride },
-                    profileIconUrl = user.profileIconUrl
-                        .ifBlank { existing.profileIconUrl },
-                    state = user.state,
-                    status = user.status,
-                    statusDescription = user.statusDescription,
-                    tags = user.tags,
-                    userIcon = user.userIcon.ifBlank { existing.userIcon },
-                    pronouns = user.pronouns ?: existing.pronouns,
-                )
+            if (!SharedFlowCentre.isCurrentSession(sessionToken) || user.id != sessionToken.userId) {
+                return@synchronized
+            }
+            val existing = currentUser?.takeIf { it.id == user.id } ?: return@synchronized
+            val updated = existing.withAvatar(
+                avatarId = user.currentAvatar?.takeIf(String::isNotBlank) ?: existing.currentAvatar,
+                imageUrl = user.currentAvatarImageUrl,
+                thumbnailUrl = user.currentAvatarThumbnailImageUrl,
+            ).copy(
+                allowAvatarCopying = user.allowAvatarCopying ?: existing.allowAvatarCopying,
+                bio = user.bio ?: existing.bio,
+                bioLinks = user.bioLinks ?: existing.bioLinks,
+                currentAvatarTags = user.currentAvatarTags ?: existing.currentAvatarTags,
+                displayName = user.displayName ?: existing.displayName,
+                lastActivity = user.lastActivity ?: existing.lastActivity,
+                lastLogin = user.lastLogin ?: existing.lastLogin,
+                lastPlatform = user.lastPlatform ?: existing.lastPlatform,
+                profilePicOverride = user.profilePicOverride ?: existing.profilePicOverride,
+                profileIconUrl = user.profileIconUrl ?: existing.profileIconUrl,
+                state = user.state ?: existing.state,
+                status = user.status ?: existing.status,
+                statusDescription = user.statusDescription ?: existing.statusDescription,
+                tags = user.tags ?: existing.tags,
+                userIcon = user.userIcon ?: existing.userIcon,
+                pronouns = user.pronouns ?: existing.pronouns,
+                bannerType = user.bannerType ?: existing.bannerType,
+                bannerUrl = user.bannerUrl ?: existing.bannerUrl,
             )
+            publishAvatarUpdateLocked(sessionToken, existing, updated)
         }
+    }
+
+    @OptIn(ExperimentalTime::class)
+    private fun publishAvatarUpdateLocked(
+        sessionToken: AccountSessionToken,
+        previous: CurrentUserData,
+        updated: CurrentUserData,
+    ) {
+        publishCurrentUserLocked(updated)
+        updated.avatarActivitySince(previous, sessionToken, Clock.System.now().toEpochMilliseconds())
+            ?.let { avatarChanges.trySend(it) }
     }
 
     suspend fun verify(
@@ -906,7 +933,7 @@ class AuthService(
     private suspend fun enrichCurrentUser(user: CurrentUserData): CurrentUserData {
         val profileApi = profileAppearanceApi ?: return user
         val profile = try {
-            profileApi.getPublicProfile(user.id)
+            profileApi.get(user.id, withGroupsAndWorlds = false)
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {
@@ -919,6 +946,7 @@ class AuthService(
 
 /** Merges fields moved from the user endpoint to the public profile endpoint. */
 internal fun CurrentUserData.mergePublicProfile(profile: ProfileAppearanceData): CurrentUserData = copy(
+    badges = profile.badges ?: badges,
     bio = profile.bio ?: bio,
     bioLinks = profile.bioLinks ?: bioLinks,
     tags = profile.languages?.let { languages ->
@@ -928,6 +956,12 @@ internal fun CurrentUserData.mergePublicProfile(profile: ProfileAppearanceData):
     profileIconUrl = profile.iconUrl?.takeIf(String::isNotBlank) ?: profileIconUrl,
     userIcon = profile.iconUrl?.takeIf(String::isNotBlank) ?: userIcon,
     pronouns = profile.pronouns ?: pronouns,
+    bannerType = profile.bannerType ?: bannerType,
+    bannerUrl = profile.bannerUrl ?: bannerUrl,
+    bannerCustomUrl = profile.bannerCustomUrl ?: bannerCustomUrl,
+    bannerColor = profile.bannerColor ?: bannerColor,
+    iconFrame = profile.iconFrame ?: iconFrame,
+    profileEffect = profile.profileEffect ?: profileEffect,
 )
 
 internal fun socketLocationToPresenceParts(location: String): Pair<String, String> =
@@ -939,6 +973,16 @@ internal fun socketLocationToPresenceParts(location: String): Pair<String, Strin
 
 internal fun selectCurrentPresence(restPresence: Presence, socketPresence: Presence?): Presence =
     socketPresence ?: restPresence
+
+private fun CurrentUserData.withAvatar(
+    avatarId: String,
+    imageUrl: String?,
+    thumbnailUrl: String?,
+): CurrentUserData = copy(
+    currentAvatar = avatarId,
+    currentAvatarImageUrl = imageUrl ?: currentAvatarImageUrl.takeIf { avatarId == currentAvatar }.orEmpty(),
+    currentAvatarThumbnailImageUrl = thumbnailUrl ?: currentAvatarThumbnailImageUrl.takeIf { avatarId == currentAvatar },
+)
 
 private fun AuthCardPage.toAuthType(): AuthType = when (this) {
     AuthCardPage.EmailCode -> AuthType.Email

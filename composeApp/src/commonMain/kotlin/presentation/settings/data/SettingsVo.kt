@@ -10,6 +10,7 @@ data class SettingsVo(
     val themeColor: ThemeColor,
     val friendPresenceNotificationsEnabled: Boolean = false,
     val friendOfflineNotificationsEnabled: Boolean = false,
+    val notificationCompatibilityModeEnabled: Boolean = false,
     val boopNotificationsEnabled: Boolean = false,
     val friendRequestNotificationsEnabled: Boolean = false,
     val groupAnnouncementNotificationsEnabled: Boolean = false,
@@ -17,6 +18,8 @@ data class SettingsVo(
     val friendPresenceFilter: FriendPresenceFilter = FriendPresenceFilter.Default,
     val backgroundFriendMonitoringEnabled: Boolean = false,
     val clipboardReadingEnabled: Boolean = true,
+    val drawerProfileEffectEnabled: Boolean = true,
+    val drawerIconFrameEnabled: Boolean = true,
     val freeStoreItemNotificationsEnabled: Boolean = true,
     val inventoryBundleNotificationsEnabled: Boolean = true,
 )

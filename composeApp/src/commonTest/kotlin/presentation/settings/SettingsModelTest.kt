@@ -22,6 +22,20 @@ class SettingsModelTest {
     }
 
     @Test
+    fun drawerDecorationsAreEnabledByDefaultAndPersistIndependently() {
+        val backing = MapSettings()
+        val model = SettingsModel(SettingsDao(backing), listOf(ThemeColor.Default))
+
+        assertTrue(model.settingsVo.drawerProfileEffectEnabled)
+        assertTrue(model.settingsVo.drawerIconFrameEnabled)
+
+        model.saveSettings(model.settingsVo.copy(drawerProfileEffectEnabled = false))
+        val restored = SettingsModel(SettingsDao(backing), listOf(ThemeColor.Default))
+        assertFalse(restored.settingsVo.drawerProfileEffectEnabled)
+        assertTrue(restored.settingsVo.drawerIconFrameEnabled)
+    }
+
+    @Test
     fun storeAndBundleAlertsDefaultEnabledAndFailedIdsAreScopedPerAccount() {
         val settings = MapSettings()
         val dao = SettingsDao(settings)

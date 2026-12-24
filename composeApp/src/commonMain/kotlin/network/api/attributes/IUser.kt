@@ -2,6 +2,7 @@ package com.vrcn.app.network.api.attributes
 
 
 import com.vrcn.app.network.api.files.FileApi
+import com.vrcn.app.network.api.users.data.UserBadge
 import kotlinx.serialization.SerialName
 
 /**
@@ -13,6 +14,7 @@ interface IUser {
     val pronouns: String?
     val bio: String?
     val bioLinks: List<String>
+    val badges: List<UserBadge>? get() = null
     val tags: List<String>
     val currentAvatarImageUrl: String
     val currentAvatarThumbnailImageUrl: String?

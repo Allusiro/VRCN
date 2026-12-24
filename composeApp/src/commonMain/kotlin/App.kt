@@ -55,6 +55,7 @@ import com.vrcn.app.presentation.screens.auth.VersionDialog
 import com.vrcn.app.presentation.screens.gallery.GalleryScreen
 import com.vrcn.app.presentation.screens.group.GroupProfileScreen
 import com.vrcn.app.presentation.screens.home.HomeScreen
+import com.vrcn.app.presentation.screens.home.drawer.PersonalDrawerDecorationHost
 import com.vrcn.app.presentation.screens.meetup.MeetupCardDisplayRoute
 import com.vrcn.app.presentation.screens.meetup.MeetupCardEditorRoute
 import com.vrcn.app.presentation.screens.user.UserProfileScreen
@@ -149,13 +150,15 @@ fun App(
                                         OfficialLinkPrompt(navigator, activeOfficialLinkInbox, suppressClipboardInspection = scanning) {
                                             NotificationLaunchHandler(navigator, activeNotificationLaunchInbox)
                                             FreeStoreAndBundlePrompt(navigator, suppressPrompt = scanning)
-                                            SharedTransitionScreen(
-                                                navigator = navigator,
-                                                transitionSpec = { selectTransition(isPop = false) },
-                                                popTransitionSpec = { selectTransition(isPop = true) },
-                                            ) { screen ->
-                                                SharedTransitionDialog(key = screen.key) {
-                                                    screen.Content()
+                                            PersonalDrawerDecorationHost(homeInBackStack = HomeScreen in navigator.items) {
+                                                SharedTransitionScreen(
+                                                    navigator = navigator,
+                                                    transitionSpec = { selectTransition(isPop = false) },
+                                                    popTransitionSpec = { selectTransition(isPop = true) },
+                                                ) { screen ->
+                                                    SharedTransitionDialog(key = screen.key) {
+                                                        screen.Content()
+                                                    }
                                                 }
                                             }
                                         }
