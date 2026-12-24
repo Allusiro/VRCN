@@ -424,6 +424,7 @@ internal fun FriendActivityTimelineFilter.label(): String = when (this) {
     FriendActivityTimelineFilter.Profile -> strings.friendActivityFilterProfile
     FriendActivityTimelineFilter.Avatar -> strings.friendActivityFilterAvatar
     FriendActivityTimelineFilter.Meetup -> strings.friendActivityFilterMeetup
+    FriendActivityTimelineFilter.Friendship -> strings.friendActivityFilterFriendship
 }
 
 @OptIn(ExperimentalTime::class)

@@ -11,6 +11,8 @@ internal data class FriendActivityGenerationEntity(
     @androidx.room.PrimaryKey
     val ownerUserId: String,
     val generation: Long,
+    /** 首次记录到完整好友列表的时间；之后才能可靠判断加好友/解除好友。 */
+    val friendBaselineEstablishedAtMillis: Long? = null,
 )
 
 @Entity(
@@ -38,6 +40,11 @@ internal data class FriendActivitySummaryEntity(
     val lastOnlineAtMillis: Long? = null,
     val lastOfflineAtMillis: Long? = null,
     val lastActivityAtMillis: Long? = null,
+    /** 最近一次对账时是否仍在当前好友列表中。 */
+    @ColumnInfo(defaultValue = "0")
+    val isCurrentFriend: Boolean = false,
+    /** 当前这段好友关系的开始时间（观察到或导入的最近一次加好友时间）。 */
+    val addedAtMillis: Long? = null,
 )
 
 @Entity(

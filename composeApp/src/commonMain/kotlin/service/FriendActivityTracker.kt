@@ -66,6 +66,8 @@ enum class FriendActivityEventType {
     AvatarChanged,
     Met,
     Left,
+    FriendAdded,
+    FriendRemoved,
 }
 
 internal data class FriendActivityEventDraft(

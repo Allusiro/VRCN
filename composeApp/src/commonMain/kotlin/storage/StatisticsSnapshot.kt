@@ -110,6 +110,7 @@ internal fun mergeStatisticsSummaries(
             lastOnlineAtMillis = latestStatistic(a?.lastOnlineAtMillis, b?.lastOnlineAtMillis),
             lastOfflineAtMillis = latestStatistic(a?.lastOfflineAtMillis, b?.lastOfflineAtMillis),
             lastActivityAtMillis = latestStatistic(a?.lastActivityAtMillis, b?.lastActivityAtMillis),
+            addedAtMillis = latestStatistic(a?.addedAtMillis, b?.addedAtMillis),
         )
     }
 }

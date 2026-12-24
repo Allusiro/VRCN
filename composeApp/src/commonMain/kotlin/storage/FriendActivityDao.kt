@@ -26,6 +26,21 @@ internal interface FriendActivityDao {
     @Query("SELECT generation FROM friend_activity_generations WHERE ownerUserId = :ownerUserId")
     suspend fun generation(ownerUserId: String): Long?
 
+    @Query("SELECT * FROM friend_activity_generations WHERE ownerUserId = :ownerUserId")
+    suspend fun generationRow(ownerUserId: String): FriendActivityGenerationEntity?
+
+    @Query(
+        "UPDATE friend_activity_generations SET friendBaselineEstablishedAtMillis = :establishedAtMillis " +
+            "WHERE ownerUserId = :ownerUserId AND friendBaselineEstablishedAtMillis IS NULL"
+    )
+    suspend fun establishFriendBaseline(ownerUserId: String, establishedAtMillis: Long)
+
+    @Query("UPDATE friend_activity_generations SET friendBaselineEstablishedAtMillis = NULL WHERE ownerUserId = :ownerUserId")
+    suspend fun resetFriendBaseline(ownerUserId: String)
+
+    @Query("UPDATE friend_activity_generations SET friendBaselineEstablishedAtMillis = NULL")
+    suspend fun resetAllFriendBaselines()
+
     @Query("UPDATE friend_activity_generations SET generation = generation + 1 WHERE ownerUserId = :ownerUserId")
     suspend fun incrementGeneration(ownerUserId: String)
 
@@ -297,6 +312,7 @@ internal interface FriendActivityDao {
     suspend fun clearAccount(ownerUserId: String) {
         insertGeneration(FriendActivityGenerationEntity(ownerUserId, generation = 0L))
         incrementGeneration(ownerUserId)
+        resetFriendBaseline(ownerUserId)
         deleteEvents(ownerUserId)
         deleteSessions(ownerUserId)
         deleteSummaries(ownerUserId)
@@ -306,6 +322,7 @@ internal interface FriendActivityDao {
     @Transaction
     suspend fun clearAll() {
         incrementAllGenerations()
+        resetAllFriendBaselines()
         deleteAllEvents()
         deleteAllSessions()
         deleteAllSummaries()
@@ -329,6 +346,7 @@ internal interface FriendActivityDao {
         observations: Collection<FriendActivityObservation>,
         batch: FriendActivityBatch,
         nowMillis: Long,
+        reconcileFriendList: Boolean = false,
     ): Boolean {
         if (generation(token.ownerUserId) != token.generation) return false
 
@@ -351,6 +369,43 @@ internal interface FriendActivityDao {
             )
         }
 
+        // 完整好友列表对账：首次只建立基线，之后多出来的是加好友、少掉的是解除好友。
+        val reconciliation = mutableListOf<FriendActivityEventEntity>()
+        if (reconcileFriendList) {
+            val baselineEstablishedAt = generationRow(token.ownerUserId)?.friendBaselineEstablishedAtMillis
+            val currentFriendIds = observations.mapTo(mutableSetOf(), FriendActivityObservation::userId)
+            if (baselineEstablishedAt == null) {
+                currentFriendIds.forEach { userId ->
+                    summariesByUserId[userId]?.let { summary ->
+                        summariesByUserId[userId] = summary.copy(isCurrentFriend = true)
+                    }
+                }
+                establishFriendBaseline(token.ownerUserId, nowMillis)
+            } else {
+                val previousFriendIds = summariesByUserId.values
+                    .filter(FriendActivitySummaryEntity::isCurrentFriend)
+                    .mapTo(mutableSetOf(), FriendActivitySummaryEntity::friendUserId)
+                (currentFriendIds - previousFriendIds).forEach { userId ->
+                    val summary = summariesByUserId.getValue(userId)
+                    summariesByUserId[userId] = summary.copy(isCurrentFriend = true, addedAtMillis = nowMillis)
+                    reconciliation += summary.toFriendRelationEvent(
+                        ownerUserId = token.ownerUserId,
+                        type = FriendActivityEventType.FriendAdded,
+                        occurredAtMillis = nowMillis,
+                    )
+                }
+                (previousFriendIds - currentFriendIds).forEach { userId ->
+                    val summary = summariesByUserId[userId] ?: return@forEach
+                    summariesByUserId[userId] = summary.copy(isCurrentFriend = false)
+                    reconciliation += summary.toFriendRelationEvent(
+                        ownerUserId = token.ownerUserId,
+                        type = FriendActivityEventType.FriendRemoved,
+                        occurredAtMillis = nowMillis,
+                    )
+                }
+            }
+        }
+
         val storedEvents = batch.events.map { event ->
             val current = summariesByUserId[event.userId] ?: event.toInitialSummary(token.ownerUserId)
             summariesByUserId[event.userId] = current.copy(
@@ -363,6 +418,7 @@ internal interface FriendActivityDao {
             )
             event.toEntity(token.ownerUserId)
         }.toMutableList()
+        storedEvents += reconciliation
 
         batch.meetings.forEach { meeting ->
             val observation = observations.firstOrNull { it.userId == meeting.userId }
@@ -464,6 +520,19 @@ private fun FriendActivityEventDraft.toEntity(ownerUserId: String) = FriendActiv
     worldName = null,
     accessType = accessType?.name,
     location = location,
+)
+
+private fun FriendActivitySummaryEntity.toFriendRelationEvent(
+    ownerUserId: String,
+    type: FriendActivityEventType,
+    occurredAtMillis: Long,
+) = FriendActivityEventEntity(
+    ownerUserId = ownerUserId,
+    friendUserId = friendUserId,
+    displayName = displayName,
+    profileImageUrl = profileImageUrl,
+    type = type.name,
+    occurredAtMillis = occurredAtMillis,
 )
 
 private fun FriendMeetingChange.toEvent(

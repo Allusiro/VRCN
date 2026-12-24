@@ -79,7 +79,7 @@ class FriendActivityRoomStoreTest {
                         avatarEvent = avatar,
                     ))
                     emit(FriendActivityInputSnapshot(
-                        session.token, listOf(changed.copy(profileImageUrl = "new-profile-icon"), null, 3_000L))
+                        session.token, listOf(changed.copy(profileImageUrl = "new-profile-icon")), null, 3_000L))
                 },
                 store = store,
             )
@@ -1055,6 +1055,223 @@ class FriendActivityRoomStoreTest {
                 listOf(FriendActivityEventType.BioChanged.name),
                 store.observeEvents("usr_owner", baseline.userId).first().map { it.type },
             )
+        }
+    }
+
+    @Test
+    fun authoritativeFriendListRecordsFriendshipChangesOnlyAfterBaseline() = runTest {
+        withStore { store ->
+            val session = AuthenticatedAccount(
+                account = AccountDto(userId = "usr_owner"),
+                token = AccountSessionToken("usr_owner", 1L),
+            )
+            val existing = observation().copy(displayName = "Existing")
+            val added = observation().copy(userId = "usr_added", displayName = "Added")
+            trackFriendActivity(
+                session = session,
+                snapshots = flow {
+                    // 首次完整列表只建立基线，不把早已存在的好友误记为“刚加好友”。
+                    emit(FriendActivityInputSnapshot(
+                        token = session.token,
+                        friends = listOf(existing),
+                        selfLocation = null,
+                        observedAtMillis = 1_000L,
+                        authoritativeFriendList = true,
+                    ))
+                    emit(FriendActivityInputSnapshot(
+                        token = session.token,
+                        friends = listOf(existing, added),
+                        selfLocation = null,
+                        observedAtMillis = 2_000L,
+                        authoritativeFriendList = true,
+                    ))
+                    emit(FriendActivityInputSnapshot(
+                        token = session.token,
+                        friends = listOf(added),
+                        selfLocation = null,
+                        observedAtMillis = 3_000L,
+                        authoritativeFriendList = true,
+                    ))
+                },
+                store = store,
+            )
+
+            assertNull(store.summary("usr_owner", existing.userId)?.addedAtMillis)
+            val addedSummary = checkNotNull(store.summary("usr_owner", added.userId))
+            assertEquals(2_000L, addedSummary.addedAtMillis)
+            assertTrue(addedSummary.isCurrentFriend)
+            assertTrue(store.summary("usr_owner", existing.userId)?.isCurrentFriend == false)
+
+            val friendshipEvents = store.observeAllEvents(
+                "usr_owner",
+                FriendActivityTimelineFilter.Friendship.eventTypes,
+                20,
+            ).first()
+            assertEquals(
+                listOf(FriendActivityEventType.FriendRemoved, FriendActivityEventType.FriendAdded),
+                friendshipEvents.map { FriendActivityEventType.valueOf(it.type) },
+            )
+            assertEquals(listOf(existing.userId, added.userId), friendshipEvents.map { it.friendUserId })
+            assertEquals(listOf(3_000L, 2_000L), friendshipEvents.map { it.occurredAtMillis })
+            assertEquals(listOf("Existing", "Added"), friendshipEvents.map { it.displayName })
+
+            val friendEvents = store.observeEvents("usr_owner", existing.userId).first()
+            assertEquals(listOf(FriendActivityEventType.FriendRemoved.name), friendEvents.map { it.type })
+        }
+    }
+
+    @Test
+    fun nonAuthoritativeSnapshotsAndRepeatedListsDoNotCreateFriendshipEvents() = runTest {
+        withStore { store ->
+            val session = AuthenticatedAccount(
+                account = AccountDto(userId = "usr_owner"),
+                token = AccountSessionToken("usr_owner", 1L),
+            )
+            val first = observation().copy(displayName = "First")
+            val second = observation().copy(userId = "usr_second", displayName = "Second")
+            trackFriendActivity(
+                session = session,
+                snapshots = flow {
+                    emit(FriendActivityInputSnapshot(
+                        token = session.token,
+                        friends = listOf(first, second),
+                        selfLocation = null,
+                        observedAtMillis = 1_000L,
+                        authoritativeFriendList = true,
+                    ))
+                    // 同一份完整列表重复到达不会重复记事件。
+                    emit(FriendActivityInputSnapshot(
+                        token = session.token,
+                        friends = listOf(first, second),
+                        selfLocation = null,
+                        observedAtMillis = 1_500L,
+                        authoritativeFriendList = true,
+                    ))
+                    // 头像事件快照的 friends 是空列表，不能当成“好友全没了”。
+                    emit(FriendActivityInputSnapshot(
+                        token = session.token,
+                        friends = emptyList(),
+                        selfLocation = null,
+                        observedAtMillis = 2_000L,
+                        avatarEvent = FriendActivityEventDraft(
+                            userId = first.userId,
+                            displayName = first.displayName,
+                            profileImageUrl = first.profileImageUrl,
+                            type = FriendActivityEventType.AvatarChanged,
+                            occurredAtMillis = 2_000L,
+                        ),
+                    ))
+                    // 非权威快照（仅更新最近活动）不参与对账。
+                    emit(FriendActivityInputSnapshot(
+                        token = session.token,
+                        friends = listOf(first),
+                        selfLocation = null,
+                        observedAtMillis = 2_500L,
+                        updateLastActivityOnly = true,
+                    ))
+                    emit(FriendActivityInputSnapshot(
+                        token = session.token,
+                        friends = listOf(first),
+                        selfLocation = null,
+                        observedAtMillis = 3_000L,
+                        authoritativeFriendList = true,
+                    ))
+                },
+                store = store,
+            )
+
+            val friendshipEvents = store.observeAllEvents(
+                "usr_owner",
+                FriendActivityTimelineFilter.Friendship.eventTypes,
+                20,
+            ).first()
+            assertEquals(listOf(FriendActivityEventType.FriendRemoved.name), friendshipEvents.map { it.type })
+            assertEquals(second.userId, friendshipEvents.single().friendUserId)
+            assertEquals(3_000L, friendshipEvents.single().occurredAtMillis)
+        }
+    }
+
+    @Test
+    fun reAddedFriendGetsNewFriendshipEventAndFreshAddedTime() = runTest {
+        withStore { store ->
+            val session = AuthenticatedAccount(
+                account = AccountDto(userId = "usr_owner"),
+                token = AccountSessionToken("usr_owner", 1L),
+            )
+            val friend = observation()
+            trackFriendActivity(
+                session = session,
+                snapshots = flow {
+                    emit(FriendActivityInputSnapshot(
+                        token = session.token,
+                        friends = listOf(friend),
+                        selfLocation = null,
+                        observedAtMillis = 1_000L,
+                        authoritativeFriendList = true,
+                    ))
+                    emit(FriendActivityInputSnapshot(
+                        token = session.token,
+                        friends = emptyList(),
+                        selfLocation = null,
+                        observedAtMillis = 2_000L,
+                        authoritativeFriendList = true,
+                    ))
+                    emit(FriendActivityInputSnapshot(
+                        token = session.token,
+                        friends = listOf(friend),
+                        selfLocation = null,
+                        observedAtMillis = 3_000L,
+                        authoritativeFriendList = true,
+                    ))
+                },
+                store = store,
+            )
+
+            val events = store.observeEvents("usr_owner", friend.userId).first()
+            assertEquals(
+                listOf(FriendActivityEventType.FriendAdded.name, FriendActivityEventType.FriendRemoved.name),
+                events.map { it.type },
+            )
+            assertEquals(listOf(3_000L, 2_000L), events.map { it.occurredAtMillis })
+            assertEquals(3_000L, checkNotNull(store.summary("usr_owner", friend.userId)).addedAtMillis)
+        }
+    }
+
+    @Test
+    fun clearingAccountRebuildsFriendshipBaselineSilently() = runTest {
+        withStore { store ->
+            val session = AuthenticatedAccount(
+                account = AccountDto(userId = "usr_owner"),
+                token = AccountSessionToken("usr_owner", 1L),
+            )
+            val friend = observation()
+            trackFriendActivity(
+                session = session,
+                snapshots = flowOf(FriendActivityInputSnapshot(
+                    token = session.token,
+                    friends = listOf(friend),
+                    selfLocation = null,
+                    observedAtMillis = 1_000L,
+                    authoritativeFriendList = true,
+                )),
+                store = store,
+            )
+            store.clearAccount("usr_owner")
+            trackFriendActivity(
+                session = session,
+                snapshots = flowOf(FriendActivityInputSnapshot(
+                    token = session.token,
+                    friends = listOf(friend),
+                    selfLocation = null,
+                    observedAtMillis = 2_000L,
+                    authoritativeFriendList = true,
+                )),
+                store = store,
+            )
+
+            assertTrue(store.observeEvents("usr_owner", friend.userId).first().isEmpty())
+            assertNull(store.summary("usr_owner", friend.userId)?.addedAtMillis)
+            assertTrue(store.summary("usr_owner", friend.userId)?.isCurrentFriend == true)
         }
     }
 

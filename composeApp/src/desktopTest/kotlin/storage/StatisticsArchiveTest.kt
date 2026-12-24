@@ -68,7 +68,9 @@ class StatisticsArchiveTest {
                 val summary = snapshot.summaries.single()
                 assertEquals(2, summary.meetingCount)
                 assertEquals(1_800_000L, summary.togetherDurationMillis)
-                assertEquals(setOf("Online", "Offline", "BioChanged", "AvatarChanged", "DisplayNameChanged", "Met", "Left"),
+                assertEquals(java.time.Instant.parse("2026-11-01T09:00:00Z").toEpochMilli(), summary.addedAtMillis)
+                assertEquals(setOf("Online", "Offline", "BioChanged", "AvatarChanged", "DisplayNameChanged",
+                    "FriendAdded", "FriendRemoved", "Met", "Left"),
                     snapshot.events.map { it.type }.toSet())
                 assertTrue(snapshot.sessions.all { it.location == LOCATION })
                 withFile { output ->
@@ -83,6 +85,8 @@ class StatisticsArchiveTest {
                         assertEquals("[\"https://example.com\"]", db.scalar("SELECT bio_links FROM ${PREFIX}_feed_bio"))
                         assertEquals("900000", db.scalar("SELECT time FROM gamelog_location"))
                         assertEquals("0", db.scalar("SELECT COUNT(*) FROM sqlite_master WHERE name IN ('cookies', 'configs', 'usrother_feed_bio')"))
+                        assertEquals("1", db.scalar("SELECT COUNT(*) FROM ${PREFIX}_friend_log_history WHERE type = 'Friend'"))
+                        assertEquals("1", db.scalar("SELECT COUNT(*) FROM ${PREFIX}_friend_log_history WHERE type = 'Unfriend'"))
                     }
                     val roundTrip = archive.read(output, OWNER)
                     assertEquals(snapshot.summaries, roundTrip.summaries)
@@ -298,6 +302,8 @@ class StatisticsArchiveTest {
             db.execSQL("INSERT INTO ${PREFIX}_feed_avatar VALUES (1, '2026-11-01T10:02:00.000Z', '$FRIEND', 'Friend', 'avatar-owner', 'Avatar', 'new-image', 'new-thumb', 'old-image', 'old-thumb')")
             db.execSQL("CREATE TABLE ${PREFIX}_friend_log_history (id INTEGER PRIMARY KEY, created_at TEXT, type TEXT, user_id TEXT, display_name TEXT, previous_display_name TEXT, trust_level TEXT, previous_trust_level TEXT, friend_number INTEGER)")
             db.execSQL("INSERT INTO ${PREFIX}_friend_log_history VALUES (1, '2026-11-01T10:03:00.000Z', 'DisplayName', '$FRIEND', 'Friend', 'Old Friend', NULL, NULL, 5)")
+            db.execSQL("INSERT INTO ${PREFIX}_friend_log_history VALUES (2, '2026-11-01T09:00:00.000Z', 'Friend', '$FRIEND', 'Friend', NULL, NULL, NULL, 4)")
+            db.execSQL("INSERT INTO ${PREFIX}_friend_log_history VALUES (3, '2026-11-01T11:30:00.000Z', 'Unfriend', '$FRIEND', 'Friend', NULL, NULL, NULL, NULL)")
             db.execSQL("CREATE TABLE gamelog_join_leave (id INTEGER PRIMARY KEY, created_at TEXT, type TEXT, display_name TEXT, location TEXT, user_id TEXT, time INTEGER, UNIQUE(created_at, type, display_name))")
             db.execSQL("INSERT INTO gamelog_join_leave VALUES " +
                 "(1, '2026-11-01T10:00:00.000Z', 'OnPlayerJoined', 'Old Friend', '$LOCATION', '$FRIEND', NULL)," +

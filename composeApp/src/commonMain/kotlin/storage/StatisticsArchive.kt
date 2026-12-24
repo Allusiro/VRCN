@@ -159,6 +159,8 @@ internal class StatisticsArchive(private val driver: SQLiteDriver) {
                     "previous_bio" to event.previousValue, "bio_links" to "[]", "previous_bio_links" to "[]"))
                 "DisplayNameChanged" -> add("friend_log_history", common + mapOf("type" to "DisplayName",
                     "previous_display_name" to event.previousValue))
+                "FriendAdded" -> add("friend_log_history", common + mapOf("type" to "Friend"))
+                "FriendRemoved" -> add("friend_log_history", common + mapOf("type" to "Unfriend"))
                 "AvatarChanged" -> add("feed_avatar", common + mapOf(
                     "current_avatar_image_url" to event.currentValue,
                     "current_avatar_thumbnail_image_url" to event.currentValue,
@@ -218,6 +220,8 @@ internal class StatisticsArchive(private val driver: SQLiteDriver) {
                     maxOf(original.lastOnlineAtMillis ?: 0L, time) else original.lastOnlineAtMillis,
                 lastOfflineAtMillis = if (type == FriendActivityEventType.Offline)
                     maxOf(original.lastOfflineAtMillis ?: 0L, time) else original.lastOfflineAtMillis,
+                addedAtMillis = if (type == FriendActivityEventType.FriendAdded)
+                    maxOf(original.addedAtMillis ?: time, time) else original.addedAtMillis,
             )
             events += FriendActivityEventEntity(ownerUserId = owner, friendUserId = id,
                 displayName = row["display_name"].orEmpty(), profileImageUrl = "", type = type.name,
@@ -240,8 +244,13 @@ internal class StatisticsArchive(private val driver: SQLiteDriver) {
         rows["feed_bio"].orEmpty().forEach { event(it, FriendActivityEventType.BioChanged, it["previous_bio"], it["bio"]) }
         rows["feed_avatar"].orEmpty().forEach { event(it, FriendActivityEventType.AvatarChanged,
             it["previous_current_avatar_image_url"], it["current_avatar_image_url"]) }
-        rows["friend_log_history"].orEmpty().filter { it["type"] == "DisplayName" }.forEach {
-            event(it, FriendActivityEventType.DisplayNameChanged, it["previous_display_name"], it["display_name"])
+        rows["friend_log_history"].orEmpty().forEach { row ->
+            when (row["type"]) {
+                "DisplayName" -> event(row, FriendActivityEventType.DisplayNameChanged,
+                    row["previous_display_name"], row["display_name"])
+                "Friend" -> event(row, FriendActivityEventType.FriendAdded)
+                "Unfriend" -> event(row, FriendActivityEventType.FriendRemoved)
+            }
         }
         // VRCX 的 time 是毫秒；它的游戏日志按进出事件保存，共处时长记在离开行上。
         val active = mutableMapOf<Pair<String, String>, Map<String, String?>>()

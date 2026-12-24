@@ -91,6 +91,10 @@ internal fun FriendActivitySection(
                         rightLabel = strings.friendActivityTogetherTime,
                         rightValue = summary.togetherDurationMillis.asActivityDuration(),
                     )
+                    ActivityMetricRow(
+                        leftLabel = strings.friendActivityFriendSince,
+                        leftValue = summary.addedAtMillis.asActivityTime(),
+                    )
                 }
 
                 if (events.isNotEmpty()) {
@@ -261,9 +265,13 @@ private fun BioDiffLines(lines: List<FriendActivityBioDiffLine>) {
 private fun ActivityMetricRow(
     leftLabel: String,
     leftValue: String,
-    rightLabel: String,
-    rightValue: String,
+    rightLabel: String? = null,
+    rightValue: String? = null,
 ) {
+    if (rightLabel == null || rightValue == null) {
+        ActivityMetric(leftLabel, leftValue, Modifier.fillMaxWidth())
+        return
+    }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         ActivityMetric(leftLabel, leftValue, Modifier.weight(1f))
         ActivityMetric(rightLabel, rightValue, Modifier.weight(1f))
@@ -326,6 +334,8 @@ internal fun FriendActivityEvent.activityLabel(): String = when (type) {
     FriendActivityEventType.AvatarChanged -> strings.friendActivityEventAvatar
     FriendActivityEventType.Met -> strings.friendActivityEventMet
     FriendActivityEventType.Left -> strings.friendActivityEventLeft
+    FriendActivityEventType.FriendAdded -> strings.friendActivityEventFriendAdded
+    FriendActivityEventType.FriendRemoved -> strings.friendActivityEventFriendRemoved
 }
 
 @Composable
@@ -346,6 +356,9 @@ internal fun FriendActivityEvent.activityDetail(): String? {
         FriendActivityEventType.BioChanged -> emptyList()
         FriendActivityEventType.DisplayNameChanged -> listOfNotNull(previousValue, currentValue)
         FriendActivityEventType.AvatarChanged -> emptyList()
+        FriendActivityEventType.FriendAdded,
+        FriendActivityEventType.FriendRemoved,
+        -> emptyList()
     }
     val separator = if (type == FriendActivityEventType.DisplayNameChanged) " → " else " · "
     return parts.takeIf(List<String>::isNotEmpty)?.joinToString(separator)

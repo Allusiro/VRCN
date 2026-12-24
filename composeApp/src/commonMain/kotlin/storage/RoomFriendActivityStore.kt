@@ -27,7 +27,8 @@ internal class RoomFriendActivityStore(
         observations: Collection<FriendActivityObservation>,
         batch: FriendActivityBatch,
         nowMillis: Long,
-    ): Boolean = dao.record(token, observations, batch, nowMillis)
+        reconcileFriendList: Boolean = false,
+    ): Boolean = dao.record(token, observations, batch, nowMillis, reconcileFriendList)
 
     suspend fun finalizeIncompleteSessions(ownerUserId: String) =
         dao.finalizeIncompleteSessions(ownerUserId)

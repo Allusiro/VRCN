@@ -26,6 +26,7 @@ enum class FriendActivityTimelineFilter(internal val eventTypes: Set<FriendActiv
         FriendActivityEventType.DisplayNameChanged)),
     Meetup(setOf(FriendActivityEventType.Met, FriendActivityEventType.Left)),
     Avatar(setOf(FriendActivityEventType.AvatarChanged)),
+    Friendship(setOf(FriendActivityEventType.FriendAdded, FriendActivityEventType.FriendRemoved)),
 }
 
 internal val AllActivityFilters = FriendActivityTimelineFilter.entries.toSet()

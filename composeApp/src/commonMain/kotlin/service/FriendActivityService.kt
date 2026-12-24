@@ -55,6 +55,8 @@ data class FriendActivitySummary(
     val lastOnlineAtMillis: Long?,
     val lastOfflineAtMillis: Long?,
     val lastActivityAtMillis: Long?,
+    /** 当前这段好友关系的开始时间；基线建立前就已存在的好友或未导入历史时为 null。 */
+    val addedAtMillis: Long? = null,
 )
 
 data class FriendActivityEvent(
@@ -86,6 +88,8 @@ internal data class FriendActivityInputSnapshot(
     val trackingControl: FriendActivityTrackingControl? = null,
     val updateLastActivityOnly: Boolean = false,
     val avatarEvent: FriendActivityEventDraft? = null,
+    /** friends 是账户完整好友列表时置 true，用于对账加好友/解除好友。 */
+    val authoritativeFriendList: Boolean = false,
 )
 
 internal enum class FriendActivityTrackingControl { Stop, Resume }
@@ -218,7 +222,9 @@ class FriendActivityService internal constructor(
                                 change.toInputSnapshot()
                             },
                             friendService.friendActivitySource.filterNotNull().mapNotNull {
-                                it.takeIf { trackingState.isEnabled() }?.toInputSnapshot()
+                                it.takeIf { trackingState.isEnabled() }?.toInputSnapshot(
+                                    authoritativeFriendList = true,
+                                )
                             },
                             friendService.friendLastActivitySource.filterNotNull().map {
                                 it.toInputSnapshot(
@@ -262,6 +268,7 @@ class FriendActivityService internal constructor(
                                 source?.toInputSnapshot(
                                     trackingControl = transition.control,
                                     observedAtMillis = transition.occurredAtMillis,
+                                    authoritativeFriendList = true,
                                 ) ?: FriendActivityInputSnapshot(
                                     token = session.token,
                                     friends = emptyList(),
@@ -513,6 +520,7 @@ internal suspend fun trackFriendActivity(
                 observations = observations,
                 batch = batch,
                 nowMillis = snapshot.observedAtMillis,
+                reconcileFriendList = snapshot.authoritativeFriendList,
             )
             if (!recorded) {
                 writeToken = store.activateAccount(session.account.userId)
@@ -531,6 +539,7 @@ internal suspend fun trackFriendActivity(
                     observations = observations,
                     batch = baseline,
                     nowMillis = snapshot.observedAtMillis,
+                    reconcileFriendList = snapshot.authoritativeFriendList,
                 )
             }
         }
@@ -569,6 +578,7 @@ private fun FriendActivitySourceSnapshot.toInputSnapshot(
         trackingControl: FriendActivityTrackingControl? = null,
         includeLastActivity: Boolean = false,
         updateLastActivityOnly: Boolean = false,
+        authoritativeFriendList: Boolean = false,
         observedAtMillis: Long = Clock.System.now().toEpochMilliseconds(),
 ) = FriendActivityInputSnapshot(
     token = token,
@@ -593,6 +603,7 @@ private fun FriendActivitySourceSnapshot.toInputSnapshot(
     socketPresenceEvent = socketPresenceEvent,
     trackingControl = trackingControl,
     updateLastActivityOnly = updateLastActivityOnly,
+    authoritativeFriendList = authoritativeFriendList,
 )
 
 /** Keeps the event token authoritative and only enriches it from the same session snapshot. */
@@ -624,6 +635,7 @@ private fun FriendActivitySummaryEntity.toSummary() = FriendActivitySummary(
     lastOnlineAtMillis = lastOnlineAtMillis,
     lastOfflineAtMillis = lastOfflineAtMillis,
     lastActivityAtMillis = lastActivityAtMillis,
+    addedAtMillis = addedAtMillis,
 )
 
 private fun FriendActivityEventEntity.toEventOrNull(): FriendActivityEvent? {
