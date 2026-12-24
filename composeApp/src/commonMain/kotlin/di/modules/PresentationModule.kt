@@ -108,13 +108,22 @@ val presentationModule: Module = module {
     single { SettingsModel(get(), getAll()) }
     viewModelOf(::AuthScreenModel)
     viewModel { FriendActivityTimelineModel(get<FriendActivityService>()) }
-    viewModelOf(::HomeScreenModel)
+    viewModel {
+        HomeScreenModel(
+            authService = get(),
+            usersApi = get(),
+            logger = get(),
+            meetupCardRepository = get(),
+        )
+    }
     viewModel { QrScannerModel(get(), com.vrcn.app.core.shared.SharedFlowCentre.currentSession, get()) }
     viewModel {
         InventoryScreenModel(
             authService = get<AuthService>(),
             inventoryApi = get<InventoryApi>(),
             economyApi = get(),
+            storeAndBundleClaimService = get(),
+            accountCacheManager = get(),
         )
     }
     singleOf(::NotificationCenterModel) {

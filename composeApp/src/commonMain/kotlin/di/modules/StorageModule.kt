@@ -15,9 +15,11 @@ import com.vrcn.app.storage.SecureStorage
 import com.vrcn.app.storage.FriendListCacheStore
 import com.vrcn.app.storage.FriendNetworkCacheStore
 import com.vrcn.app.storage.GroupProfileCacheStore
+import com.vrcn.app.storage.InventoryPageCacheStore
 import com.vrcn.app.storage.RoomFriendListCacheStore
 import com.vrcn.app.storage.RoomFriendNetworkCacheStore
 import com.vrcn.app.storage.RoomGroupProfileCacheStore
+import com.vrcn.app.storage.RoomInventoryPageCacheStore
 import com.vrcn.app.storage.RoomUserProfileCacheStore
 import com.vrcn.app.storage.RoomWorldProfileCacheStore
 import com.vrcn.app.storage.UserProfileCacheStore
@@ -74,7 +76,8 @@ internal val storageModule: Module = module {
     single<FriendNetworkCacheStore> { RoomFriendNetworkCacheStore(get(), appClock) }
     single<WorldProfileCacheStore> { RoomWorldProfileCacheStore(get(), appClock) }
     single<GroupProfileCacheStore> { RoomGroupProfileCacheStore(get(), appClock) }
+    single<InventoryPageCacheStore> { RoomInventoryPageCacheStore(get(), appClock, get()) }
     singleOf(::RoomFriendActivityStore) bind FriendActivityCacheStore::class
-    single { AccountCacheManager(get(), get(), get(), get(), get(), get()).also { purgeLegacySettingsCaches() } }
+    single { AccountCacheManager(get(), get(), get(), get(), get(), get(), get()).also { purgeLegacySettingsCaches() } }
     singleOf(::PersistentCookiesStorage) bind CookiesStorage::class
 }

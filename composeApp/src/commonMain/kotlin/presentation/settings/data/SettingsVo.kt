@@ -17,4 +17,6 @@ data class SettingsVo(
     val friendPresenceFilter: FriendPresenceFilter = FriendPresenceFilter.Default,
     val backgroundFriendMonitoringEnabled: Boolean = false,
     val clipboardReadingEnabled: Boolean = true,
+    val freeStoreItemNotificationsEnabled: Boolean = true,
+    val inventoryBundleNotificationsEnabled: Boolean = true,
 )

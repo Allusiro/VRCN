@@ -80,6 +80,10 @@ object DaoKeys{
         const val HEARTBEAT_ENABLED_KEY = "${PREFIX}.heartbeatEnabled"
         const val HEARTBEAT_LAST_DAY_KEY = "${PREFIX}.heartbeatLastDay"
         const val HEARTBEAT_ANON_ID_KEY = "${PREFIX}.heartbeatAnonId"
+        const val FREE_STORE_ITEM_NOTIFICATIONS_ENABLED_KEY = "${PREFIX}.freeStoreItemNotificationsEnabled"
+        const val INVENTORY_BUNDLE_NOTIFICATIONS_ENABLED_KEY = "${PREFIX}.inventoryBundleNotificationsEnabled"
+        const val FAILED_FREE_LISTING_IDS_PREFIX = "${PREFIX}.failedFreeListingIds"
+        const val FAILED_BUNDLE_IDS_PREFIX = "${PREFIX}.failedBundleIds"
 
     }
 

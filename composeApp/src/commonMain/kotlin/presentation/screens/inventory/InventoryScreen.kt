@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -30,15 +31,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import com.vrcn.app.presentation.designsystem.LocalContentColor
 import androidx.compose.ui.unit.dp
 import com.vrcn.app.core.extensions.toLocalDateTime
 import com.vrcn.app.getAppPlatform
+import com.vrcn.app.core.shared.SharedFlowCentre
 import com.vrcn.app.network.api.inventory.InventoryItemType
 import com.vrcn.app.network.api.inventory.InventorySortOrder
 import com.vrcn.app.network.api.inventory.data.InventoryItemData
 import com.vrcn.app.network.api.notification.data.toBoopImageReference
 import com.vrcn.app.presentation.compoments.AImage
 import com.vrcn.app.presentation.compoments.ATooltipBox
+import com.vrcn.app.presentation.compoments.ToastText
 import com.vrcn.app.presentation.designsystem.AppActivityIndicator
 import com.vrcn.app.presentation.designsystem.AppButton
 import com.vrcn.app.presentation.designsystem.AppButtonSize
@@ -87,10 +91,24 @@ private fun InventoryScreenContent(
     val platform = getAppPlatform()
     val filters by model.filters.collectAsState()
     val state by model.state.collectAsState()
+    val consumingBundleIds by model.consumingBundleIds.collectAsState()
     val creditsBalanceState by model.creditsBalanceState.collectAsState()
     val rewardCodeState by rewardCodeModel.state.collectAsState()
     val content = state as? InventoryScreenState.Content
     var showRewardCodeDialog by remember { mutableStateOf(false) }
+    val locale by rememberUpdatedState(strings)
+
+    LaunchedEffect(model) {
+        model.bundleActionEvents.collect { event ->
+            val toast = when (event) {
+                InventoryBundleActionEvent.Consumed -> ToastText.Success(
+                    locale.inventoryBundleConsumeSuccess.replace("%d", "1"),
+                )
+                InventoryBundleActionEvent.Failed -> ToastText.Error(locale.inventoryBundleConsumeFailed)
+            }
+            SharedFlowCentre.toastText.emit(toast)
+        }
+    }
 
     AppScaffold(
         topBar = {
@@ -155,9 +173,11 @@ private fun InventoryScreenContent(
             }
             InventoryBody(
                 state = state,
+                consumingBundleIds = consumingBundleIds,
                 onRetry = model::retry,
                 onLoadMore = model::loadMore,
                 onRetryLoadMore = model::retryLoadMore,
+                onConsumeBundle = model::consumeBundle,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -337,9 +357,11 @@ private fun <T> InventoryDropdown(
 @Composable
 private fun InventoryBody(
     state: InventoryScreenState,
+    consumingBundleIds: Set<String>,
     onRetry: () -> Unit,
     onLoadMore: () -> Unit,
     onRetryLoadMore: () -> Unit,
+    onConsumeBundle: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when (state) {
@@ -360,8 +382,10 @@ private fun InventoryBody(
         } else {
             InventoryList(
                 state = state,
+                consumingBundleIds = consumingBundleIds,
                 onLoadMore = onLoadMore,
                 onRetryLoadMore = onRetryLoadMore,
+                onConsumeBundle = onConsumeBundle,
                 modifier = modifier,
             )
         }
@@ -371,8 +395,10 @@ private fun InventoryBody(
 @Composable
 private fun InventoryList(
     state: InventoryScreenState.Content,
+    consumingBundleIds: Set<String>,
     onLoadMore: () -> Unit,
     onRetryLoadMore: () -> Unit,
+    onConsumeBundle: (String) -> Unit,
     modifier: Modifier,
 ) {
     val listState = rememberLazyListState()
@@ -380,10 +406,11 @@ private fun InventoryList(
         listState,
         state.items.size,
         state.hasMore,
+        state.isRefreshing,
         state.isLoadingMore,
         state.loadMoreError,
     ) {
-        if (!state.hasMore || state.isLoadingMore || state.loadMoreError) return@LaunchedEffect
+        if (!state.hasMore || state.isRefreshing || state.isLoadingMore || state.loadMoreError) return@LaunchedEffect
         snapshotFlow {
             val layout = listState.layoutInfo
             val lastVisible = layout.visibleItemsInfo.lastOrNull()?.index ?: -1
@@ -408,7 +435,11 @@ private fun InventoryList(
             items = state.items,
             key = { index, item -> item.id.takeIf(String::isNotBlank) ?: "inventory-item:$index" },
         ) { _, item ->
-            InventoryItemCard(item)
+            InventoryItemCard(
+                item = item,
+                isConsuming = item.id in consumingBundleIds,
+                onConsumeBundle = onConsumeBundle,
+            )
         }
         if (state.isLoadingMore) {
             item(key = "inventory-load-more") {
@@ -431,7 +462,11 @@ private fun InventoryList(
 }
 
 @Composable
-private fun InventoryItemCard(item: InventoryItemData) {
+private fun InventoryItemCard(
+    item: InventoryItemData,
+    isConsuming: Boolean,
+    onConsumeBundle: (String) -> Unit,
+) {
     val resolvedBoopImage = remember(item) { item.toBoopImageReference() }
     val spriteSpec = resolvedBoopImage?.spriteSpec
     val spriteGridSize = resolvedBoopImage?.spriteGridSize ?: 1
@@ -511,10 +546,35 @@ private fun InventoryItemCard(item: InventoryItemData) {
                         color = AppTheme.colors.secondaryTint,
                     )
                 }
+            }
+            if (item.itemType == InventoryItemType.Bundle.value &&
+                item.isArchived != true &&
+                item.id.isNotBlank()
+            ) {
+                AppButton(
+                    onClick = { onConsumeBundle(item.id) },
+                    enabled = !isConsuming,
+                    style = AppButtonStyle.Tinted,
+                    size = AppButtonSize.Small,
+                ) {
+                    if (isConsuming) {
+                        AppActivityIndicator(
+                            modifier = Modifier.size(14.dp),
+                            color = LocalContentColor.current,
+                        )
+                    }
+                    AppText(
+                        if (isConsuming) {
+                            strings.inventoryBundleDialogConsuming
+                        } else {
+                            strings.inventoryBundleOpenAction
+                        },
+                    )
                 }
             }
         }
     }
+}
 }
 
 @Composable

@@ -46,3 +46,10 @@ data class InventoryItemMetadataData(
     val loopStyle: String? = null,
     val animationStyle: String? = null,
 )
+
+/** Result returned when consuming an unopened inventory bundle. */
+@Serializable
+data class InventoryConsumeResultData(
+    val inventoryItems: List<InventoryItemData> = emptyList(),
+    val inventoryItemsCreated: Int = 0,
+)

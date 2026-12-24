@@ -3,6 +3,8 @@ package com.vrcn.app.storage
 import com.russhwolf.settings.Settings
 import com.vrcn.app.service.FriendPresenceFilter
 import com.vrcn.app.storage.data.SettingsData
+import kotlinx.atomicfu.locks.SynchronizedObject
+import kotlinx.atomicfu.locks.synchronized
 import kotlinx.serialization.json.Json
 
 private val filterJson = Json { ignoreUnknownKeys = true }
@@ -10,6 +12,7 @@ private val filterJson = Json { ignoreUnknownKeys = true }
 class SettingsDao(
     private val settingsSettings: Settings
 ) {
+    private val scopedIdLock = SynchronizedObject()
 
     var settings: SettingsData
         get() {
@@ -26,6 +29,8 @@ class SettingsDao(
                 friendPresenceFilter = friendPresenceFilter,
                 backgroundFriendMonitoringEnabled = backgroundFriendMonitoringEnabled,
                 clipboardReadingEnabled = clipboardReadingEnabled,
+                freeStoreItemNotificationsEnabled = freeStoreItemNotificationsEnabled,
+                inventoryBundleNotificationsEnabled = inventoryBundleNotificationsEnabled,
             )
         }
         set(value) {
@@ -49,6 +54,8 @@ class SettingsDao(
             friendPresenceFilter = value.friendPresenceFilter
             backgroundFriendMonitoringEnabled = value.backgroundFriendMonitoringEnabled
             clipboardReadingEnabled = value.clipboardReadingEnabled
+            freeStoreItemNotificationsEnabled = value.freeStoreItemNotificationsEnabled
+            inventoryBundleNotificationsEnabled = value.inventoryBundleNotificationsEnabled
         }
 
     var rememberVersion: String?
@@ -147,4 +154,68 @@ class SettingsDao(
             } ?: settingsSettings.remove(DaoKeys.Settings.HEARTBEAT_ANON_ID_KEY)
         }
 
+    var freeStoreItemNotificationsEnabled: Boolean
+        get() = settingsSettings.getBoolean(DaoKeys.Settings.FREE_STORE_ITEM_NOTIFICATIONS_ENABLED_KEY, true)
+        set(value) = settingsSettings.putBoolean(DaoKeys.Settings.FREE_STORE_ITEM_NOTIFICATIONS_ENABLED_KEY, value)
+
+    var inventoryBundleNotificationsEnabled: Boolean
+        get() = settingsSettings.getBoolean(DaoKeys.Settings.INVENTORY_BUNDLE_NOTIFICATIONS_ENABLED_KEY, true)
+        set(value) = settingsSettings.putBoolean(DaoKeys.Settings.INVENTORY_BUNDLE_NOTIFICATIONS_ENABLED_KEY, value)
+
+    /** 按账号记录服务端明确拒绝领取的免费商品 ID，避免每次重启重复弹出坏商品。 */
+    fun failedFreeListingIds(userId: String): Set<String> = synchronized(scopedIdLock) {
+        readScopedIdSetLocked(DaoKeys.Settings.FAILED_FREE_LISTING_IDS_PREFIX, userId)
+    }
+
+    fun addFailedFreeListingIds(userId: String, ids: Collection<String>) = synchronized(scopedIdLock) {
+        addScopedIdSetLocked(DaoKeys.Settings.FAILED_FREE_LISTING_IDS_PREFIX, userId, ids)
+    }
+
+    /** 按账号记录服务端明确拒绝开启的礼包 ID，避免不可开启的礼包持续弹窗打扰。 */
+    fun failedBundleIds(userId: String): Set<String> = synchronized(scopedIdLock) {
+        readScopedIdSetLocked(DaoKeys.Settings.FAILED_BUNDLE_IDS_PREFIX, userId)
+    }
+
+    fun addFailedBundleIds(userId: String, ids: Collection<String>) = synchronized(scopedIdLock) {
+        addScopedIdSetLocked(DaoKeys.Settings.FAILED_BUNDLE_IDS_PREFIX, userId, ids)
+    }
+
+    /** 清理全部账号记录的免费商品与礼包失败跳过名单（如用户手动清缓存时调用）。 */
+    fun clearAllFailedClaimIds() = synchronized(scopedIdLock) {
+        val prefixes = listOf(
+            "${DaoKeys.Settings.FAILED_FREE_LISTING_IDS_PREFIX}.",
+            "${DaoKeys.Settings.FAILED_BUNDLE_IDS_PREFIX}.",
+        )
+        settingsSettings.keys
+            .filter { key -> prefixes.any { key.startsWith(it) } }
+            .forEach { key -> settingsSettings.remove(key) }
+    }
+
+    private fun readScopedIdSetLocked(prefix: String, userId: String): Set<String> {
+        val normalizedUserId = userId.trim().takeIf(String::isNotEmpty) ?: return emptySet()
+        val key = "$prefix.$normalizedUserId"
+        return settingsSettings.getStringOrNull(key)
+            ?.let { runCatching { filterJson.decodeFromString<List<String>>(it) }.getOrNull() }
+            ?.filterTo(linkedSetOf()) { it.isNotBlank() }
+            ?: emptySet()
+    }
+
+    private fun addScopedIdSetLocked(prefix: String, userId: String, ids: Collection<String>) {
+        val normalizedUserId = userId.trim().takeIf(String::isNotEmpty) ?: return
+        val additions = ids.map(String::trim).filter(String::isNotEmpty)
+        if (additions.isEmpty()) return
+        val merged = LinkedHashSet<String>(readScopedIdSetLocked(prefix, normalizedUserId)).apply {
+            addAll(additions)
+        }
+        val bounded = if (merged.size > MAX_STORED_FAILED_IDS) {
+            merged.toList().takeLast(MAX_STORED_FAILED_IDS)
+        } else {
+            merged.toList()
+        }
+        settingsSettings.putString("$prefix.$normalizedUserId", filterJson.encodeToString(bounded))
+    }
+
+    private companion object {
+        const val MAX_STORED_FAILED_IDS = 200
+    }
 }

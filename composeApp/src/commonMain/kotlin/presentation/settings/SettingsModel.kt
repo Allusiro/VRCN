@@ -49,6 +49,8 @@ class SettingsModel(
                 friendPresenceFilter = it.friendPresenceFilter,
                 backgroundFriendMonitoringEnabled = it.backgroundFriendMonitoringEnabled,
                 clipboardReadingEnabled = it.clipboardReadingEnabled,
+                freeStoreItemNotificationsEnabled = it.freeStoreItemNotificationsEnabled,
+                inventoryBundleNotificationsEnabled = it.inventoryBundleNotificationsEnabled,
             )
         }
     }
@@ -72,6 +74,8 @@ class SettingsModel(
                 friendPresenceFilter = settings.friendPresenceFilter,
                 backgroundFriendMonitoringEnabled = settings.backgroundFriendMonitoringEnabled,
                 clipboardReadingEnabled = settings.clipboardReadingEnabled,
+                freeStoreItemNotificationsEnabled = settings.freeStoreItemNotificationsEnabled,
+                inventoryBundleNotificationsEnabled = settings.inventoryBundleNotificationsEnabled,
             )
         }
 }

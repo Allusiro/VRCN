@@ -31,6 +31,7 @@ import com.vrcn.app.presentation.animations.SlideOrientation
 import com.vrcn.app.presentation.compoments.SharedTransitionDialog
 import com.vrcn.app.presentation.compoments.SharedTransitionScreen
 import com.vrcn.app.presentation.compoments.SnackBarToastBox
+import com.vrcn.app.presentation.compoments.FreeStoreAndBundlePrompt
 import com.vrcn.app.presentation.compoments.OfficialLinkPrompt
 import com.vrcn.app.presentation.compoments.NotificationLaunchHandler
 import com.vrcn.app.presentation.designsystem.AppOverlayHost
@@ -147,6 +148,7 @@ fun App(
                                     ScanLaunchHandler(activeScanLaunchInbox, activeOfficialLinkInbox) { scanning ->
                                         OfficialLinkPrompt(navigator, activeOfficialLinkInbox, suppressClipboardInspection = scanning) {
                                             NotificationLaunchHandler(navigator, activeNotificationLaunchInbox)
+                                            FreeStoreAndBundlePrompt(navigator, suppressPrompt = scanning)
                                             SharedTransitionScreen(
                                                 navigator = navigator,
                                                 transitionSpec = { selectTransition(isPop = false) },

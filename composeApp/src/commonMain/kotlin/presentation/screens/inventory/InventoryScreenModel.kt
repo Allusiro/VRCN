@@ -8,16 +8,26 @@ import com.vrcn.app.network.api.economy.EconomyApi
 import com.vrcn.app.network.api.inventory.InventoryApi
 import com.vrcn.app.network.api.inventory.InventoryItemType
 import com.vrcn.app.network.api.inventory.InventorySortOrder
+import com.vrcn.app.network.api.inventory.data.InventoryConsumeResultData
 import com.vrcn.app.network.api.inventory.data.InventoryData
 import com.vrcn.app.network.api.inventory.data.InventoryItemData
 import com.vrcn.app.service.AuthService
+import com.vrcn.app.service.StoreAndBundleClaimService
+import com.vrcn.app.service.StoreAndBundleEvent
+import com.vrcn.app.storage.AccountCacheManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
@@ -68,6 +78,16 @@ internal data class AuthenticatedCreditsBalance(
     val sessionToken: AccountSessionToken,
 )
 
+internal data class AuthenticatedBundleConsume(
+    val result: Result<InventoryConsumeResultData>,
+    val sessionToken: AccountSessionToken,
+)
+
+sealed interface InventoryBundleActionEvent {
+    data object Consumed : InventoryBundleActionEvent
+    data object Failed : InventoryBundleActionEvent
+}
+
 internal interface InventorySource {
     val sessionTokens: Flow<AccountSessionToken?>
 
@@ -81,6 +101,11 @@ internal interface InventorySource {
     suspend fun loadCreditsBalance(
         sessionToken: AccountSessionToken,
     ): AuthenticatedCreditsBalance?
+
+    suspend fun consumeBundle(
+        sessionToken: AccountSessionToken,
+        inventoryItemId: String,
+    ): AuthenticatedBundleConsume? = null
 }
 
 internal class NetworkInventorySource(
@@ -123,6 +148,19 @@ internal class NetworkInventorySource(
             sessionToken = response.sessionToken,
         )
     }
+
+    override suspend fun consumeBundle(
+        sessionToken: AccountSessionToken,
+        inventoryItemId: String,
+    ): AuthenticatedBundleConsume? {
+        val response = authService.runSessionBoundCatching(sessionToken) {
+            inventoryApi.consumeBundle(inventoryItemId)
+        } ?: return null
+        return AuthenticatedBundleConsume(
+            result = response.result,
+            sessionToken = response.sessionToken,
+        )
+    }
 }
 
 internal data class InventoryPagingSnapshot(
@@ -130,7 +168,14 @@ internal data class InventoryPagingSnapshot(
     val nextOffset: Int = 0,
     val totalCount: Int? = null,
     val hasMore: Boolean = true,
-)
+) {
+    fun toContent(isRefreshing: Boolean = false) = InventoryScreenState.Content(
+        items = items,
+        totalCount = totalCount,
+        hasMore = hasMore,
+        isRefreshing = isRefreshing,
+    )
+}
 
 internal fun appendInventoryPage(
     current: InventoryPagingSnapshot,
@@ -163,20 +208,40 @@ internal fun appendInventoryPage(
 class InventoryScreenModel internal constructor(
     private val source: InventorySource,
     private val pageSize: Int = DEFAULT_PAGE_SIZE,
+    private val inventoryChangedUserIds: Flow<String> = emptyFlow(),
+    private val onBundleConsumed: suspend (userId: String, bundleId: String) -> Unit = { _, _ -> },
+    private val accountCacheManager: AccountCacheManager? = null,
 ) : ViewModel() {
     constructor(
         authService: AuthService,
         inventoryApi: InventoryApi,
         economyApi: EconomyApi,
+        storeAndBundleClaimService: StoreAndBundleClaimService? = null,
+        accountCacheManager: AccountCacheManager? = null,
     ) : this(
         source = NetworkInventorySource(authService, inventoryApi, economyApi),
+        inventoryChangedUserIds = storeAndBundleClaimService?.events
+            ?.filterIsInstance<StoreAndBundleEvent.InventoryChanged>()
+            ?.map { it.userId }
+            ?: emptyFlow(),
+        onBundleConsumed = { userId, bundleId ->
+            storeAndBundleClaimService?.onBundleConsumedExternally(userId, bundleId)
+        },
+        accountCacheManager = accountCacheManager,
     )
 
     private val _filters = MutableStateFlow(InventoryFilters())
     private val _state = MutableStateFlow<InventoryScreenState>(InventoryScreenState.Loading)
+    private val _consumingBundleIds = MutableStateFlow<Set<String>>(emptySet())
+    private val _bundleActionEvents = MutableSharedFlow<InventoryBundleActionEvent>(
+        extraBufferCapacity = 8,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
+    )
 
     val filters = _filters.asStateFlow()
     val state = _state.asStateFlow()
+    val consumingBundleIds = _consumingBundleIds.asStateFlow()
+    val bundleActionEvents: SharedFlow<InventoryBundleActionEvent> = _bundleActionEvents.asSharedFlow()
 
     private val creditsBalanceStateMachine = CreditsBalanceStateMachine()
     internal val creditsBalanceState = creditsBalanceStateMachine.state
@@ -187,6 +252,9 @@ class InventoryScreenModel internal constructor(
     private var paging = InventoryPagingSnapshot()
     private var activeRequest: Job? = null
     private var pendingSessionReload: AccountSessionToken? = null
+    private var pendingInventoryRefresh: Boolean = false
+    private var nextConsumeRequestId: Long = 0L
+    private val activeConsumeRequests = mutableMapOf<String, Long>()
     private var creditsBalanceRequest: Job? = null
     private var pendingCreditsSessionReload: AccountSessionToken? = null
 
@@ -194,6 +262,13 @@ class InventoryScreenModel internal constructor(
         require(pageSize > 0) { "Inventory page size must be positive" }
         viewModelScope.launch {
             source.sessionTokens.distinctUntilChanged().collect(::onSessionChanged)
+        }
+        viewModelScope.launch {
+            inventoryChangedUserIds.collect { changedUserId ->
+                if (activeToken?.userId == changedUserId) {
+                    requestInventoryRefresh()
+                }
+            }
         }
     }
 
@@ -222,7 +297,7 @@ class InventoryScreenModel internal constructor(
             isLoadingMore = false,
             loadMoreError = false,
         ) ?: InventoryScreenState.Loading
-        startInitialRequest(token, requestGeneration, _filters.value, preserveContent = content != null)
+        startInitialRequest(token, requestGeneration, _filters.value)
     }
 
     fun refreshCreditsBalance() {
@@ -254,7 +329,7 @@ class InventoryScreenModel internal constructor(
         _state.value = content.copy(isLoadingMore = true, loadMoreError = false)
         startRequest {
             val response = loadPage(token, InventoryPageRequest(pageSize, offset, filters)) ?: return@startRequest
-            if (!acceptResponse(response, generation, filters)) return@startRequest
+            if (!acceptResponse(response.sessionToken, generation, filters)) return@startRequest
             response.result.fold(
                 onSuccess = { page ->
                     val latest = _state.value as? InventoryScreenState.Content ?: return@fold
@@ -282,11 +357,66 @@ class InventoryScreenModel internal constructor(
         loadMore()
     }
 
+    /** Consumes an unopened inventory bundle card directly from the inventory list and refreshes. */
+    fun consumeBundle(inventoryItemId: String) {
+        if (inventoryItemId.isBlank()) return
+        val token = activeToken ?: return
+        if (inventoryItemId in activeConsumeRequests) return
+        val requestId = ++nextConsumeRequestId
+        activeConsumeRequests[inventoryItemId] = requestId
+        _consumingBundleIds.value = activeConsumeRequests.keys.toSet()
+        viewModelScope.launch {
+            try {
+                val response = try {
+                    source.consumeBundle(token, inventoryItemId)
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Throwable) {
+                    if (source.isCurrentSession(token)) {
+                        AuthenticatedBundleConsume(Result.failure(error), token)
+                    } else {
+                        null
+                    }
+                } ?: return@launch
+                if (!source.isCurrentSession(response.sessionToken) ||
+                    activeToken?.userId != response.sessionToken.userId
+                ) {
+                    return@launch
+                }
+                activeToken = response.sessionToken
+                response.result.fold(
+                    onSuccess = {
+                        onBundleConsumed(response.sessionToken.userId, inventoryItemId)
+                        if (!source.isCurrentSession(response.sessionToken) ||
+                            activeToken?.userId != response.sessionToken.userId
+                        ) {
+                            return@fold
+                        }
+                        _bundleActionEvents.tryEmit(InventoryBundleActionEvent.Consumed)
+                        requestInventoryRefresh()
+                    },
+                    onFailure = {
+                        _bundleActionEvents.tryEmit(InventoryBundleActionEvent.Failed)
+                    },
+                )
+            } finally {
+                if (activeConsumeRequests[inventoryItemId] == requestId) {
+                    activeConsumeRequests.remove(inventoryItemId)
+                    _consumingBundleIds.value = activeConsumeRequests.keys.toSet()
+                }
+            }
+        }
+    }
+
     private fun onSessionChanged(token: AccountSessionToken?) {
         val previous = activeToken
         if (sessionObserved && previous == token) return
         sessionObserved = true
         activeToken = token
+        if (previous?.userId != token?.userId) {
+            activeConsumeRequests.clear()
+            _consumingBundleIds.value = emptySet()
+        }
 
         if (previous != null && token != null && previous.userId == token.userId &&
             creditsBalanceRequest?.isActive == true
@@ -316,39 +446,54 @@ class InventoryScreenModel internal constructor(
         requestGeneration++
         paging = InventoryPagingSnapshot()
         pendingSessionReload = null
+        pendingInventoryRefresh = false
         val token = activeToken
         if (token == null) {
             _state.value = InventoryScreenState.SessionMissing
             return
         }
         _state.value = InventoryScreenState.Loading
-        startInitialRequest(token, requestGeneration, _filters.value, preserveContent = false)
+        startInitialRequest(token, requestGeneration, _filters.value)
     }
 
     private fun startInitialRequest(
         token: AccountSessionToken,
         generation: Long,
         filters: InventoryFilters,
-        preserveContent: Boolean,
     ) {
         startRequest {
+            val cacheToken = accountCacheManager?.captureWriteToken(token.userId)
+            val cacheKey = "$pageSize|${filters.type?.value.orEmpty()}|${filters.archived.archived}|${filters.order.value}"
+            val cachedPage = if (
+                accountCacheManager != null && cacheToken != null && _state.value !is InventoryScreenState.Content
+            ) {
+                accountCacheManager.loadInventoryPage(cacheToken, cacheKey)
+            } else {
+                null
+            }
+            if (cachedPage != null) {
+                if (!acceptResponse(token, generation, filters)) return@startRequest
+                paging = appendInventoryPage(InventoryPagingSnapshot(), cachedPage, pageSize)
+                _state.value = paging.toContent(isRefreshing = true)
+            }
+
             val response = loadPage(
                 token,
                 InventoryPageRequest(pageSize = pageSize, offset = 0, filters = filters),
             ) ?: return@startRequest
-            if (!acceptResponse(response, generation, filters)) return@startRequest
+            if (!acceptResponse(response.sessionToken, generation, filters)) return@startRequest
             response.result.fold(
                 onSuccess = { page ->
+                    if (accountCacheManager != null && cacheToken != null && page != cachedPage) {
+                        accountCacheManager.saveInventoryPageIfCurrent(cacheToken, cacheKey, page)
+                        if (!acceptResponse(response.sessionToken, generation, filters)) return@fold
+                    }
                     paging = appendInventoryPage(InventoryPagingSnapshot(), page, pageSize)
-                    _state.value = InventoryScreenState.Content(
-                        items = paging.items,
-                        totalCount = paging.totalCount,
-                        hasMore = paging.hasMore,
-                    )
+                    _state.value = paging.toContent()
                 },
                 onFailure = {
                     val current = _state.value as? InventoryScreenState.Content
-                    _state.value = if (preserveContent && current != null) {
+                    _state.value = if (current != null) {
                         current.copy(isRefreshing = false, refreshError = true)
                     } else {
                         InventoryScreenState.Error
@@ -433,15 +578,15 @@ class InventoryScreenModel internal constructor(
     }
 
     private fun acceptResponse(
-        response: AuthenticatedInventoryPage,
+        token: AccountSessionToken,
         generation: Long,
         filters: InventoryFilters,
     ): Boolean {
         if (requestGeneration != generation || _filters.value != filters) return false
-        if (!source.isCurrentSession(response.sessionToken)) return false
-        if (activeToken?.userId != response.sessionToken.userId) return false
-        activeToken = response.sessionToken
-        if (pendingSessionReload == response.sessionToken) pendingSessionReload = null
+        if (!source.isCurrentSession(token)) return false
+        if (activeToken?.userId != token.userId) return false
+        activeToken = token
+        if (pendingSessionReload == token) pendingSessionReload = null
         return true
     }
 
@@ -457,13 +602,27 @@ class InventoryScreenModel internal constructor(
         job.start()
     }
 
+    private fun requestInventoryRefresh() {
+        if (activeRequest?.isActive == true) {
+            pendingInventoryRefresh = true
+            return
+        }
+        refresh()
+    }
+
     private fun finishRequest(job: Job) {
         if (activeRequest !== job) return
         activeRequest = null
-        val pending = pendingSessionReload ?: return
-        if (activeToken == pending && source.isCurrentSession(pending)) {
+        val pending = pendingSessionReload
+        if (pending != null && activeToken == pending && source.isCurrentSession(pending)) {
             pendingSessionReload = null
+            pendingInventoryRefresh = false
             restartForCurrentContext()
+            return
+        }
+        if (pendingInventoryRefresh) {
+            pendingInventoryRefresh = false
+            refresh()
         }
     }
 
