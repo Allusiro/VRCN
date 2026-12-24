@@ -352,6 +352,7 @@ private data object EmptyGalleryDataSource : GalleryDataSource {
         fileName: String,
         mimeType: String,
         tagType: FileTagType,
+        emojiOptions: com.vrcn.app.network.api.files.data.EmojiUploadOptions?,
     ): Result<FileData> = Result.failure(IllegalStateException("unused"))
 
     override suspend fun deleteFile(id: String) = Unit

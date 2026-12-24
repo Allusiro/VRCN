@@ -242,6 +242,8 @@ internal object LocaleStringsJa : LocaleStrings() {
     override val notificationMarkRead = "既読にする"
     override val notificationDelete = "通知を削除"
     override val notificationReplyBoop = "Boop に返信"
+    override val notificationBoopImage = "Boop 画像"
+
     override val notificationReply = "返信"
     override val notificationDecline = "辞退"
     override val notificationUnsubscribe = "購読解除"
@@ -594,8 +596,7 @@ internal object LocaleStringsJa : LocaleStrings() {
     override val worldImageEditTitle = "ワールド画像を管理"
     override val worldImageEditPreview = "プレビュー画像"
     override val worldImageEditThumbnail = "カバーのサムネイル"
-    override val worldImageEditHint =
-        "10 MiB 以下の JPEG、PNG、WebP を選択してください。編集後は 1920 x 1080 で出力され、カバーのサムネイルは VRChat が生成します。"
+    override val worldImageEditHint = "10 MiB 以下の JPEG、PNG、HEIC/HEIF を選択してください。編集後は 1920 x 1080 で出力され、カバーのサムネイルは VRChat が生成します。"
     override val worldImageEditChoose = "画像を選択"
     override val worldImageEditUpload = "ワールド画像を更新"
     override val worldImageEditUploading = "ワールド画像をアップロード中..."
@@ -607,8 +608,6 @@ internal object LocaleStringsJa : LocaleStrings() {
         "画像は更新されましたが、最新のワールド情報を取得できませんでした。ワールドを更新して確認してください。"
     override val worldImageEditSessionChanged =
         "アカウントのセッションが変更されました。画像管理を開き直して再試行してください。"
-    override val worldImageEditUnsupportedFormat =
-        "画像形式が未対応か、拡張子と内容が一致しません。有効な JPEG、PNG、WebP を選択してください。"
     override val worldImageEditFileTooLarge = "選択した画像は 10 MiB を超えています"
     override val worldImageEditReadFailed = "選択したワールド画像を読み込めませんでした"
     override val unknown = "不明"
@@ -673,6 +672,8 @@ internal object LocaleStringsJa : LocaleStrings() {
     override val printEditorImageTooLarge = "選択した画像は 1 億画素を超えています。"
     override val printEditorOutputTooLarge = "編集後の画像が大きすぎて安全に処理できません。より小さい元画像を使用してください。"
     override val printEditorDesktopRegionDecodeUnavailable = "この画像はデスクトップで安全に処理できる HEIC/HEIF のサイズを超えています。JPEG または PNG を使用してください。"
+    override val printEditorWindowsHeifCodecUnavailable =
+        "Windows でこの HEIC/HEIF 画像を開くには、HEIF 画像拡張機能と HEVC ビデオ拡張機能をインストールするか、JPEG または PNG を使用してください。"
     override val printEditorReadFailed = "画像の読み込みに失敗しました: %s"
     override val printEditorDecodeFailed = "画像をデコードできませんでした。"
     override val printEditorRenderFailed = "アップロード用画像の作成に失敗しました。"
@@ -786,6 +787,17 @@ internal object LocaleStringsJa : LocaleStrings() {
     override val boopEmojiLaugh = "笑う"
     override val boopEmojiLike = "いいね"
     override val boopEmojiThink = "考える"
+    override val boopTabDefault = "デフォルト"
+
+    override val boopTabInventory = "インベントリ"
+
+    override val boopTabCustom = "カスタム"
+
+    override val boopInventoryEmpty = "インベントリに絵文字がありません"
+
+    override val boopCustomEmpty = "カスタム絵文字がまだありません"
+    override val boopCatalogLoadFailed = "絵文字を読み込めませんでした。もう一度お試しください。"
+
     override val boopEmojiSurprise = "びっくり"
     override val boopEmojiAngry = "怒る"
     override val profileInviteToMyInstance = "自分のインスタンスに招待"
@@ -1033,7 +1045,7 @@ internal object LocaleStringsJa : LocaleStrings() {
     override val avatarEditAuthorTags = "作者タグ"
     override val avatarEditAuthorTagsHint = "カンマまたは改行で区切ってください。author_tag_ は自動で追加されます"
     override val avatarEditCover = "カバー画像"
-    override val avatarEditCoverHint = "JPEG、PNG、WebP（最大 10 MiB）、1920×1080 で出力"
+    override val avatarEditCoverHint = "JPEG、PNG、HEIC/HEIF（最大 10 MiB）、1920×1080 で出力"
     override val avatarEditChooseCover = "カバー画像を選択"
     override val avatarEditSaveMetadata = "アバター情報を保存"
     override val avatarEditUploadCover = "カバーを更新"
@@ -1063,7 +1075,6 @@ internal object LocaleStringsJa : LocaleStrings() {
     override val avatarEditPublicationFailed = "アバターの公開範囲を更新できませんでした。しばらくしてから再試行してください"
     override val avatarEditCoverUploadFailed = "カバー画像をアップロードできませんでした"
     override val avatarEditCoverAssignmentFailed = "画像はアップロードされましたが、VRChat でカバーに設定できませんでした。カバーの更新を再試行してください"
-    override val avatarEditUnsupportedFormat = "画像形式が未対応か、拡張子と内容が一致しません。有効な JPEG、PNG、WebP を選択してください"
     override val avatarEditFileTooLarge = "選択したカバー画像は 10 MiB を超えています"
     override val avatarEditReadFailed = "選択したカバー画像を読み込めませんでした"
     override val avatarGalleryHint = "このアバターのギャラリーに画像をアップロードします。JPEG、PNG、WebP、HEIC（最大 50 MiB）に対応"
@@ -1200,4 +1211,44 @@ internal object LocaleStringsJa : LocaleStrings() {
         "%removed% 人分を消去しました。%failed% 人分は消去できませんでした。"
     override val playerModerationCleanupFailure =
         "選択した記録がすべて消去されたことを確認できません。更新して現在の状態を確認してください。"
+    override val emojiSpriteAnimatedToggle = "アニメーションスプライトシート"
+
+    override val emojiSpriteAnimatedHint = "1024×1024 のグリッド画像を VRChat のアニメーション絵文字としてアップロードします"
+
+    override val emojiSpritePreviewAnimated = "アニメーション"
+
+    override val emojiSpritePreviewSheet = "スプライト"
+
+    override val emojiSpriteFrames = "フレーム数"
+
+    override val emojiSpriteFps = "FPS"
+
+    override val emojiSpriteGridSummary = "%grid%×%grid% グリッド（1コマ %px%px）"
+
+    override val emojiSpriteLoopStyle = "ループ方式"
+
+    override val emojiSpriteLoopLinear = "通常ループ"
+
+    override val emojiSpriteLoopPingPong = "ピンポン"
+
+    override val emojiSpriteAnimationStyle = "エフェクト"
+
+    override val emojiSpriteAnimationStyleTitle = "絵文字エフェクトを選択"
+
+    override val emojiSpriteNonSquareWarning = "画像が正方形ではありません（%w%×%h%）。アップロード時に 1024×1024 に調整されます。"
+
+    override val emojiSpritePlay = "アニメーションを再生"
+
+    override val emojiSpritePause = "アニメーションを一時停止"
+
+    override val emojiSpriteShowSheet = "スプライトシートを表示"
+
+    override val emojiSpriteShowAnimation = "アニメーションを表示"
+
+    override val emojiSpriteBadge = "アニメ"
+
+    override val emojiSpriteDecrease = "減らす"
+
+    override val emojiSpriteIncrease = "増やす"
+
 }

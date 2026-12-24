@@ -255,6 +255,8 @@ sealed class LocaleStrings {
     open val notificationMarkRead: String = "Mark as read"
     open val notificationDelete: String = "Delete notification"
     open val notificationReplyBoop: String = "Reply to Boop"
+    open val notificationBoopImage: String = "Boop image"
+
     open val notificationReply: String = "Reply"
     open val notificationDecline: String = "Decline"
     open val notificationUnsubscribe: String = "Unsubscribe"
@@ -618,7 +620,7 @@ sealed class LocaleStrings {
     open val worldImageEditPreview: String = "Preview image"
     open val worldImageEditThumbnail: String = "Cover thumbnail"
     open val worldImageEditHint: String =
-        "Choose a JPEG, PNG, or WebP up to 10 MiB. The editor exports a 1920 x 1080 image; VRChat generates the cover thumbnail."
+        "Choose a JPEG, PNG, or HEIC/HEIF image up to 10 MiB. The editor exports a 1920 x 1080 image; VRChat generates the cover thumbnail."
     open val worldImageEditChoose: String = "Choose image"
     open val worldImageEditUpload: String = "Update world image"
     open val worldImageEditUploading: String = "Uploading world image..."
@@ -630,8 +632,6 @@ sealed class LocaleStrings {
         "The image was updated, but the latest world details could not be loaded. Refresh the world to verify it."
     open val worldImageEditSessionChanged: String =
         "Your account session changed. Reopen image management and try again."
-    open val worldImageEditUnsupportedFormat: String =
-        "The image format is unsupported or does not match its extension. Choose a valid JPEG, PNG, or WebP file."
     open val worldImageEditFileTooLarge: String = "The selected image is larger than 10 MiB"
     open val worldImageEditReadFailed: String = "The selected world image could not be read"
     open val unknown: String = "Unknown"
@@ -701,6 +701,8 @@ sealed class LocaleStrings {
         "The edited image is too large to prepare safely. Try a smaller source image."
     open val printEditorDesktopRegionDecodeUnavailable: String =
         "This image is too large for safe HEIC/HEIF processing on Desktop. Use JPEG or PNG."
+    open val printEditorWindowsHeifCodecUnavailable: String =
+        "To open this HEIC/HEIF image on Windows, install the HEIF Image Extensions and HEVC Video Extensions, or use JPEG or PNG."
     open val printEditorReadFailed: String = "Failed to read the image: %s"
     open val printEditorDecodeFailed: String = "The image could not be decoded."
     open val printEditorRenderFailed: String = "The image could not be prepared for upload."
@@ -814,6 +816,17 @@ sealed class LocaleStrings {
     open val boopEmojiLaugh: String = "Laugh"
     open val boopEmojiLike: String = "Like"
     open val boopEmojiThink: String = "Think"
+    open val boopTabDefault: String = "Default"
+
+    open val boopTabInventory: String = "Inventory"
+
+    open val boopTabCustom: String = "Custom"
+
+    open val boopInventoryEmpty: String = "No emoji items in your inventory"
+
+    open val boopCustomEmpty: String = "No custom emoji images yet"
+    open val boopCatalogLoadFailed: String = "Couldn't load emojis. Try again."
+
     open val boopEmojiSurprise: String = "Surprise"
     open val boopEmojiAngry: String = "Angry"
     open val profileInviteToMyInstance: String = "Invite to My Instance"
@@ -1063,7 +1076,7 @@ sealed class LocaleStrings {
         "Separate tags with commas or new lines. The author_tag_ prefix is added automatically."
     open val avatarEditCover: String = "Cover image"
     open val avatarEditCoverHint: String =
-        "JPEG, PNG, or WebP, up to 10 MiB; exported at 1920 x 1080"
+        "JPEG, PNG, or HEIC/HEIF, up to 10 MiB; exported at 1920 x 1080"
     open val avatarEditChooseCover: String = "Choose cover image"
     open val avatarEditSaveMetadata: String = "Save avatar details"
     open val avatarEditUploadCover: String = "Update cover"
@@ -1100,8 +1113,6 @@ sealed class LocaleStrings {
     open val avatarEditCoverUploadFailed: String = "Failed to upload the cover image."
     open val avatarEditCoverAssignmentFailed: String =
         "The image was uploaded, but VRChat did not apply it to the avatar. Retry the cover update."
-    open val avatarEditUnsupportedFormat: String =
-        "Unsupported or mismatched image format. Choose a valid JPEG, PNG, or WebP file."
     open val avatarEditFileTooLarge: String = "The selected cover exceeds 10 MiB."
     open val avatarEditReadFailed: String = "Failed to read the selected cover image."
     open val avatarGalleryHint: String =
@@ -1246,6 +1257,27 @@ sealed class LocaleStrings {
         "Cleared %removed% targets; %failed% could not be cleared."
     open val playerModerationCleanupFailure: String =
         "Could not confirm that all selected records were cleared. Refresh to check the current state."
+    open val emojiSpriteAnimatedToggle: String = "Animated sprite sheet"
+    open val emojiSpriteAnimatedHint: String = "Splits a 1024×1024 grid into an animated VRChat emoji"
+    open val emojiSpritePreviewAnimated: String = "Animation"
+    open val emojiSpritePreviewSheet: String = "Sprite grid"
+    open val emojiSpriteFrames: String = "Frames"
+    open val emojiSpriteFps: String = "FPS"
+    open val emojiSpriteGridSummary: String = "%grid%×%grid% grid (%px%px/frame)"
+    open val emojiSpriteLoopStyle: String = "Loop style"
+    open val emojiSpriteLoopLinear: String = "Linear"
+    open val emojiSpriteLoopPingPong: String = "Ping-pong"
+    open val emojiSpriteAnimationStyle: String = "Effect"
+    open val emojiSpriteAnimationStyleTitle: String = "Choose emoji effect"
+    open val emojiSpriteNonSquareWarning: String =
+        "Image is not square (%w%×%h%); it will be fitted into 1024×1024 on upload."
+    open val emojiSpritePlay: String = "Play animation"
+    open val emojiSpritePause: String = "Pause animation"
+    open val emojiSpriteShowSheet: String = "Show sprite sheet"
+    open val emojiSpriteShowAnimation: String = "Show animated emoji"
+    open val emojiSpriteBadge: String = "Animated"
+    open val emojiSpriteDecrease: String = "Decrease"
+    open val emojiSpriteIncrease: String = "Increase"
 }
 
 val strings: LocaleStrings
@@ -1258,4 +1290,4 @@ val strings: LocaleStrings
             LanguageTag.ZH_HANT -> LocaleStringsZhHant
             else -> LocaleStringsEn
         }
-    }
+}

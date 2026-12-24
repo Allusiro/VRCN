@@ -36,6 +36,7 @@ import com.vrcn.app.getAppPlatform
 import com.vrcn.app.network.api.inventory.InventoryItemType
 import com.vrcn.app.network.api.inventory.InventorySortOrder
 import com.vrcn.app.network.api.inventory.data.InventoryItemData
+import com.vrcn.app.network.api.notification.data.toBoopImageReference
 import com.vrcn.app.presentation.compoments.AImage
 import com.vrcn.app.presentation.compoments.ATooltipBox
 import com.vrcn.app.presentation.designsystem.AppActivityIndicator
@@ -431,6 +432,14 @@ private fun InventoryList(
 
 @Composable
 private fun InventoryItemCard(item: InventoryItemData) {
+    val resolvedBoopImage = remember(item) { item.toBoopImageReference() }
+    val spriteSpec = resolvedBoopImage?.spriteSpec
+    val spriteGridSize = resolvedBoopImage?.spriteGridSize ?: 1
+    val imageUrl = if (spriteSpec != null || spriteGridSize > 1) {
+        resolvedBoopImage?.thumbnailUrl ?: item.displayImageUrl
+    } else {
+        item.displayImageUrl
+    }
     AppCard(
         modifier = Modifier.fillMaxWidth(),
         shape = AppShapes.m,
@@ -442,16 +451,21 @@ private fun InventoryItemCard(item: InventoryItemData) {
             verticalAlignment = Alignment.Top,
         ) {
             AImage(
-                imageData = item.displayImageUrl,
+                imageData = imageUrl,
                 contentDescription = item.name?.takeIf(String::isNotBlank)
                     ?: strings.inventoryUnknownName,
-                contentScale = ContentScale.Crop,
+                contentScale = if (spriteSpec != null || spriteGridSize > 1) ContentScale.Fit else ContentScale.Crop,
+                spriteGridSize = spriteGridSize,
+                spriteSpec = spriteSpec,
                 modifier = Modifier.size(72.dp).clip(AppShapes.s),
             )
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(3.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                ) {
                 AppText(
                     text = item.name?.takeIf(String::isNotBlank) ?: strings.inventoryUnknownName,
                     style = AppTheme.type.subheadlineEmphasized,
@@ -496,6 +510,7 @@ private fun InventoryItemCard(item: InventoryItemData) {
                         style = AppTheme.type.caption2Emphasized,
                         color = AppTheme.colors.secondaryTint,
                     )
+                }
                 }
             }
         }

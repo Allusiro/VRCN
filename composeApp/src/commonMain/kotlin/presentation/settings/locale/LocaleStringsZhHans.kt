@@ -240,6 +240,8 @@ internal object LocaleStringsZhHans : LocaleStrings() {
     override val notificationMarkRead = "标为已读"
     override val notificationDelete = "删除通知"
     override val notificationReplyBoop = "回复戳一戳"
+    override val notificationBoopImage = "戳一戳图片"
+
     override val notificationReply = "回复"
     override val notificationDecline = "拒绝"
     override val notificationUnsubscribe = "取消订阅"
@@ -583,8 +585,7 @@ internal object LocaleStringsZhHans : LocaleStrings() {
     override val worldImageEditTitle = "管理世界图片"
     override val worldImageEditPreview = "预览图"
     override val worldImageEditThumbnail = "封面缩略图"
-    override val worldImageEditHint =
-        "请选择不超过 10 MiB 的 JPEG、PNG 或 WebP 图片。编辑器将输出 1920 x 1080 图片，封面缩略图由 VRChat 生成。"
+    override val worldImageEditHint = "请选择不超过 10 MiB 的 JPEG、PNG 或 HEIC/HEIF 图片。编辑器将输出 1920 x 1080 图片，封面缩略图由 VRChat 生成。"
     override val worldImageEditChoose = "选择图片"
     override val worldImageEditUpload = "更新世界图片"
     override val worldImageEditUploading = "正在上传世界图片..."
@@ -595,8 +596,6 @@ internal object LocaleStringsZhHans : LocaleStrings() {
     override val worldImageEditRefreshFailed =
         "图片已更新，但无法获取最新世界详情，请刷新世界以确认结果。"
     override val worldImageEditSessionChanged = "账号会话已改变，请重新打开图片管理后再试。"
-    override val worldImageEditUnsupportedFormat =
-        "图片格式不受支持或扩展名与内容不符，请选择有效的 JPEG、PNG 或 WebP 文件。"
     override val worldImageEditFileTooLarge = "所选图片超过 10 MiB"
     override val worldImageEditReadFailed = "无法读取所选世界图片"
     override val unknown = "未知"
@@ -661,6 +660,8 @@ internal object LocaleStringsZhHans : LocaleStrings() {
     override val printEditorImageTooLarge = "所选图片超过 1 亿像素。"
     override val printEditorOutputTooLarge = "编辑后的图片过大，无法安全处理。请改用尺寸更小的原图。"
     override val printEditorDesktopRegionDecodeUnavailable = "该图片过大，桌面端无法安全处理此 HEIC/HEIF 图片。请使用 JPEG 或 PNG。"
+    override val printEditorWindowsHeifCodecUnavailable =
+        "要在 Windows 上打开此 HEIC/HEIF 图片，请安装 HEIF 图像扩展和 HEVC 视频扩展，或改用 JPEG 或 PNG。"
     override val printEditorReadFailed = "读取图片失败: %s"
     override val printEditorDecodeFailed = "无法解码该图片。"
     override val printEditorRenderFailed = "无法生成用于上传的图片。"
@@ -774,6 +775,17 @@ internal object LocaleStringsZhHans : LocaleStrings() {
     override val boopEmojiLaugh = "大笑"
     override val boopEmojiLike = "点赞"
     override val boopEmojiThink = "思考"
+    override val boopTabDefault = "默认"
+
+    override val boopTabInventory = "库存"
+
+    override val boopTabCustom = "自定义"
+
+    override val boopInventoryEmpty = "库存里还没有可用的表情图片"
+
+    override val boopCustomEmpty = "还没有上传自定义表情图片"
+    override val boopCatalogLoadFailed = "表情加载失败，请重试。"
+
     override val boopEmojiSurprise = "惊讶"
     override val boopEmojiAngry = "生气"
     override val profileInviteToMyInstance = "邀请来我的房间"
@@ -1013,7 +1025,7 @@ internal object LocaleStringsZhHans : LocaleStrings() {
     override val avatarEditAuthorTags = "作者标签"
     override val avatarEditAuthorTagsHint = "使用逗号或换行分隔，author_tag_ 前缀会自动添加"
     override val avatarEditCover = "封面图片"
-    override val avatarEditCoverHint = "支持 JPEG、PNG 或 WebP，最大 10 MiB，编辑后输出 1920×1080"
+    override val avatarEditCoverHint = "支持 JPEG、PNG 或 HEIC/HEIF，最大 10 MiB，编辑后输出 1920×1080"
     override val avatarEditChooseCover = "选择封面图片"
     override val avatarEditSaveMetadata = "保存模型资料"
     override val avatarEditUploadCover = "更新封面"
@@ -1042,7 +1054,6 @@ internal object LocaleStringsZhHans : LocaleStrings() {
     override val avatarEditPublicationFailed = "发布状态更新失败，请稍后重试"
     override val avatarEditCoverUploadFailed = "封面图片上传失败"
     override val avatarEditCoverAssignmentFailed = "图片已上传，但 VRChat 未能将其设为模型封面，请重试更新封面"
-    override val avatarEditUnsupportedFormat = "图片格式不受支持或扩展名与内容不符，请选择有效的 JPEG、PNG 或 WebP 文件"
     override val avatarEditFileTooLarge = "所选封面超过 10 MiB"
     override val avatarEditReadFailed = "无法读取所选封面图片"
     override val avatarGalleryHint = "向此模型的 Gallery 上传图片，支持 JPEG、PNG、WebP 或 HEIC，最大 50 MiB"
@@ -1171,4 +1182,44 @@ internal object LocaleStringsZhHans : LocaleStrings() {
     override val playerModerationCleanupNoRecords = "此类型已无记录。"
     override val playerModerationCleanupPartialFailure = "已清除 %removed% 个目标，另有 %failed% 个目标清除失败。"
     override val playerModerationCleanupFailure = "无法确认所选记录已全部清除，请刷新查看当前状态。"
+    override val emojiSpriteAnimatedToggle = "动态精灵图"
+
+    override val emojiSpriteAnimatedHint = "将 1024×1024 网格精灵图作为 VRChat 动态表情上传"
+
+    override val emojiSpritePreviewAnimated = "动态预览"
+
+    override val emojiSpritePreviewSheet = "精灵网格"
+
+    override val emojiSpriteFrames = "帧数"
+
+    override val emojiSpriteFps = "帧率 (FPS)"
+
+    override val emojiSpriteGridSummary = "%grid%×%grid% 网格（每帧 %px%px）"
+
+    override val emojiSpriteLoopStyle = "循环方式"
+
+    override val emojiSpriteLoopLinear = "顺序循环"
+
+    override val emojiSpriteLoopPingPong = "往返循环"
+
+    override val emojiSpriteAnimationStyle = "入场效果"
+
+    override val emojiSpriteAnimationStyleTitle = "选择表情效果"
+
+    override val emojiSpriteNonSquareWarning = "原图不是正方形（%w%×%h%），上传时会自动适配为 1024×1024。"
+
+    override val emojiSpritePlay = "播放动画"
+
+    override val emojiSpritePause = "暂停动画"
+
+    override val emojiSpriteShowSheet = "查看原精灵图"
+
+    override val emojiSpriteShowAnimation = "查看动态效果"
+
+    override val emojiSpriteBadge = "动态"
+
+    override val emojiSpriteDecrease = "减少"
+
+    override val emojiSpriteIncrease = "增加"
+
 }

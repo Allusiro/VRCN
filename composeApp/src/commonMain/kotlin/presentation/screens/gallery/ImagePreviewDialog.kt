@@ -26,14 +26,18 @@ import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
-import coil3.compose.SubcomposeAsyncImage
 import coil3.compose.rememberAsyncImagePainter
 import coil3.request.ImageRequest
+import coil3.size.Precision
+import coil3.size.Size as CoilSize
 import com.vrcn.app.core.extensions.saveImageToGallery
 import com.vrcn.app.core.extensions.shareImage
 import com.vrcn.app.core.shared.SharedFlowCentre
 import com.vrcn.app.getAppPlatform
 import com.vrcn.app.network.api.files.FileApi
+import com.vrcn.app.network.api.files.data.EmojiAnimationStyle
+import com.vrcn.app.network.api.files.data.EmojiLoopStyle
+import com.vrcn.app.network.api.files.data.EmojiSpriteSpec
 import com.vrcn.app.presentation.animations.DefaultBoundsTransform
 import com.vrcn.app.presentation.compoments.*
 import com.vrcn.app.presentation.designsystem.*
@@ -58,13 +62,17 @@ class ImagePreviewDialog(
     private val fileExtension: String,
     private val directImageUrl: String? = null,
     private val fileVersion: Int? = null,
+    private val isPrintLayout: Boolean = directImageUrl != null,
+    private val spriteGridSize: Int = 1,
+    private val spriteSpec: EmojiSpriteSpec? = null,
+    private val animationStyle: String? = null,
 ) : SharedDialog {
 
     override val transitionDurationMillis: Int =
-        if (directImageUrl != null) PrintTotalTransitionDurationMillis else 0
+        if (isPrintLayout) PrintTotalTransitionDurationMillis else 0
 
     override val sharedTransitionKey: String?
-        get() = if (directImageUrl != null) fileId else null
+        get() = if (isPrintLayout) fileId else null
 
     @Composable
     override fun Content(animatedVisibilityScope: AnimatedVisibilityScope) {
@@ -74,8 +82,22 @@ class ImagePreviewDialog(
         // 添加保存状态跟踪
         var isSaving by remember { mutableStateOf(false) }
         var isSharing by remember { mutableStateOf(false) }
+        var isPlaying by remember(fileId, spriteSpec) { mutableStateOf(true) }
+        var showRawSpriteSheet by remember(fileId, spriteSpec) { mutableStateOf(false) }
         val authService = koinInject<AuthService>()
         val strings = strings
+        val exportFileName = remember(fileName, fileExtension, animationStyle, spriteSpec) {
+            if (spriteSpec != null) {
+                EmojiSpriteSpec.formatExportFileName(
+                    baseName = fileName,
+                    extension = fileExtension,
+                    animationStyle = animationStyle,
+                    spriteSpec = spriteSpec,
+                )
+            } else {
+                "${fileName}${fileExtension}"
+            }
+        }
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -105,8 +127,81 @@ class ImagePreviewDialog(
                         // 移除对话框
                         setDialogContent(null)
                     },
-                    printLayoutEnabled = directImageUrl != null,
+                    printLayoutEnabled = isPrintLayout,
+                    spriteGridSize = spriteGridSize,
+                    spriteSpec = spriteSpec,
+                    animateSprite = isPlaying,
+                    showRawSpriteSheet = showRawSpriteSheet,
                 )
+            }
+
+            if (spriteSpec != null) {
+                val loopLabel = when (spriteSpec.loopStyle) {
+                    EmojiLoopStyle.Linear -> strings.emojiSpriteLoopLinear
+                    EmojiLoopStyle.PingPong -> strings.emojiSpriteLoopPingPong
+                }
+                val styleLabel = EmojiAnimationStyle.fromApiValue(animationStyle)
+                    ?.takeIf { it != EmojiAnimationStyle.Stop }
+                    ?.displayName
+                val metaSummary = buildString {
+                    append("${spriteSpec.frames}f · ${spriteSpec.fps}fps · $loopLabel")
+                    if (styleLabel != null) {
+                        append(" · $styleLabel")
+                    }
+                }
+                AppSurface(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(
+                            start = 16.dp,
+                            end = 88.dp,
+                            bottom = 16.dp + getInsetPadding(WindowInsets::getBottom),
+                        ),
+                    shape = AppShapes.capsule,
+                    color = Color.Black.copy(alpha = 0.68f),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        if (!showRawSpriteSheet) {
+                            AppIconButton(
+                                onClick = { isPlaying = !isPlaying },
+                                size = 34.dp,
+                            ) {
+                                AppIcon(
+                                    imageVector = if (isPlaying) AppIcons.Pause else AppIcons.Play,
+                                    contentDescription = if (isPlaying) strings.emojiSpritePause else strings.emojiSpritePlay,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            }
+                        }
+                        AppIconButton(
+                            onClick = { showRawSpriteSheet = !showRawSpriteSheet },
+                            size = 34.dp,
+                        ) {
+                            AppIcon(
+                                imageVector = if (showRawSpriteSheet) AppIcons.Play else AppIcons.GridView,
+                                contentDescription = if (showRawSpriteSheet) {
+                                    strings.emojiSpriteShowAnimation
+                                } else {
+                                    strings.emojiSpriteShowSheet
+                                },
+                                tint = Color.White,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
+                        AppText(
+                            text = metaSummary,
+                            color = Color.White.copy(alpha = 0.92f),
+                            style = AppTheme.type.caption1Emphasized,
+                            maxLines = 2,
+                            modifier = Modifier.padding(horizontal = 6.dp),
+                        )
+                    }
+                }
             }
 
             Column(
@@ -120,7 +215,7 @@ class ImagePreviewDialog(
                         if (isSharing) return@AppFloatingActionButton
                         isSharing = true
                         coroutineScope.launch(Dispatchers.IO) {
-                            runCatching { platform.shareImage(imageUrl, "${fileName}${fileExtension}") }
+                            runCatching { platform.shareImage(imageUrl, exportFileName) }
                                 .onSuccess { shared ->
                                     if (!shared) {
                                         SharedFlowCentre.toastText.emit(ToastText.Error(strings.imageShareFailed))
@@ -153,7 +248,7 @@ class ImagePreviewDialog(
                             authService.reTryAuthCatching {
                                 platform.saveImageToGallery(
                                     imageUrl = imageUrl,
-                                    fileName = "${fileName}${fileExtension}"
+                                    fileName = exportFileName,
                                 )
                             }.onFailure {
                                 SharedFlowCentre.toastText.emit(
@@ -222,6 +317,10 @@ fun BoxScope.ZoomableImage(
     animatedVisibilityScope: AnimatedVisibilityScope,
     onDismiss: () -> Unit,
     printLayoutEnabled: Boolean = false,
+    spriteGridSize: Int = 1,
+    spriteSpec: EmojiSpriteSpec? = null,
+    animateSprite: Boolean = true,
+    showRawSpriteSheet: Boolean = false,
 ) {
     var targetScale by remember { mutableStateOf(1f) }
     var targetOffset by remember { mutableStateOf(Offset.Zero) }
@@ -409,6 +508,10 @@ fun BoxScope.ZoomableImage(
             PreviewImage(
                 imageUrl = imageUrl,
                 contentDescription = contentDescription,
+                spriteGridSize = spriteGridSize,
+                spriteSpec = spriteSpec,
+                animateSprite = animateSprite,
+                showRawSpriteSheet = showRawSpriteSheet,
                 modifier = gestureModifier.sharedBoundsBy(
                     id,
                     sharedTransitionScope = LocalSharedTransitionDialogScope.current,
@@ -521,29 +624,48 @@ private fun PrintPreviewCanvasImage(
 private fun PreviewImage(
     imageUrl: String,
     contentDescription: String?,
+    spriteGridSize: Int = 1,
+    spriteSpec: EmojiSpriteSpec? = null,
+    animateSprite: Boolean = true,
+    showRawSpriteSheet: Boolean = false,
     modifier: Modifier,
 ) {
     val imageLoader = koinInject<ImageLoader>()
     val platformContext = koinInject<PlatformContext>()
-    val request = remember(imageUrl, platformContext) {
+    val isSprite = spriteSpec != null || spriteGridSize > 1
+    val request = remember(imageUrl, platformContext, isSprite) {
         ImageRequest.Builder(platformContext)
             .data(imageUrl)
-            .size(2_048, 2_048)
+            .apply {
+                if (isSprite) {
+                    size(CoilSize.ORIGINAL)
+                    precision(Precision.EXACT)
+                } else {
+                    size(2_048, 2_048)
+                }
+            }
             .build()
     }
-    SubcomposeAsyncImage(
+    val asyncPainter = rememberAsyncImagePainter(
         model = request,
-        contentDescription = contentDescription,
         imageLoader = imageLoader,
-        modifier = modifier,
-        alignment = Alignment.Center,
         contentScale = ContentScale.Fit,
-        loading = {
+    )
+    val painterState by asyncPainter.state.collectAsState()
+    val frameIndexState = rememberSpriteFrameIndex(
+        spec = spriteSpec,
+        playing = animateSprite && !showRawSpriteSheet,
+        ignoreReduceMotion = true,
+    )
+    when (val current = painterState) {
+        AsyncImagePainter.State.Empty,
+        is AsyncImagePainter.State.Loading -> {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 AppActivityIndicator()
             }
-        },
-        error = {
+        }
+
+        is AsyncImagePainter.State.Error -> {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 AppText(
                     text = strings.imageLoadFailed,
@@ -552,7 +674,35 @@ private fun PreviewImage(
                 )
             }
         }
-    )
+
+        is AsyncImagePainter.State.Success -> {
+            val activePainter = remember(
+                current.painter,
+                spriteSpec,
+                spriteGridSize,
+                showRawSpriteSheet,
+                frameIndexState,
+            ) {
+                when {
+                    showRawSpriteSheet -> current.painter
+                    spriteSpec != null -> AnimatedSpritePainter(
+                        delegate = current.painter,
+                        spec = spriteSpec,
+                        frameIndex = { frameIndexState.value },
+                    )
+                    spriteGridSize > 1 -> FirstFrameSpritePainter(current.painter, spriteGridSize)
+                    else -> current.painter
+                }
+            }
+            Image(
+                painter = activePainter,
+                contentDescription = contentDescription,
+                modifier = modifier,
+                alignment = Alignment.Center,
+                contentScale = ContentScale.Fit,
+            )
+        }
+    }
 }
 
 internal val PrintSharedPhotoRequestSize = IntSize(1_024, 720)
