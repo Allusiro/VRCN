@@ -25,5 +25,7 @@ val LocalAppWindowWidthClass: ProvidableCompositionLocal<AppWindowWidthClass> =
  * 页面实际可用的内容区尺寸。Desktop 上自绘标题栏占据窗口顶部，
  * 因此它小于窗口尺寸；需要按"整页多大"计算版式的地方必须用它而不是窗口尺寸。
  */
+internal val LocalWindowControlsTopInset = staticCompositionLocalOf { 0.dp }
+
 val LocalAppContentSize: ProvidableCompositionLocal<DpSize> =
     staticCompositionLocalOf { DpSize.Zero }

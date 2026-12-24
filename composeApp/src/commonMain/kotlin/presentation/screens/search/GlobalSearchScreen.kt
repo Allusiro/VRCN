@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.vrcn.app.presentation.adaptive.LocalWindowControlsTopInset
 import com.vrcn.app.presentation.designsystem.AppIcon
 import com.vrcn.app.presentation.designsystem.AppIconButton
 import com.vrcn.app.presentation.designsystem.AppNavBar
@@ -12,26 +13,32 @@ import com.vrcn.app.presentation.designsystem.AppScaffold
 import com.vrcn.app.presentation.designsystem.AppText
 import com.vrcn.app.presentation.designsystem.AppTheme
 import com.vrcn.app.presentation.extensions.currentNavigator
-import com.vrcn.app.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.navigation.AppListRoute
+import com.vrcn.app.presentation.navigation.LocalAppListDetailPane
 import com.vrcn.app.presentation.screens.home.pager.PublicSearchContent
 import com.vrcn.app.presentation.settings.locale.strings
 import com.vrcn.app.presentation.supports.AppIcons
 import kotlinx.serialization.Serializable
 
 @Serializable
-object GlobalSearchScreen : AppRoute {
-        @Composable
+object GlobalSearchScreen : AppListRoute {
+    @Composable
     override fun Content() {
         val navigator = currentNavigator
         AppScaffold(
             containerColor = AppTheme.colors.systemBackground,
             topBar = {
                 AppNavBar(
+                    modifier = Modifier.padding(top = LocalWindowControlsTopInset.current),
                     edgeColor = AppTheme.colors.systemBackground,
                     title = { AppText(strings.fiendListPagerSearch) },
                     navigationIcon = {
                         AppIconButton(onClick = navigator::pop) {
-                            AppIcon(AppIcons.ArrowBackIosNew, strings.back)
+                            if (LocalAppListDetailPane.current) {
+                                AppIcon(AppIcons.Close, strings.close)
+                            } else {
+                                AppIcon(AppIcons.ArrowBackIosNew, strings.back)
+                            }
                         }
                     },
                 )

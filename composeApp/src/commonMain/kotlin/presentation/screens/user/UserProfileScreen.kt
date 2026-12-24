@@ -40,7 +40,6 @@ import com.vrcn.app.presentation.compoments.ToastText
 import com.vrcn.app.presentation.extensions.currentNavigator
 import com.vrcn.app.presentation.extensions.enableIf
 import com.vrcn.app.presentation.extensions.openUrl
-import com.vrcn.app.presentation.screens.auth.AuthAnimeScreen
 import com.vrcn.app.presentation.screens.gallery.GalleryScreen
 import com.vrcn.app.presentation.screens.gallery.GalleryPickerScreen
 import com.vrcn.app.presentation.screens.home.data.FriendLocation
@@ -129,12 +128,6 @@ data class UserProfileScreen(
             userProfileScreenModel.refreshUser(userProfileVO.id)
             userProfileScreenModel.refreshPlayerBlockStatus(localeStrings.profileBlockStatusLoadFailed)
             userProfileScreenModel.refreshPlayerInteractionStatus(interactionLoadFailedMessage)
-        }
-
-        LaunchedEffect(Unit) {
-            SharedFlowCentre.logout.collect {
-                currentNavigator replaceAll AuthAnimeScreen(false)
-            }
         }
 
         val currentUser = userProfileScreenModel.userState

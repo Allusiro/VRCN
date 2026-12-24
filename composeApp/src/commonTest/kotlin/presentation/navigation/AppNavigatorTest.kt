@@ -2,12 +2,30 @@ package com.vrcn.app.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
+import com.vrcn.app.presentation.screens.home.HomeScreen
+import com.vrcn.app.presentation.screens.search.GlobalSearchScreen
+import com.vrcn.app.presentation.screens.world.WorldProfileScreen
+import com.vrcn.app.presentation.screens.world.data.WorldProfileVo
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class AppNavigatorTest {
+    @Test
+    fun worldDeletionClosesOnlyTheMatchingDetailWhileSearchStaysOpen() {
+        val previous = WorldProfileScreen(WorldProfileVo("wrld_previous"))
+        val world = WorldProfileScreen(WorldProfileVo("wrld_deleted"))
+        val navigator = AppNavigator(mutableStateListOf<AppRoute>(HomeScreen, previous, world))
+        val detail = navigator.forPane(world)
+        navigator.push(GlobalSearchScreen)
+
+        assertFalse(navigator.popIfCurrent(world))
+        assertTrue(detail.popIfCurrent(world))
+        assertEquals(listOf<AppRoute>(HomeScreen, previous, GlobalSearchScreen), navigator.items)
+        assertFalse(detail.popIfCurrent(world))
+    }
+
     @Test
     fun rootRouteCannotBePopped() {
         val root = TestRoute("root")

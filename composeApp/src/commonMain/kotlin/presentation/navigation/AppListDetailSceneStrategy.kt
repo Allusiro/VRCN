@@ -15,8 +15,15 @@
  */
 package com.vrcn.app.presentation.navigation
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
@@ -43,6 +50,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.dp
@@ -58,10 +66,15 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.vrcn.app.presentation.animations.defaultSpring
 import com.vrcn.app.presentation.adaptive.LocalAppContentSize
+import com.vrcn.app.presentation.adaptive.LocalWindowControlsTopInset
 
 private val PaneBoundsAnimationSpec = defaultSpring(
     visibilityThreshold = IntRect(1, 1, 1, 1),
 )
+
+internal const val SlideInListPaneKey = "VRCN:slide-in-list-pane"
+
+internal val LocalAppListDetailPane = staticCompositionLocalOf { false }
 
 internal val LocalPaneSharedTransitionsEnabled = staticCompositionLocalOf { true }
 
@@ -101,12 +114,13 @@ private fun currentAppPaneScaffoldDirective(): PaneScaffoldDirective {
         widthDp = contentSize.width.value,
         heightDp = contentSize.height.value,
     )
+    // The divider overlays the shared edge. Its drag target is sized separately.
     return calculatePaneScaffoldDirective(
         WindowAdaptiveInfo(
             windowSizeClass = windowSizeClass,
             windowPosture = windowPosture,
         )
-    )
+    ).copy(horizontalPartitionSpacerSize = 0.dp)
 }
 
 @ExperimentalMaterial3AdaptiveApi
@@ -143,8 +157,8 @@ internal class AppListDetailSceneStrategy<T : Any>(
                     ),
                 )
                 if (paneMetadata is ListPaneMetadata) {
-                    detailPlaceholder = paneMetadata.detailPlaceholder
-                    listPaneMinWidth = paneMetadata.minWidth
+                    if (detailPlaceholder == null) detailPlaceholder = paneMetadata.detailPlaceholder
+                    listPaneMinWidth = maxOf(listPaneMinWidth, paneMetadata.minWidth)
                 }
             }
             index--
@@ -346,7 +360,9 @@ private class AppListDetailScene<T : Any>(
             }
         }
 
-        ListDetailContent(scaffoldState)
+        CompositionLocalProvider(LocalAppListDetailPane provides true) {
+            ListDetailContent(scaffoldState)
+        }
     }
 
     @Suppress("ComposableLambdaParameterNaming")
@@ -369,7 +385,21 @@ private class AppListDetailScene<T : Any>(
                         CompositionLocalProvider(
                             LocalPaneSharedTransitionsEnabled provides false,
                         ) {
-                            entry.Content()
+                            AnimatedContent(
+                                targetState = entry,
+                                modifier = Modifier.fillMaxSize().clipToBounds(),
+                                contentKey = { it.contentKey },
+                                transitionSpec = {
+                                    if (targetState.metadata[SlideInListPaneKey] == true) {
+                                        slideInHorizontally(tween()) { width -> width } togetherWith
+                                            ExitTransition.KeepUntilTransitionsFinished
+                                    } else {
+                                        EnterTransition.None togetherWith ExitTransition.None
+                                    }
+                                },
+                            ) { page ->
+                                page.Content()
+                            }
                         }
                     }
                 }
@@ -380,6 +410,7 @@ private class AppListDetailScene<T : Any>(
                 ) {
                     CompositionLocalProvider(
                         LocalPaneSharedTransitionsEnabled provides false,
+                        LocalWindowControlsTopInset provides 0.dp,
                     ) {
                         if (lastDetail != null) {
                             lastDetail.Content()

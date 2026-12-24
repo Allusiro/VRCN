@@ -16,6 +16,7 @@ import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.navigation.BackNavigationBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
@@ -36,6 +37,7 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import com.vrcn.app.core.shared.SharedFlowCentre
 import com.vrcn.app.presentation.animations.DefaultBoundsTransform
 import com.vrcn.app.presentation.animations.DefaultScreenTransition
 import com.vrcn.app.presentation.animations.ParentClip
@@ -45,10 +47,18 @@ import com.vrcn.app.presentation.designsystem.AppTheme
 import com.vrcn.app.presentation.designsystem.AppVerticalDivider
 import com.vrcn.app.presentation.navigation.AppNavigator
 import com.vrcn.app.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.navigation.LocalAppListDetailPane
 import com.vrcn.app.presentation.navigation.LocalBackNavigationPolicy
+import com.vrcn.app.presentation.navigation.LocalNavigator
 import com.vrcn.app.presentation.navigation.LocalPaneSharedTransitionsEnabled
+import com.vrcn.app.presentation.navigation.SlideInListPaneKey
 import com.vrcn.app.presentation.navigation.adaptivePaneMetadata
+import com.vrcn.app.presentation.navigation.paneResizeCursor
 import com.vrcn.app.presentation.navigation.rememberAppListDetailSceneStrategy
+import com.vrcn.app.presentation.screens.auth.AccountLoginScreen
+import com.vrcn.app.presentation.screens.auth.AuthAnimeScreen
+import com.vrcn.app.presentation.screens.auth.AuthScreen
+import com.vrcn.app.presentation.screens.search.GlobalSearchScreen
 import com.vrcn.app.presentation.settings.locale.strings
 import com.vrcn.app.presentation.supports.AppIcons
 
@@ -85,6 +95,16 @@ fun SharedTransitionScreen(
     },
     content: @Composable (AppRoute) -> Unit = { it.Content() },
 ) {
+    // 两栏的页面都可能离开组合，退出事件由共用的导航宿主处理。
+    LaunchedEffect(navigator) {
+        SharedFlowCentre.logout.collect {
+            when (val current = navigator.lastItem) {
+                // 切换账号也会使旧会话失效，保留进行中的登录流程。
+                is AccountLoginScreen, AuthScreen -> if (navigator.canPop) navigator replaceAll current
+                else -> navigator replaceAll AuthAnimeScreen(false)
+            }
+        }
+    }
     val backNavigationPolicy = LocalBackNavigationPolicy.current
     val saveableStateDecorator = rememberSaveableStateHolderNavEntryDecorator<AppRoute>()
     val viewModelStoreDecorator = rememberViewModelStoreNavEntryDecorator<AppRoute>()
@@ -97,6 +117,7 @@ fun SharedTransitionScreen(
                 modifier = Modifier
                     .width(24.dp)
                     .fillMaxHeight()
+                    .paneResizeCursor()
                     .paneExpansionDraggable(
                         state = state,
                         minTouchTargetSize = 48.dp,
@@ -125,13 +146,18 @@ fun SharedTransitionScreen(
             entryProvider = { route ->
                 createAppNavEntry(
                     route = route,
-                    metadata = mapOf(AppRouteMetadataKey to route) +
+                    metadata = mapOf(AppRouteMetadataKey to route, SlideInListPaneKey to (route == GlobalSearchScreen)) +
                         route.adaptivePaneMetadata { EmptyDetailPane() },
                 ) { screen ->
                     val sharedTransitionScope = this@SharedTransitionLayout.takeIf {
                         LocalPaneSharedTransitionsEnabled.current
                     }
+                    val inPane = LocalAppListDetailPane.current
+                    val entryNavigator = remember(navigator, screen, inPane) {
+                        if (inPane) navigator.forPane(screen) else navigator
+                    }
                     CompositionLocalProvider(
+                        LocalNavigator provides entryNavigator,
                         LocalSharedTransitionScreenScope provides sharedTransitionScope,
                         LocalAnimatedVisibilityScope provides LocalNavAnimatedContentScope.current,
                     ) {

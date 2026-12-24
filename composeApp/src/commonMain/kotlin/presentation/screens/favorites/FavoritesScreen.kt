@@ -55,7 +55,7 @@ import com.vrcn.app.presentation.designsystem.AppText
 import com.vrcn.app.presentation.extensions.animateScrollToFirst
 import com.vrcn.app.presentation.extensions.currentNavigator
 import com.vrcn.app.presentation.favorites.label
-import com.vrcn.app.presentation.navigation.AppRoute
+import com.vrcn.app.presentation.navigation.AppListRoute
 import com.vrcn.app.presentation.navigation.HandleBackNavigation
 import com.vrcn.app.presentation.screens.avatar.AvatarProfileScreen
 import com.vrcn.app.presentation.screens.avatar.currentSessionDeletedAvatarIds
@@ -79,7 +79,7 @@ import kotlinx.serialization.Serializable
 import org.koin.compose.viewmodel.koinViewModel
 
 @Serializable
-object FavoritesScreen : AppRoute {
+object FavoritesScreen : AppListRoute {
         @Composable
     override fun Content() {
         val navigator = currentNavigator
@@ -220,7 +220,7 @@ internal fun FavoritesHubContent(
 
     clearState.group?.let { group ->
         FavoriteGroupClearDialog(
-            groupDisplayName = group.label(favoriteLocale),
+            groupDisplayName = group.displayName,
             itemCount = clearState.itemCount,
             isClearing = clearState.isClearing,
             hasFailure = clearState.failure != null,
@@ -347,7 +347,6 @@ private fun FavoriteWorldsContent(
                         onOptionsChanged = model::updateWorldGroupOptions,
                         getSelectedGroup = WorldGroupOptions::selectedGroup,
                         updateOptions = { _, group -> WorldGroupOptions(selectedGroup = group) },
-                        canEditGroup = model::canEditFavoriteGroup,
                         onClearGroup = model::openFavoriteGroupClearConfirmation,
                         canClearGroup = model::canClearFavoriteGroup,
                         clearingGroup = clearState.group.takeIf { clearState.isClearing },
