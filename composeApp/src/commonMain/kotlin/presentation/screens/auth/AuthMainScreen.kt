@@ -3,6 +3,8 @@ package com.vrcn.app.presentation.screens.auth
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.*
@@ -17,10 +19,14 @@ import org.koin.compose.viewmodel.koinViewModel
 import com.vrcn.app.presentation.animations.fadeSlideHorizontally
 import com.vrcn.app.presentation.compoments.ABottomSheet
 import com.vrcn.app.presentation.compoments.AuthFold
+import com.vrcn.app.presentation.compoments.authCardHeight
+import com.vrcn.app.presentation.compoments.authIconYOffset
 import com.vrcn.app.presentation.compoments.TextLabel
 import com.vrcn.app.presentation.compoments.UserStateIcon
 import com.vrcn.app.presentation.extensions.currentNavigator
+import com.vrcn.app.presentation.screens.auth.card.rememberAuthBrowser
 import com.vrcn.app.presentation.screens.auth.card.LoginCardInput
+import com.vrcn.app.presentation.screens.auth.card.QrLoginCardInput
 import com.vrcn.app.presentation.screens.auth.card.VerifyCardInput
 import com.vrcn.app.presentation.screens.auth.data.AuthCardPage
 import com.vrcn.app.presentation.screens.auth.data.AuthUIState
@@ -38,24 +44,34 @@ object AuthScreen : AppRoute {
     }
 }
 
-/** 独立登录入口不恢复上一个账号，确保添加账号和二次验证能延续同一次登录操作。 */
+/** 账号管理入口。没有指定已保存的账号时打开添加账号表单。 */
 @Serializable
 data class AccountLoginScreen(val userId: String? = null) : AppRoute {
     @Composable
     override fun Content() {
-        AuthContent(accountLogin = true, accountUserId = userId)
+        AuthContent(accountLogin = this)
     }
 }
 
 @Composable
-private fun AuthContent(accountLogin: Boolean = false, accountUserId: String? = null) {
+private fun AuthContent(accountLogin: AccountLoginScreen? = null) {
     val currentNavigator = currentNavigator
     val authScreenModel: AuthScreenModel = koinViewModel()
     var showAccountMenu by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        if (accountLogin) authScreenModel.beginAccountLogin(accountUserId) else authScreenModel.tryAuth()
+        when {
+            accountLogin == null -> authScreenModel.tryAuth()
+            accountLogin.userId != null -> authScreenModel.beginAccountLogin(accountLogin.userId)
+            else -> authScreenModel.beginAccountAddition { currentNavigator.lastItem === accountLogin }
+        }
     }
     val authUIState = authScreenModel.uiState
+    val localeStrings = strings
+    // 登录网页的弹窗挂在整个页面上，卡片切换（例如进入两步验证）时不会被提前收起
+    val authBrowser = rememberAuthBrowser(onReturn = authScreenModel::onBrowserReturned)
+    val browserUrl = authUIState.browserLogin?.browserUrl
+    LaunchedEffect(browserUrl) { if (browserUrl != null) authBrowser.open(browserUrl) else authBrowser.close() }
+    DisposableEffect(authBrowser) { onDispose { authBrowser.close() } }
     BoxWithConstraints(
         contentAlignment = Alignment.Center,
     ) {
@@ -64,8 +80,8 @@ private fun AuthContent(accountLogin: Boolean = false, accountUserId: String? = 
             clickIcon = if (authUIState.cardState == AuthCardPage.Login && !authUIState.btnIsLoading)
                 { { showAccountMenu = true }} else  null
             ,
-            iconYOffset = maxHeight.times(-0.2f),
-            cardHeightDp = maxHeight.times(0.42f),
+            iconYOffset = authIconYOffset(maxHeight),
+            cardHeightDp = authCardHeight(maxHeight),
         ) {
             AuthCard(
                 cardState = authUIState.cardState,
@@ -88,6 +104,8 @@ private fun AuthContent(accountLogin: Boolean = false, accountUserId: String? = 
                                 uiState = authUIState,
                                 onUsernameChange = authScreenModel::onUsernameChange,
                                 onPasswordChange = authScreenModel::onPasswordChange,
+                                onBrowserLogin = { authScreenModel.startBrowserLogin(it, localeStrings, authBrowser.returnUrl) },
+                                onQrLogin = { authScreenModel.startQrLogin(localeStrings) },
                                 onClick = authScreenModel::login
                             )
                         }
@@ -109,9 +127,26 @@ private fun AuthContent(accountLogin: Boolean = false, accountUserId: String? = 
                         }
                     }
 
+                    AuthCardPage.QrLogin -> {
+                        NavCard(strings.authQrLoginTitle, barContent = {
+                            ReturnIcon { authScreenModel.returnToLogin() }
+                        }) {
+                            QrLoginCardInput(
+                                state = authUIState.qrLogin,
+                                onRefresh = { authScreenModel.startQrLogin(localeStrings) },
+                            )
+                        }
+                    }
+
                     AuthCardPage.Authed -> {
                         LaunchedEffect(Unit) {
-                            currentNavigator replace AuthAnimeScreen(true)
+                            if (accountLogin != null && accountLogin.userId == null) {
+                                if (currentNavigator.lastItem === accountLogin) {
+                                    currentNavigator replaceAll AuthAnimeScreen(true)
+                                }
+                            } else {
+                                currentNavigator replace AuthAnimeScreen(true)
+                            }
                         }
                         Box(modifier = Modifier.fillMaxSize())
                     }
@@ -233,9 +268,8 @@ private fun AuthCard(
                     direction = -1
                 )
 
-                AuthCardPage.EmailCode, AuthCardPage.TFACode, AuthCardPage.TTFACode -> fadeSlideHorizontally(
-                    cardChangeDurationMillis
-                )
+                AuthCardPage.EmailCode, AuthCardPage.TFACode, AuthCardPage.TTFACode, AuthCardPage.QrLogin ->
+                    fadeSlideHorizontally(cardChangeDurationMillis)
 
                 AuthCardPage.Authed -> EnterTransition.None
                     .togetherWith(fadeOut(animationSpec))
@@ -272,11 +306,15 @@ private fun NavCard(
     },
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Box {
-        barContent()
+    // 内容按固定间距排列并整体垂直居中；卡片放不下时（矮屏幕、大字号）改为滚动，不会被截掉。
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.SpaceEvenly,
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .heightIn(min = maxHeight)
+                .padding(top = 24.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
         ) {
             AppText(
                 modifier = Modifier.fillMaxWidth(),
@@ -287,6 +325,8 @@ private fun NavCard(
             )
             content()
         }
+        // 返回按钮画在内容之上，保证滚动区域不会挡住点击
+        barContent()
     }
 
 }

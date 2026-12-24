@@ -18,6 +18,8 @@ import org.koin.compose.viewmodel.koinViewModel
 import com.vrcn.app.presentation.navigation.LocalNavigator
 import com.vrcn.app.presentation.navigation.currentOrThrow
 import com.vrcn.app.presentation.compoments.AuthFold
+import com.vrcn.app.presentation.compoments.authCardHeight
+import com.vrcn.app.presentation.compoments.authIconYOffset
 import com.vrcn.app.presentation.screens.home.HomeScreen
 import kotlinx.serialization.Serializable
 
@@ -41,7 +43,7 @@ data class AuthAnimeScreen(
             var isAuthedState by remember { mutableStateOf(isAuthed) }
             val cardUpAnimationSpec = tween<Dp>(1200)
             val cardHeightDp by animateDpAsState(
-                if (isAuthedState) maxHeight.times(0.42f) else maxHeight + 100.dp,
+                if (isAuthedState) authCardHeight(maxHeight) else maxHeight + 100.dp,
                 cardUpAnimationSpec,
                 label = "AuthCardHeightDp",
             )
@@ -58,7 +60,7 @@ data class AuthAnimeScreen(
             AuthFold(
                 authUIState = authScreenModel.uiState,
                 enabledIconAnime = true,
-                iconYOffset = maxHeight.times(-0.2f),
+                iconYOffset = authIconYOffset(maxHeight),
                 cardHeightDp = cardHeightDp,
                 shapeDp = shapeDp,
             ) {

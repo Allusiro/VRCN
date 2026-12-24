@@ -16,6 +16,7 @@ import com.vrcn.app.network.api.users.data.UserData
 import com.vrcn.app.network.supports.VRCApiException
 import com.vrcn.app.network.extensions.checkSuccess
 import com.vrcn.app.presentation.screens.avatar.NetworkAvatarSelector
+import com.vrcn.app.presentation.screens.auth.data.AuthCardPage
 import com.vrcn.app.service.data.AccountDto
 import com.vrcn.app.storage.AccountCacheManager
 import com.vrcn.app.storage.AccountDao
@@ -26,6 +27,7 @@ import com.vrcn.app.storage.meetup.MeetupCardAssetStore
 import com.vrcn.app.storage.meetup.MeetupCardConfigDao
 import com.vrcn.app.testing.MainDispatcherTest
 import io.ktor.client.HttpClient
+import com.vrcn.app.network.api.auth.data.DeviceCodeStatus
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandler
 import io.ktor.client.engine.mock.MockRequestHandleScope
@@ -34,6 +36,16 @@ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.cookies.HttpCookies
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.request.get
+import io.ktor.http.Url
+import io.ktor.network.selector.SelectorManager
+import io.ktor.network.sockets.aSocket
+import io.ktor.network.sockets.openReadChannel
+import io.ktor.network.sockets.openWriteChannel
+import io.ktor.utils.io.readRemaining
+import io.ktor.utils.io.writeStringUtf8
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import io.ktor.utils.io.core.readText
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
@@ -1296,22 +1308,230 @@ class AuthServiceTest : MainDispatcherTest() {
     }
 
     @Test
-    fun addingAccountClearsLiveSessionWithoutRevokingSavedCredentials() = runTest {
-        val account = cachedAccount()
-        val fixture = fixture { error("Adding an account must wait for entered credentials") }
+    fun leavingAddAccountDuringVerificationKeepsTheOriginalSessionAndCookies() = runTest {
+        val previous = cachedAccount()
+        val added = previous.copy(userId = "usr_other", username = "other-user")
+        val verificationStarted = CompletableDeferred<Unit>()
+        val continueVerification = CompletableDeferred<Unit>()
+        val fixture = fixture { request ->
+            val requestCookies = request.headers[HttpHeaders.Cookie].orEmpty()
+            when {
+                request.headers[HttpHeaders.Authorization] != null -> {
+                    assertFalse(requestCookies.contains("auth=cached-auth"))
+                    assertFalse(requestCookies.contains("twoFactorAuth=cached-2fa"))
+                    jsonResponse("""{"requiresTwoFactorAuth":["totp"]}""", "auth=pending-auth; Path=/")
+                }
+                request.method == HttpMethod.Post -> {
+                    assertTrue(requestCookies.contains("auth=pending-auth"))
+                    verificationStarted.complete(Unit)
+                    continueVerification.await()
+                    jsonResponse("""{"verified":true}""", "auth=added-auth; Path=/", "twoFactorAuth=added-2fa; Path=/")
+                }
+                requestCookies.contains("auth=added-auth") -> jsonResponse(currentUserJson(added))
+                else -> {
+                    assertTrue(requestCookies.contains("auth=cached-auth"))
+                    jsonResponse(currentUserJson(previous))
+                }
+            }
+        }
+        var routeIsCurrent = true
+        val addition = fixture.service.startAccountAddition { routeIsCurrent }
         try {
-            SharedFlowCentre.emitAuthenticated(account)
-            fixture.cookies.addCookie(AUTH_COOKIE, account.authCookie)
+            assertIs<AuthState.Authed>(fixture.service.restoreAuth())
+            val originalSession = SharedFlowCentre.currentSession.value
+            assertIs<AuthState.NeedTTFA>(addition.login(added.username, "new-password"))
+            assertEquals(originalSession, SharedFlowCentre.currentSession.value)
+            assertEquals(previous.userId, fixture.service.currentUser(isRefresh = true).id)
 
-            assertNull(fixture.service.beginAccountLogin())
+            val verification = async {
+                addition.verify("123456", AuthCardPage.TTFACode)
+            }
+            verificationStarted.await()
+            routeIsCurrent = false
+            continueVerification.complete(Unit)
+            assertFailsWith<CancellationException> { verification.await() }
 
-            assertNull(SharedFlowCentre.currentSession.value)
-            assertNull(fixture.cookies.cookieValue(AUTH_COOKIE))
-            assertEquals("", fixture.service.accountDto().username)
-            assertEquals(account.authCookie, fixture.accountDao.accountDtoByUserName(account.username)?.authCookie)
+            assertEquals(originalSession, SharedFlowCentre.currentSession.value)
+            assertEquals(previous.userId, fixture.service.currentUserState.value?.id)
+            assertEquals(previous.userId, fixture.accountDao.currentAccountDtoOrNull()?.userId)
+            assertNull(fixture.accountDao.accountDtoByUserName(added.username))
+            addition.close()
+            assertEquals(previous.userId, fixture.service.currentUser(isRefresh = true).id)
+            assertEquals(previous.twoFactorAuthCookie, fixture.cookies.cookieValue(TWO_FACTOR_AUTH_COOKIE))
         } finally {
+            continueVerification.complete(Unit)
+            addition.close()
             fixture.service.closeAndJoin()
             fixture.client.close()
+        }
+    }
+
+    @Test
+    fun successfulAdditionPromotesOnlyTheNewAccountsCredentials() = runTest {
+        val previous = cachedAccount()
+        val added = previous.copy(userId = "usr_other", username = "other-user")
+        val fixture = fixture { request ->
+            val requestCookies = request.headers[HttpHeaders.Cookie].orEmpty()
+            if (request.headers[HttpHeaders.Authorization] != null) {
+                assertFalse(requestCookies.contains("auth=cached-auth"))
+                jsonResponse(currentUserJson(added), "auth=added-auth; Path=/")
+            } else if (requestCookies.contains("auth=added-auth")) {
+                jsonResponse(currentUserJson(added))
+            } else {
+                jsonResponse(currentUserJson(previous))
+            }
+        }
+        val addition = fixture.service.startAccountAddition { true }
+        try {
+            assertIs<AuthState.Authed>(fixture.service.restoreAuth())
+            assertIs<AuthState.Authed>(addition.login(added.username, "new-password"))
+
+            assertEquals(added.userId, SharedFlowCentre.currentSession.value?.account?.userId)
+            assertEquals(added.userId, fixture.accountDao.currentAccountDtoOrNull()?.userId)
+            assertEquals("added-auth", fixture.cookies.cookieValue(AUTH_COOKIE))
+            assertNull(fixture.cookies.cookieValue(TWO_FACTOR_AUTH_COOKIE))
+            assertEquals(previous.authCookie, fixture.accountDao.accountDtoByUserName(previous.username)?.authCookie)
+        } finally {
+            addition.close()
+            fixture.service.closeAndJoin()
+            fixture.client.close()
+        }
+    }
+
+    @Test
+    fun qrLoginKeepsPollingWhilePendingOrSlowedDownThenCommitsTheApprovedSession() = runTest {
+        val previous = cachedAccount()
+        var statusPolls = 0
+        val fixture = fixture { request ->
+            val path = request.url.encodedPath
+            when {
+                path.endsWith("/auth/device/code") -> jsonResponse(DEVICE_CODE_JSON)
+                path.endsWith("/auth/device/status") -> when (++statusPolls) {
+                    // VRChat 的等待响应，以及 OAuth 风格的"请放慢"错误，两种格式都要继续等
+                    1 -> jsonResponse("""{"status":"pending"}""")
+                    2 -> respond("""{"error":{"message":"slow_down","status_code":400}}""", HttpStatusCode.BadRequest,
+                        headersOf(HttpHeaders.ContentType, "application/json"))
+                    else -> jsonResponse(currentUserJson(previous).let { """{"user":$it}""" }, "auth=qr-auth; Path=/")
+                }
+                request.headers[HttpHeaders.Cookie].orEmpty().contains("auth=qr-auth") ->
+                    jsonResponse(currentUserJson(previous))
+                else -> respond("unexpected", HttpStatusCode.Unauthorized)
+            }
+        }
+        val addition = fixture.service.startAccountAddition { true }
+        try {
+            val code = addition.requestDeviceCode()
+            assertIs<AuthState.Authed>(addition.awaitDeviceApproval(code))
+
+            assertEquals(3, statusPolls)
+            assertEquals(previous.userId, SharedFlowCentre.currentSession.value?.account?.userId)
+            assertEquals("qr-auth", fixture.cookies.cookieValue(AUTH_COOKIE))
+            // 扫码登录没有密码，不能把之前保存的密码清掉，否则会话过期后无法自动重新登录。
+            assertEquals(previous.password, fixture.accountDao.currentAccountDtoOrNull()?.password)
+        } finally {
+            addition.close()
+            fixture.service.closeAndJoin()
+            fixture.client.close()
+        }
+    }
+
+    @Test
+    fun qrLoginEndsWithoutASessionWhenTheCodeExpires() = runTest {
+        val fixture = fixture { request ->
+            if (request.url.encodedPath.endsWith("/auth/device/code")) jsonResponse(DEVICE_CODE_JSON)
+            else respond("""{"error":{"message":"expired_token","status_code":400}}""", HttpStatusCode.BadRequest,
+                headersOf(HttpHeaders.ContentType, "application/json"))
+        }
+        val addition = fixture.service.startAccountAddition { true }
+        try {
+            val error = assertFailsWith<DeviceLoginException> {
+                addition.awaitDeviceApproval(addition.requestDeviceCode())
+            }
+            assertEquals(DeviceCodeStatus.Expired, error.status)
+            assertNull(SharedFlowCentre.currentSession.value)
+        } finally {
+            addition.close()
+            fixture.service.closeAndJoin()
+            fixture.client.close()
+        }
+    }
+
+    @Test
+    fun externalLoginIgnoresUnrelatedRequestsThenCommitsTheSessionAndRedirectsBackToTheApp() = runTest {
+        val previous = cachedAccount()
+        val fixture = fixture { request ->
+            val path = request.url.encodedPath
+            val requestCookies = request.headers[HttpHeaders.Cookie].orEmpty()
+            when {
+                path.endsWith("/auth/apple") -> jsonResponse(currentUserJson(previous), "auth=apple-auth; Path=/")
+                requestCookies.contains("auth=apple-auth") -> jsonResponse(currentUserJson(previous))
+                else -> respond("unexpected", HttpStatusCode.Unauthorized)
+            }
+        }
+        val addition = fixture.service.startAccountAddition { true }
+        try {
+            val session = addition.startExternalLogin(
+                ExternalLoginProvider.Apple,
+                TEST_PAGES.copy(returnUrl = "com.vrcn.app://auth"),
+            )
+            val redirect = Url(Url(session.browserUrl).parameters["returnUrl"]!!)
+            val login = async(Dispatchers.Default) { addition.awaitExternalLogin(session) }
+
+            // A favicon request and a request without the token must not end the pending login.
+            assertEquals("", sendLoopbackRequest(redirect.port, "/favicon.ico"))
+            assertEquals("", sendLoopbackRequest(redirect.port, redirect.encodedPath))
+            val page = sendLoopbackRequest(redirect.port, redirect.encodedPath + "?identityToken=apple-identity-token")
+
+            assertIs<AuthState.Authed>(login.await())
+            // 浏览器被重定向回应用，应用内浏览器据此自动收起
+            assertTrue(page.startsWith("HTTP/1.1 302"))
+            assertTrue(page.contains("Location: com.vrcn.app://auth"))
+            assertEquals(previous.userId, SharedFlowCentre.currentSession.value?.account?.userId)
+            assertEquals("apple-auth", fixture.cookies.cookieValue(AUTH_COOKIE))
+            // 第三方登录没有密码，不能把之前保存的密码清掉，否则会话过期后无法自动重新登录。
+            assertEquals(previous.password, fixture.accountDao.currentAccountDtoOrNull()?.password)
+            session.close()
+        } finally {
+            addition.close()
+            fixture.service.closeAndJoin()
+            fixture.client.close()
+        }
+    }
+
+    @Test
+    fun externalLoginIgnoresAForeignStateAndEndsWhenTheUserCancels() = runTest {
+        val fixture = fixture { respond("unexpected", HttpStatusCode.Unauthorized) }
+        val addition = fixture.service.startAccountAddition { true }
+        try {
+            val session = addition.startExternalLogin(ExternalLoginProvider.Discord, TEST_PAGES)
+            val authorize = Url(session.browserUrl)
+            val redirect = Url(authorize.parameters["redirect_uri"]!!)
+            val state = authorize.parameters["state"]!!
+            val login = async(Dispatchers.Default) { runCatching { addition.awaitExternalLogin(session) } }
+
+            assertEquals("", sendLoopbackRequest(redirect.port, "${redirect.encodedPath}?state=forged&error=access_denied"))
+            val page = sendLoopbackRequest(redirect.port, "${redirect.encodedPath}?state=$state&error=access_denied")
+
+            val error = assertIs<ExternalLoginException>(login.await().exceptionOrNull())
+            assertEquals(ExternalLoginFailure.Cancelled, error.failure)
+            assertTrue(page.contains(TEST_PAGES.cancelled))
+            assertNull(SharedFlowCentre.currentSession.value)
+            session.close()
+        } finally {
+            addition.close()
+            fixture.service.closeAndJoin()
+            fixture.client.close()
+        }
+    }
+
+    /** Sends a browser-like GET to the loopback server; returns "" when the server drops the request. */
+    private suspend fun sendLoopbackRequest(port: Int, target: String): String {
+        SelectorManager(Dispatchers.IO).use { selector ->
+            aSocket(selector).tcp().connect("127.0.0.1", port).use { socket ->
+                socket.openWriteChannel(autoFlush = true)
+                    .writeStringUtf8("GET $target HTTP/1.1\r\nHost: 127.0.0.1:$port\r\nConnection: close\r\n\r\n")
+                return socket.openReadChannel().readRemaining().readText()
+            }
         }
     }
 
@@ -1494,10 +1714,13 @@ class AuthServiceTest : MainDispatcherTest() {
         twoFactorAuthCookie = "cached-2fa",
     )
 
-    private fun MockRequestHandleScope.jsonResponse(body: String) = respond(
+    private fun MockRequestHandleScope.jsonResponse(body: String, vararg cookies: String) = respond(
         content = body,
         status = HttpStatusCode.OK,
-        headers = headersOf(HttpHeaders.ContentType, "application/json"),
+        headers = headersOf(
+            HttpHeaders.ContentType to listOf("application/json"),
+            HttpHeaders.SetCookie to cookies.toList(),
+        ),
     )
 
     private fun currentUserJson(
@@ -1547,3 +1770,11 @@ private class CapturingLogger : Logger(Level.DEBUG) {
         entries += level to msg
     }
 }
+
+private val TEST_PAGES = ExternalLoginPages(completed = "login-completed", cancelled = "login-cancelled")
+
+private const val DEVICE_CODE_JSON = """
+{"deviceCode":"device-secret","expiresIn":300,"interval":5,"userCode":"8EYFF320",
+"verificationUrl":"https://vrchat.com/home/device",
+"verificationUrlComplete":"https://vrchat.com/home/device?code=8EYFF320&source=app"}
+"""

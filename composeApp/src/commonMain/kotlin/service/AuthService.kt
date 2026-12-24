@@ -3,12 +3,17 @@ package com.vrcn.app.service
 import com.vrcn.app.core.shared.AccountSessionToken
 import com.vrcn.app.core.shared.SharedFlowCentre
 import com.vrcn.app.di.supports.PersistentCookiesStorage
+import com.vrcn.app.network.api.attributes.AUTH_API_PREFIX
 import com.vrcn.app.network.api.attributes.AUTH_COOKIE
 import com.vrcn.app.network.api.attributes.AuthState
 import com.vrcn.app.network.api.attributes.AuthType
 import com.vrcn.app.network.api.attributes.TWO_FACTOR_AUTH_COOKIE
+import com.vrcn.app.network.api.attributes.USER_API_PREFIX
+import com.vrcn.app.network.api.attributes.VRC_API_URL
 import com.vrcn.app.network.api.auth.AuthApi
 import com.vrcn.app.network.api.auth.data.CurrentUserData
+import com.vrcn.app.network.api.auth.data.DeviceCodeData
+import com.vrcn.app.network.api.auth.data.DeviceCodeStatus
 import com.vrcn.app.network.api.auth.data.Presence
 import com.vrcn.app.network.api.profile.ProfileAppearanceApi
 import com.vrcn.app.network.api.profile.data.ProfileAppearanceData
@@ -22,6 +27,7 @@ import com.vrcn.app.presentation.screens.auth.data.AuthCardPage
 import com.vrcn.app.service.data.AccountDto
 import com.vrcn.app.storage.AccountCacheManager
 import com.vrcn.app.storage.AccountDao
+import io.ktor.client.plugins.cookies.AcceptAllCookiesStorage
 import io.ktor.client.statement.*
 import io.ktor.http.*
 import kotlinx.atomicfu.locks.SynchronizedObject
@@ -30,6 +36,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -38,6 +47,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 
 internal data class SessionBoundResponse<T>(
     val result: Result<T>,
@@ -112,17 +123,14 @@ class AuthService(
     fun accountDtoOrNull(): AccountDto? = accountDao.currentAccountDtoOrNull()
 
     /** 停止旧会话但保留各账号凭据；已保存账号优先用 Cookie 快捷登录。 */
-    suspend fun beginAccountLogin(userId: String? = null): AuthState? = authMutex.withLock {
-        val account = userId?.let { id ->
-            requireNotNull(accountDao.accountDtoList().firstOrNull { it.userId == id }) {
-                "Saved account is unavailable"
-            }
+    suspend fun beginAccountLogin(userId: String): AuthState? = authMutex.withLock {
+        val account = requireNotNull(accountDao.accountDtoList().firstOrNull { it.userId == userId }) {
+            "Saved account is unavailable"
         }
         invalidateCurrentSessionLocked()
         cookiesStorage.removeCookie(AUTH_COOKIE)
         cookiesStorage.removeCookie(TWO_FACTOR_AUTH_COOKIE)
-        currentAccountDto = account ?: AccountDto()
-        if (account == null) return@withLock null
+        currentAccountDto = account
 
         if (!account.authCookie.isNullOrBlank()) {
             applyAuthCookie(account.username)
@@ -138,6 +146,104 @@ class AuthService(
         }
         val password = account.password?.takeIf(String::isNotEmpty) ?: return@withLock null
         loginLocked(account.username, password, expectedUserId = account.userId)
+    }
+
+    internal fun startAccountAddition(canCommit: () -> Boolean): AccountAddition =
+        AccountAddition(canCommit)
+
+    /**
+     * Holds the credentials and challenges for one login in its own cookie jar until the route accepts the result.
+     * Used for adding an account, and for every third-party login, which has no password to replay.
+     */
+    internal inner class AccountAddition(private val canCommit: () -> Boolean) : AutoCloseable {
+        private val cookies = AcceptAllCookiesStorage()
+        private val api = authApi.withCookies(cookies)
+        private val authUrl = Url("$VRC_API_URL$AUTH_API_PREFIX/$USER_API_PREFIX")
+
+        /** Password of the pending login; null for a third-party login, which keeps any password already saved. */
+        private var password: String? = null
+
+        suspend fun login(username: String, password: String): AuthState {
+            this.password = password
+            accountDao.accountDtoByUserName(username)?.let { account ->
+                account.authCookie?.let { cookies.addCookie(authUrl, Cookie(AUTH_COOKIE, it, path = "/")) }
+                account.twoFactorAuthCookie?.let {
+                    cookies.addCookie(authUrl, Cookie(TWO_FACTOR_AUTH_COOKIE, it, path = "/"))
+                }
+            }
+            return api.login(username, password).also {
+                if (it == AuthState.Authed) complete()
+            }
+        }
+
+        /** Starts a third-party login; the caller opens [ExternalLoginSession.browserUrl] in an in-app browser. */
+        suspend fun startExternalLogin(provider: ExternalLoginProvider, pages: ExternalLoginPages): ExternalLoginSession {
+            password = null
+            return ExternalLoginSession.start(provider, api, pages)
+        }
+
+        /**
+         * Waits for [session]'s browser callback and the VRChat exchange, then continues like a password login:
+         * commits the session, or returns the two-factor page the account still needs.
+         */
+        suspend fun awaitExternalLogin(session: ExternalLoginSession, onCallback: () -> Unit = {}): AuthState {
+            session.awaitSession(onCallback)
+            return api.sessionState().also {
+                if (it == AuthState.Authed) complete()
+            }
+        }
+
+        /** Starts a QR code login; another signed-in device approves the returned code. */
+        suspend fun requestDeviceCode(): DeviceCodeData {
+            password = null
+            return api.requestDeviceCode()
+        }
+
+        /**
+         * Polls at the server's interval until another device approves [code], then continues like a password login.
+         * Throws [DeviceLoginException] when the code expires or VRChat ends the login without a session.
+         */
+        suspend fun awaitDeviceApproval(code: DeviceCodeData): AuthState {
+            val deadline = TimeSource.Monotonic.markNow() + code.expiresIn.coerceIn(1, MAX_DEVICE_CODE_SECONDS).seconds
+            var interval = code.interval.coerceIn(MIN_DEVICE_POLL_SECONDS, MAX_DEVICE_POLL_SECONDS).seconds
+            while (true) {
+                delay(interval)
+                if (deadline.hasPassedNow()) throw DeviceLoginException(DeviceCodeStatus.Expired)
+                val status = api.deviceCodeStatus(code.deviceCode)
+                if (status == DeviceCodeStatus.Approved || cookies.get(authUrl).any { it.name == AUTH_COOKIE }) break
+                when (status) {
+                    DeviceCodeStatus.Pending -> Unit
+                    // RFC 8628: a client told to slow down waits 5 seconds longer from then on.
+                    DeviceCodeStatus.SlowDown ->
+                        interval = (interval + 5.seconds).coerceAtMost(MAX_DEVICE_POLL_SECONDS.seconds)
+                    else -> throw DeviceLoginException(status)
+                }
+            }
+            return api.sessionState().also {
+                if (it == AuthState.Authed) complete()
+            }
+        }
+
+        suspend fun verify(code: String, page: AuthCardPage): Result<Unit> =
+            api.verify(code, page.toAuthType()).onSuccess { complete() }
+
+        private suspend fun complete() {
+            val user = enrichCurrentUser(api.currentUser())
+            val receivedCookies = cookies.get(authUrl).associate { it.name to it.value }
+            val authCookie = checkNotNull(receivedCookies[AUTH_COOKIE]) { "Missing auth cookie" }
+            authMutex.withLock {
+                publishAuthenticated(user, password, authCookie, receivedCookies[TWO_FACTOR_AUTH_COOKIE]) { account ->
+                    currentCoroutineContext().ensureActive()
+                    if (!canCommit()) throw CancellationException("Add account route was closed")
+                    cookiesStorage.removeCookie(AUTH_COOKIE)
+                    cookiesStorage.removeCookie(TWO_FACTOR_AUTH_COOKIE)
+                    cookiesStorage.addCookie(AUTH_COOKIE, account.authCookie)
+                    cookiesStorage.addCookie(TWO_FACTOR_AUTH_COOKIE, account.twoFactorAuthCookie)
+                }
+            }
+        }
+
+        override fun close() = api.close()
     }
 
     suspend fun restoreAuth(): AuthState? = authMutex.withLock {
@@ -468,13 +574,7 @@ class AuthService(
         verifyCode: String,
         authCardPage: AuthCardPage,
     ): Result<Unit> = authMutex.withLock {
-        val authType = when (authCardPage) {
-            AuthCardPage.EmailCode -> AuthType.Email
-            AuthCardPage.TFACode -> AuthType.TFA
-            AuthCardPage.TTFACode -> AuthType.TTFA
-            else -> error("not supported")
-        }
-        return authApi.verify(verifyCode, authType)
+        return authApi.verify(verifyCode, authCardPage.toAuthType())
             .let { if (it.isSuccess) emitAuthed(password) else it }
     }
 
@@ -488,27 +588,43 @@ class AuthService(
             require(expectedUserId == null || userData.id == expectedUserId) {
                 "Authenticated account does not match the selected account"
             }
-            val accountDto = AccountDto(
-                userId = userData.id,
-                username = userData.username,
-                password = password,
-                iconUrl = userData.iconUrl,
-                authCookie = cookiesStorage.cookieValue(AUTH_COOKIE),
-                twoFactorAuthCookie = cookiesStorage.cookieValue(TWO_FACTOR_AUTH_COOKIE),
+            publishAuthenticated(
+                userData,
+                password,
+                cookiesStorage.cookieValue(AUTH_COOKIE),
+                cookiesStorage.cookieValue(TWO_FACTOR_AUTH_COOKIE),
             )
-            homeWorldMutationGate.withLock {
-                synchronized(currentUserLock) {
-                    publishCurrentUserLocked(
-                        userData.copy(
-                            presence = selectCurrentPresence(userData.presence, socketPresence),
-                        )
-                    )
-                }
-            }
-            currentAccountDto = accountDto
-            accountDao.saveAccountInfo(accountDto)
-            SharedFlowCentre.emitAuthenticated(accountDto)
         }
+    }
+
+    private suspend fun publishAuthenticated(
+        user: CurrentUserData,
+        password: String?,
+        authCookie: String?,
+        twoFactorAuthCookie: String?,
+        beforePublish: suspend (AccountDto) -> Unit = {},
+    ) {
+        val account = AccountDto(
+            userId = user.id,
+            username = user.username,
+            password = password,
+            iconUrl = user.iconUrl,
+            authCookie = authCookie,
+            twoFactorAuthCookie = twoFactorAuthCookie,
+        )
+        homeWorldMutationGate.withLock {
+            beforePublish(account)
+            synchronized(currentUserLock) {
+                if (currentUser?.id != user.id) {
+                    socketPresence = null
+                    socketPresenceRevision++
+                }
+                publishCurrentUserLocked(user.copy(presence = selectCurrentPresence(user.presence, socketPresence)))
+            }
+        }
+        currentAccountDto = account
+        accountDao.saveAccountInfo(account)
+        withContext(NonCancellable) { SharedFlowCentre.emitAuthenticated(account) }
     }
 
     suspend fun login(username: String, password: String): AuthState = authMutex.withLock {
@@ -823,3 +939,17 @@ internal fun socketLocationToPresenceParts(location: String): Pair<String, Strin
 
 internal fun selectCurrentPresence(restPresence: Presence, socketPresence: Presence?): Presence =
     socketPresence ?: restPresence
+
+private fun AuthCardPage.toAuthType(): AuthType = when (this) {
+    AuthCardPage.EmailCode -> AuthType.Email
+    AuthCardPage.TFACode -> AuthType.TFA
+    AuthCardPage.TTFACode -> AuthType.TTFA
+    else -> error("not supported")
+}
+
+/** A QR code login ended without a session; [status] is why. */
+class DeviceLoginException(val status: DeviceCodeStatus) : Exception("Device login ended: $status")
+
+private const val MAX_DEVICE_CODE_SECONDS = 600
+private const val MIN_DEVICE_POLL_SECONDS = 5
+private const val MAX_DEVICE_POLL_SECONDS = 60
