@@ -49,6 +49,20 @@ internal data class FriendActivityTimelineCursor(
     val id: Long,
 )
 
+internal data class OfflineActivityGroupKey(
+    val friendUserId: String,
+    val occurredAtMillis: Long,
+)
+
+internal fun FriendActivityEvent.offlineActivityGroupKey(): OfflineActivityGroupKey? =
+    if (offlineReconciled) OfflineActivityGroupKey(friendUserId, occurredAtMillis) else null
+
+/** Groups changes reconstructed by the same offline sync for one friend; single changes stay as normal rows. */
+internal fun Iterable<FriendActivityEvent>.offlineActivityGroups(): Map<OfflineActivityGroupKey, List<FriendActivityEvent>> =
+    filter { it.offlineReconciled }
+        .groupBy { OfflineActivityGroupKey(it.friendUserId, it.occurredAtMillis) }
+        .filterValues { it.size > 1 }
+
 internal interface FriendActivityTimelineSource {
     val sessionTokens: Flow<AccountSessionToken?>
 

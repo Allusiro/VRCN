@@ -22,6 +22,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,6 +53,7 @@ import com.vrcn.app.presentation.navigation.LocalNavigator
 import com.vrcn.app.presentation.navigation.currentOrThrow
 import com.vrcn.app.presentation.screens.user.ActivityEventRow
 import com.vrcn.app.presentation.screens.user.UserProfileScreen
+import com.vrcn.app.presentation.screens.user.asActivityTime
 import com.vrcn.app.presentation.screens.user.data.UserProfileVo
 import com.vrcn.app.presentation.screens.world.WorldProfileScreen
 import com.vrcn.app.presentation.screens.world.data.WorldProfileVo
@@ -206,6 +209,7 @@ private fun ActivityTimelineList(
     bottomNavigationPadding: Dp,
 ) {
     val includeControls = controls != null
+    val expandedOfflineGroups = remember { mutableStateMapOf<OfflineActivityGroupKey, Boolean>() }
     // 列表铺到屏幕底（Edge-to-Edge）：系统导航条的高度加进 contentPadding，最后一项仍能滚到它上方
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -270,16 +274,35 @@ private fun ActivityTimelineList(
                             color = AppTheme.colors.secondaryLabel,
                         )
                     }
-                    itemsIndexed(dateEvents, key = { _, event -> event.id }) { _, event ->
-                        FriendTimelineEvent(
-                            event = event,
-                            onUserClick = { onUserClick(event) },
-                            onWorldClick = if (event.navigableWorldId() != null) {
-                                { onWorldClick(event) }
-                            } else {
-                                null
-                            },
-                        )
+                    val offlineGroups = dateEvents.offlineActivityGroups()
+                    val visibleEvents = dateEvents.filter { event ->
+                        val key = event.offlineActivityGroupKey()
+                        key == null || offlineGroups[key]?.firstOrNull()?.id == event.id
+                    }
+                    itemsIndexed(visibleEvents, key = { _, event -> event.id }) { _, event ->
+                        val groupKey = event.offlineActivityGroupKey()
+                        val group = groupKey?.let(offlineGroups::get)
+                        if (group != null) {
+                            OfflineActivityGroupItem(
+                                events = group,
+                                expanded = expandedOfflineGroups[groupKey] == true,
+                                onToggle = {
+                                    expandedOfflineGroups[groupKey] = !(expandedOfflineGroups[groupKey] ?: false)
+                                },
+                                onUserClick = onUserClick,
+                                onWorldClick = onWorldClick,
+                            )
+                        } else {
+                            FriendTimelineEvent(
+                                event = event,
+                                onUserClick = { onUserClick(event) },
+                                onWorldClick = if (event.navigableWorldId() != null) {
+                                    { onWorldClick(event) }
+                                } else {
+                                    null
+                                },
+                            )
+                        }
                     }
                 }
                 if (state.isLoadingMore) {
@@ -416,6 +439,90 @@ private fun FriendTimelineEvent(
 }
 
 private val TimelineAvatarSize = 44.dp
+
+@Composable
+private fun OfflineActivityGroupItem(
+    events: List<FriendActivityEvent>,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    onUserClick: (FriendActivityEvent) -> Unit,
+    onWorldClick: (FriendActivityEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val lead = events.first()
+    Column(
+        modifier = modifier.fillMaxWidth().clickable(onClick = onToggle),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = AppSpacing.row, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppRowContentGap),
+            verticalAlignment = Alignment.Top,
+        ) {
+            AImage(
+                imageData = lead.profileImageUrl,
+                contentDescription = lead.displayName,
+                modifier = Modifier
+                    .size(TimelineAvatarSize)
+                    .clip(CircleShape)
+                    .clickable { onUserClick(lead) },
+            )
+            Column(modifier = Modifier.weight(1f)) {
+                AppText(
+                    text = lead.displayName.ifBlank { lead.friendUserId },
+                    modifier = Modifier.clickable { onUserClick(lead) },
+                    style = AppTheme.type.body,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    AppText(
+                        text = strings.friendActivityOfflineGroupTitle.replace("%count%", events.size.toString()),
+                        style = AppTheme.type.subheadline,
+                        fontWeight = FontWeight.Medium,
+                    )
+                    AppIcon(
+                        imageVector = if (expanded) AppIcons.ExpandLess else AppIcons.ExpandMore,
+                        contentDescription = if (expanded) strings.friendActivityCollapse else strings.friendActivityExpand,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+                AppText(
+                    text = lead.occurredAtMillis.asActivityTime() + " · " +
+                        if (expanded) strings.friendActivityCollapse else strings.friendActivityExpand,
+                    style = AppTheme.type.caption1,
+                    color = AppTheme.colors.secondaryLabel,
+                )
+            }
+        }
+        if (expanded) {
+            Column(
+                modifier = Modifier.padding(
+                    start = AppSpacing.row + TimelineAvatarSize + AppRowContentGap,
+                    end = AppSpacing.row,
+                    bottom = 8.dp,
+                ),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                events.forEach { event ->
+                    ActivityEventRow(
+                        event = event,
+                        onWorldClick = if (event.navigableWorldId() != null) {
+                            { onWorldClick(event) }
+                        } else {
+                            null
+                        },
+                        appendOfflineSuffix = false,
+                    )
+                }
+            }
+        }
+        AppPlainListDivider(TimelineAvatarSize)
+    }
+}
 
 @Composable
 internal fun FriendActivityTimelineFilter.label(): String = when (this) {

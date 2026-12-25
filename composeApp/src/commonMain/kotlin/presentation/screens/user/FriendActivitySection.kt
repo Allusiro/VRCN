@@ -165,6 +165,7 @@ internal fun ActivityEventRow(
     event: FriendActivityEvent,
     modifier: Modifier = Modifier,
     onWorldClick: (() -> Unit)? = null,
+    appendOfflineSuffix: Boolean = true,
 ) {
     val detail = event.activityDetail()
     val bioDiff = remember(event.id, event.previousValue, event.currentValue) {
@@ -190,7 +191,7 @@ internal fun ActivityEventRow(
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             AppText(
-                text = event.activityLabel(),
+                text = event.activityLabel(appendOfflineSuffix),
                 style = AppTheme.type.subheadline,
                 fontWeight = FontWeight.Medium,
             )
@@ -305,7 +306,7 @@ private fun ActivityMetric(label: String, value: String, modifier: Modifier = Mo
 
 @Composable
 @OptIn(ExperimentalTime::class)
-private fun Long?.asActivityTime(): String = this?.let {
+internal fun Long?.asActivityTime(): String = this?.let {
     Instant.fromEpochMilliseconds(it).toLocalDateTime(TimeZone.currentSystemDefault()).ignoredFormat
 } ?: strings.unknown
 
@@ -324,7 +325,7 @@ private fun Long.asActivityDuration(): String {
 }
 
 @Composable
-internal fun FriendActivityEvent.activityLabel(): String {
+internal fun FriendActivityEvent.activityLabel(appendOfflineSuffix: Boolean = true): String {
     val label = when (type) {
         FriendActivityEventType.Online -> strings.friendActivityEventOnline
         FriendActivityEventType.Offline -> strings.friendActivityEventOffline
@@ -338,7 +339,7 @@ internal fun FriendActivityEvent.activityLabel(): String {
         FriendActivityEventType.FriendAdded -> strings.friendActivityEventFriendAdded
         FriendActivityEventType.FriendRemoved -> strings.friendActivityEventFriendRemoved
     }
-    return if (offlineReconciled) {
+    return if (offlineReconciled && appendOfflineSuffix) {
         strings.friendActivityOfflineReconciledLabel.replace("%label%", label)
     } else {
         label
