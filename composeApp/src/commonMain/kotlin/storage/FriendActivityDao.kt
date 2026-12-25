@@ -354,6 +354,8 @@ internal interface FriendActivityDao {
         nowMillis: Long,
         reconcileFriendList: Boolean = false,
         reconcileOfflineObservations: Boolean = false,
+        /** false 表示非完整权威快照（仅活跃时间/socket 局部更新），不能覆盖离线对账基线。 */
+        authoritativeObservations: Boolean = true,
     ): Boolean {
         if (generation(token.ownerUserId) != token.generation) return false
 
@@ -372,29 +374,56 @@ internal interface FriendActivityDao {
                 )
             }
         }
+        offlineEvents.forEach { event ->
+            val current = summariesByUserId[event.friendUserId] ?: return@forEach
+            val updated = when (event.type) {
+                FriendActivityEventType.Online.name -> current.copy(
+                    lastOnlineAtMillis = latest(current.lastOnlineAtMillis, event.occurredAtMillis),
+                )
+                FriendActivityEventType.Offline.name -> current.copy(
+                    lastOfflineAtMillis = latest(current.lastOfflineAtMillis, event.occurredAtMillis),
+                )
+                else -> current
+            }
+            summariesByUserId[event.friendUserId] = updated
+        }
         observations.forEach { observation ->
             val current = summariesByUserId[observation.userId]
+            if (!authoritativeObservations && current != null) {
+                // 登录首轮刷新会先发一条只带活跃时间的非权威快照；若此时覆盖 observed*，
+                // 紧接着的完整列表对账会误以为没有离线变化。
+                summariesByUserId[observation.userId] = current.copy(
+                    lastActivityAtMillis = latest(current.lastActivityAtMillis, observation.lastActivityAtMillis),
+                )
+                return@forEach
+            }
             val base = current ?: FriendActivitySummaryEntity(
                 ownerUserId = token.ownerUserId,
                 friendUserId = observation.userId,
                 displayName = observation.displayName,
                 profileImageUrl = observation.profileImageUrl,
             )
-            summariesByUserId[observation.userId] = base.copy(
+            val updated = base.copy(
                 displayName = observation.displayName.ifBlank { base.displayName },
                 profileImageUrl = observation.profileImageUrl.ifBlank { base.profileImageUrl },
                 lastActivityAtMillis = latest(
                     current?.lastActivityAtMillis,
                     observation.lastActivityAtMillis,
                 ),
-                observedLocation = observation.location,
-                observedStatus = observation.status,
-                observedStatusDescription = observation.statusDescription,
-                observedBio = observation.bio,
-                observedAvatarImageUrl = observation.avatarImageUrl,
-                observedTravelingToLocation = observation.travelingToLocation,
-                observedAtMillis = nowMillis,
             )
+            summariesByUserId[observation.userId] = if (authoritativeObservations) {
+                updated.copy(
+                    observedLocation = observation.location,
+                    observedStatus = observation.status,
+                    observedStatusDescription = observation.statusDescription,
+                    observedBio = observation.bio,
+                    observedAvatarImageUrl = observation.avatarImageUrl,
+                    observedTravelingToLocation = observation.travelingToLocation,
+                    observedAtMillis = nowMillis,
+                )
+            } else {
+                updated
+            }
         }
 
         // 完整好友列表对账：首次只建立基线，之后多出来的是加好友、少掉的是解除好友。

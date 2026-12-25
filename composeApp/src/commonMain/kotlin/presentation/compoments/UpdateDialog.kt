@@ -1,6 +1,5 @@
 package presentation.compoments
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -70,12 +69,13 @@ fun UpdateDialog(
                     }
                     Box(
                         modifier = Modifier
+                            .fillMaxWidth()
                             .weight(1f, fill = false)
                             .verticalScroll(rememberScrollState())
-                            .horizontalScroll(rememberScrollState())
                     ) {
                         AppText(
-                            text = version.body
+                            text = version.body,
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
                     if (updateState != InAppUpdateState.Idle) {

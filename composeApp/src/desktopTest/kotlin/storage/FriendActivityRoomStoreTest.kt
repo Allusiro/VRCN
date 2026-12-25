@@ -92,7 +92,9 @@ class FriendActivityRoomStoreTest {
             assertEquals(listOf(FriendActivityEventType.AvatarChanged.name), avatars.map { it.type })
             assertEquals("https://example.com/avatar-before.png", avatars.single().previousValue)
             assertEquals("https://example.com/avatar-after.png", avatars.single().currentValue)
-            assertEquals(3, store.observeEvents("usr_owner", baseline.userId).first().size)
+            // 好友本人只有改名事件；头像事件来自单独的 AvatarChanged 草案（同一用户资料图标变化由 FriendService 另行发布）。
+            val friendEvents = store.observeEvents("usr_owner", baseline.userId).first()
+            assertEquals(listOf(FriendActivityEventType.DisplayNameChanged.name), friendEvents.map { it.type })
         }
     }
 
@@ -1405,11 +1407,13 @@ class FriendActivityRoomStoreTest {
             assertEquals(listOf(FriendActivityEventType.Offline.name), onlineEvents.map { it.type })
             assertTrue(onlineEvents.single().offlineReconciled)
             assertEquals("wrld_world", onlineEvents.single().worldId)
+            assertEquals(9_000L, store.summary("usr_owner", onlineFriend.userId)?.lastOfflineAtMillis)
 
             val offlineEvents = store.observeEvents("usr_owner", offlineFriend.userId).first()
             assertEquals(listOf(FriendActivityEventType.Online.name), offlineEvents.map { it.type })
             assertTrue(offlineEvents.single().offlineReconciled)
             assertEquals("wrld_new", offlineEvents.single().worldId)
+            assertEquals(9_000L, store.summary("usr_owner", offlineFriend.userId)?.lastOnlineAtMillis)
 
             val addedEvents = store.observeEvents("usr_owner", addedFriend.userId).first()
             assertEquals(listOf(FriendActivityEventType.FriendAdded.name), addedEvents.map { it.type })
@@ -1419,6 +1423,78 @@ class FriendActivityRoomStoreTest {
             val removedEvents = store.observeEvents("usr_owner", removedFriend.userId).first()
             assertEquals(listOf(FriendActivityEventType.FriendRemoved.name), removedEvents.map { it.type })
             assertTrue(removedEvents.single().offlineReconciled)
+        }
+    }
+
+    @Test
+    fun offlineReconciliationSurvivesLeadingLastActivityOnlySnapshot() = runTest {
+        withStore { store ->
+            val session = AuthenticatedAccount(
+                account = AccountDto(userId = "usr_owner"),
+                token = AccountSessionToken("usr_owner", 1L),
+            )
+            val baseline = observation().copy(
+                displayName = "Before",
+                status = "active",
+                statusDescription = "old status",
+                bio = "old bio",
+                avatarImageUrl = "https://example.com/avatar-before.png",
+            )
+            trackFriendActivity(
+                session = session,
+                snapshots = flowOf(FriendActivityInputSnapshot(
+                    token = session.token,
+                    friends = listOf(baseline),
+                    selfLocation = null,
+                    observedAtMillis = 1_000L,
+                    authoritativeFriendList = true,
+                )),
+                store = store,
+            )
+
+            val changed = baseline.copy(
+                displayName = "After",
+                status = "busy",
+                statusDescription = "new status",
+                bio = "new bio",
+                avatarImageUrl = "https://example.com/avatar-after.png",
+                location = "wrld_other:private_instance~private(usr_owner)",
+            )
+            // 与真实登录刷新顺序一致：friendLastActivitySource 先发非权威快照，
+            // friendActivitySource 随后发完整权威快照。
+            trackFriendActivity(
+                session = session,
+                snapshots = flowOf(
+                    FriendActivityInputSnapshot(
+                        token = session.token,
+                        friends = listOf(changed),
+                        selfLocation = null,
+                        observedAtMillis = 4_900L,
+                        updateLastActivityOnly = true,
+                        authoritativeFriendList = false,
+                    ),
+                    FriendActivityInputSnapshot(
+                        token = session.token,
+                        friends = listOf(changed),
+                        selfLocation = null,
+                        observedAtMillis = 5_000L,
+                        authoritativeFriendList = true,
+                    ),
+                ),
+                store = store,
+            )
+
+            val events = store.observeEvents("usr_owner", baseline.userId).first()
+            assertEquals(
+                setOf(
+                    FriendActivityEventType.DisplayNameChanged,
+                    FriendActivityEventType.BioChanged,
+                    FriendActivityEventType.AvatarChanged,
+                    FriendActivityEventType.LocationChanged,
+                ),
+                events.map { FriendActivityEventType.valueOf(it.type) }.toSet(),
+            )
+            assertTrue(events.all { it.offlineReconciled && it.occurredAtMillis == 5_000L })
         }
     }
 

@@ -3,7 +3,7 @@ package com.vrcn.app.core.shared
 object AppConst {
     const val APP_NAME = "VRCN"
 
-    const val APP_VERSION = "2.0.2"
+    const val APP_VERSION = "2.0.3"
 
     const val APP_GITHUB_URL = "https://github.com/Allusiro/VRCN"
 

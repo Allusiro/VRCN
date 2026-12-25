@@ -235,7 +235,10 @@ class FriendActivityService internal constructor(
                                 )
                             },
                             friendService.friendUpdateFlow.mapNotNull { update ->
-                                if (!trackingState.isEnabled()) return@mapNotNull null
+                                // 首轮完整好友刷新前先不处理零散在线事件，避免和离线对账重复。
+                                if (!trackingState.isEnabled() || !friendService.initialRefreshCompleted.value) {
+                                    return@mapNotNull null
+                                }
                                 val type = when (update.event) {
                                     is FriendUpdateEvent.Online -> FriendSocketPresenceType.Online
                                     is FriendUpdateEvent.Offline -> FriendSocketPresenceType.Offline
@@ -535,11 +538,12 @@ internal suspend fun trackFriendActivity(
                 nowMillis = snapshot.observedAtMillis,
                 reconcileFriendList = snapshot.authoritativeFriendList,
                 reconcileOfflineObservations = reconcileOffline,
+                // 仅活跃时间快照不携带完整资料，不能覆盖离线对账基线。
+                authoritativeObservations = !snapshot.updateLastActivityOnly,
             )
             if (!recorded) {
                 writeToken = store.activateAccount(session.account.userId)
                 tracker = FriendActivityTracker(derivePresenceEvents = false)
-                pendingOfflineReconcile = true
                 val baseline = if (trackingEnabled && !snapshot.updateLastActivityOnly && snapshot.avatarEvent == null) {
                     tracker.observe(
                         friends = snapshot.friends,
@@ -556,6 +560,7 @@ internal suspend fun trackFriendActivity(
                     nowMillis = snapshot.observedAtMillis,
                     reconcileFriendList = snapshot.authoritativeFriendList,
                     reconcileOfflineObservations = reconcileOffline,
+                    authoritativeObservations = !snapshot.updateLastActivityOnly,
                 )
             }
             if (reconcileOffline) pendingOfflineReconcile = false
@@ -574,6 +579,7 @@ internal suspend fun trackFriendActivity(
                     },
                     batch = tracker.finish(stoppedAtMillis),
                     nowMillis = stoppedAtMillis,
+                    authoritativeObservations = false,
                 )
             }
         }

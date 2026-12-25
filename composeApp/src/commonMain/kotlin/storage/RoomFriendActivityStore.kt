@@ -29,6 +29,7 @@ internal class RoomFriendActivityStore(
         nowMillis: Long,
         reconcileFriendList: Boolean = false,
         reconcileOfflineObservations: Boolean = false,
+        authoritativeObservations: Boolean = true,
     ): Boolean = dao.record(
         token = token,
         observations = observations,
@@ -36,6 +37,7 @@ internal class RoomFriendActivityStore(
         nowMillis = nowMillis,
         reconcileFriendList = reconcileFriendList,
         reconcileOfflineObservations = reconcileOfflineObservations,
+        authoritativeObservations = authoritativeObservations,
     )
 
     suspend fun finalizeIncompleteSessions(ownerUserId: String) =
